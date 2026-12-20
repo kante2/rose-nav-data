@@ -121,6 +121,16 @@ h3{font-size:17px;letter-spacing:-.5px;font-weight:670}
 .barLabel.ours i{background:var(--accent)}.barLabel.ours b{font-weight:720}
 .fine{font-size:12.5px;color:var(--muted);line-height:1.65}
 #formula{margin-top:12px}
+.sightBar{margin:-3px 0 16px;gap:9px}
+.sightBar .chic button{padding:5px 14px}
+.sightBar span{font-size:12.5px}
+#tableNote{margin:-4px 0 10px}
+#metrics th.height{background:#e8ecf9;color:#424c79}
+#metrics td[data-key^="height_"]{background:#f5f7fd}
+#metrics tr.ours td[data-key^="height_"]{background:#ffeaf0}
+#metrics :is(td,th){padding:12px clamp(9px,.85vw,15px)}
+#curveControl{font-size:12px;min-height:30px;margin-right:auto}
+#curveControl select{padding-block:5px}
 .tableHead{margin:28px 0 12px}
 .chic{border:1px solid #dfe3ed;background:#e9ecf3;padding:3px}
 .chic button{color:#687087;padding:4px 18px;font-size:13px}
@@ -182,6 +192,10 @@ dt{font-weight:650;margin:17px 0 4px}dd{color:#595e74;font-size:14px;line-height
 @media(max-width:1160px){.wrap{width:92%}.chartCard{padding:16px 15px}.barLabel{gap:6px}.heroGrid{grid-template-columns:39fr 61fr}.totals div{padding-inline:18px}.stage{min-height:462px}.intro{padding-block:48px}nav{gap:25px}.button{padding-inline:17px}.big{gap:6px}.big .compare{font-size:10px}.big strong{font-size:31px}.method{padding-inline:11px}.method span{font-size:11.5px}th,td{padding:12px}.toolbar{gap:6px}}
 @media(max-width:940px){.wrap{width:93%}.lead{font-size:15px}.heroGrid{grid-template-columns:40fr 60fr;gap:7px}.totals b{font-size:26px}.totals div{padding-inline:15px}.primaryLinks{gap:7px}.button{padding-inline:12px;gap:7px;font-size:13px}.maps button{font-size:11px;padding:5px 9px}.chartGrid{gap:9px}.barLabel span:first-child{flex-basis:70px;font-size:11px}.big{flex-wrap:wrap}.big .compare{display:none}.chartCard{padding:15px 12px}.badgeLine{gap:6px}.badgeLine h3{font-size:15px}.badgeLine .unit{font-size:11px}.stage{min-height:427px}.intro{padding-block:40px}.replayGrid{grid-template-columns:1fr}.method{padding-inline:16px}.method span{font-size:12.5px}.barLabel b{font-size:11px}.kicker{font-size:10px;letter-spacing:1px}.curveCard{padding-bottom:17px}.tabs{gap:19px}.heading{gap:12px}.zoom{right:6%}}
 @media(max-width:760px){
+  .sightBar .chic button{font-size:12px;padding-inline:11px}
+  #tableNote{margin:0 0 9px}
+  .curveCard .between{gap:7px}
+  #curveControl{font-size:11.5px}
   html{scroll-padding-top:61px}.head{height:60px}.wrap{width:91%}.brand{font-size:19px;gap:8px}.brand img{width:28px;height:28px}
   nav{display:none}nav.open{display:flex;position:absolute;left:0;top:60px;width:100%;height:auto;padding:6px 4.5% 18px;background:#11121d;flex-wrap:wrap;gap:22px}
   nav.open a{padding-block:8px}.actions{gap:8px}.outline{font-size:12px;padding:6px 9px;gap:7px}
@@ -232,6 +246,15 @@ h1{font-size:clamp(42px,4.7vw,76px);white-space:nowrap;letter-spacing:-.065em}
 .file:hover,.file:focus-visible{border-color:#f9a4b6;color:var(--wine);box-shadow:0 6px 16px #43102e09}
 .file b{display:block;font-size:16px;letter-spacing:-.3px;color:var(--ink)}
 .file small{display:block;color:var(--muted);font-size:12.5px;margin-top:3px}
+#buildings{margin:23px 0 12px;scroll-margin-top:18px}
+#buildings h3{margin-bottom:10px}
+#buildings table{table-layout:fixed}
+#buildings th,#buildings td{padding:10px 18px}
+#buildings th:first-child{text-align:left;width:28%}
+#buildings td{font-size:14px}
+#buildings td:last-child{font-weight:700}
+#buildings small{margin-left:12px;color:var(--muted);font-size:12px;font-weight:450}
+#buildings tfoot tr>*{background:#fff3f6;color:var(--wine);font-weight:700;border-top:1px solid #f6dfe6;border-bottom:0}
 .dataInfo{color:var(--muted);line-height:1.75;font-size:13px}
 .dataInfo summary{display:flex;align-items:center;gap:6px;cursor:pointer;width:fit-content;color:#50566d}
 .dataInfo summary:hover{color:var(--wine)}
@@ -262,6 +285,12 @@ h1{font-size:clamp(42px,4.7vw,76px);white-space:nowrap;letter-spacing:-.065em}
   #data{padding-top:26px;padding-bottom:22px}
   .dataInfo{font-size:12px}.dataInfo summary{gap:4px}
   .dataInfo table{font-size:12px}#data .meta{font-size:11.5px}
+  #buildings th,#buildings td{padding:9px 7px}
+  #buildings th:first-child{width:32%}
+  #buildings small{display:block;margin:2px 0 0;font-size:11px}
+  #buildings thead span{display:none}
+  #buildings tbody th,#buildings tfoot th{font-size:12px}
+  #buildings td{font-size:13px}
   nav.open{gap:18px}nav.open a{font-size:13px}
   .brand{font-size:17px;gap:6px}.brand img{width:26px;height:26px}
   #openR{font-size:11px;gap:4px;padding-inline:7px}

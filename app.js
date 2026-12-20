@@ -28,11 +28,16 @@ const columns = {
   micro:['SR','SPT','AT'],
 };
 const csvNames = {MAE:'MAE_v',Time:'Time (s)',AT:'AT (s)',OFC:'OFC_original',OFC_T:'OFC(T)',AUC:'AUC_OFC',
+  planar_coverage:'OFC(T)_2D_matched_GT',planar_auc:'AUC_OFC_2D_matched_GT',
+  height_coverage:'OFC(T)_height_50mm',height_auc:'AUC_OFC_height_50mm',
   LocAcc:'LocAcc@0.5m',Entry:'Room time (s)',First:'Step 1 SR',Conditional:'Conditional SR'};
 const label = {MAE:'MAE<sub>v</sub>',Time:'Time (s)',AT:'AT (s)',OFC:'기존 OFC',OFC_T:'OFC(T)',AUC:'AUC<sub>OFC</sub>',
+  planar_coverage:'2D OFC(T)',planar_auc:'2D AUC',height_coverage:'높이 OFC(T)',height_auc:'높이 AUC',
   LocAcc:'LocAcc@0.5m',Entry:'방 진입 (s)',First:'1단계 SR',Conditional:'조건부 SR'};
-const groups = {main:['Acc','SR','SR'],coverage:['OFC_T','OFC_T','OFC_T'],auc:['AUC','AUC','AUC'],
+const groups = {main:['Acc','SR','SR'],
   time:['Time','AT','AT'],steps:['Entry','First','Conditional']};
+const observation = {height:['height_coverage','height_auc'],planar:['planar_coverage','planar_auc'],original:['OFC_T','AUC']};
+const precision = k => k === 'MAE' || Object.values(observation).flat().includes(k) ? 2 : 1;
 const steps = ['첫 목표 방 진입', '1단계 성공', '조건부 성공'];
 const lower = k => ['Time','AT','Entry','MAE'].includes(k);
 const arrow = k => lower(k) ? ' ↓' : ' ↑';
@@ -41,44 +46,69 @@ const mode = () => $('criterion').value;
 const key = () => $('scope').value;
 const weight = () => db.sets[key()].length === 1 ? 'seed' : 'question';
 const current = () => db.views[key()][weight()];
-const scores = () => current().modes[mode()];
+function scores(q) {
+  const rows = current().modes[mode()][q];
+  const extra = db.visibility[key()][weight()][q];
+  if (!extra) return rows;
+  return rows.map((r,i) => ({...r, ...extra[i], stats:{...r.stats,...extra[i].stats}}));
+}
+function metricKeys(q, exportAll = false) {
+  const pairs = exportAll ? ['original','planar','height'] : [sight === 'original' ? 'original' : 'planar','height'];
+  return columns[q].flatMap(k => k === 'OFC_T' ? pairs.flatMap(v => observation[v]) : k === 'AUC' ? [] : [k]);
+}
+function observed(row) {
+  const variant = $('curveMode').value;
+  if (variant === 'original') return row;
+  return {coverage:row[variant+'_coverage'], auc:row[variant+'_auc'],
+    curve:variant === 'height' ? row.height_curve : (row.planar_curve ?? row.curve)};
+}
 const passed = r => r.task === 'Q1' ? r.correct : r['s_' + mode()];
 const scene = new Scene();
-let db, questions, selectedRun, selectedPolicy = rose, stat = 'main', task = 'Q2', page = 1;
+let db, questions, selectedRun, selectedPolicy = rose, stat = 'main', task = 'Q2', page = 1, sight = 'height';
 
 // Use the original report's aggregates and its eligible groups. The cards
 // never average across policies, buildings or seeds in the browser.
 function chart(q, metric, title) {
-  const vals = scores()[q].map(r => r.stats[metric]?.[0]);
+  const vals = scores(q).map(r => r.stats[metric]?.[0]);
+  const digits = precision(metric);
   const ours = db.policies.indexOf(rose), value = vals[ours], baseline = vals[db.policies.indexOf('sysnav')];
   const seconds = lower(metric);
   const max = seconds ? Math.max(1, ...vals.filter(Number.isFinite)) : 100;
   let comparison = '';
   if (Number.isFinite(value) && Number.isFinite(baseline)) {
-    const diff = +(value - baseline).toFixed(1);
+    const diff = +(value - baseline).toFixed(digits);
     const bad = seconds ? diff > 0 : diff < 0;
     comparison = '<span class="delta' + (bad ? ' loss' : '') + '">' + (diff > 0 ? '+' : '') +
-      fmt(diff) + (seconds ? '초' : '%p') + '</span><span class="compare">SysNav 대비</span>';
+      fmt(diff,digits) + (seconds ? '초' : '%p') + '</span><span class="compare">SysNav 대비</span>';
   }
   const order = [ours, ...db.policies.map((_,i) => i).filter(i => i !== ours)];
   const bars = order.map(i => {
     const bar = Math.min(100, Math.max(0, (vals[i] || 0) * 100 / max));
     return '<div class="barLabel' + (i === ours ? ' ours' : '') + '"><span>' + names[db.policies[i]] +
-      '</span><span class="track"><i style="--value:' + bar + '%"></i></span><b>' + fmt(vals[i]) + '</b></div>';
+      '</span><span class="track"><i style="--value:' + bar + '%"></i></span><b>' + fmt(vals[i],digits) + '</b></div>';
   }).join('');
   const unit = metric === 'Entry' ? 'Time' : (label[metric] || metric);
   return '<article class="card chartCard"><div class="badgeLine"><span class="tag">' + q + '</span><h3>' + title +
-    '</h3><span class="unit">' + unit + arrow(metric) + '</span></div><div class="big"><strong>' + fmt(value) +
+    '</h3><span class="unit">' + unit + arrow(metric) + '</span></div><div class="big"><strong>' + fmt(value,digits) +
     '<small>' + (value == null ? '' : seconds ? '초' : '%') + '</small></strong>' + comparison + '</div>' + bars + '</article>';
 }
 
 function charts() {
   const v = current();
   const total = howMany(v);
-  const eligible = tasks.reduce((n,q) => n + v.counts[q][2], 0);
+  const visibility = stat === 'coverage' || stat === 'auc';
+  const coverageKey = sight === 'original' ? 'coverage' : sight + '_coverage';
+  const eligible = new Set(db.runs.filter(r => db.sets[key()].includes(r.tag) && (weight() === 'seed' || r.common)
+    && r[coverageKey] != null).map(r => JSON.stringify([r.scene,r.task,r.query]))).size;
+  const metrics = visibility ? tasks.map(() => observation[sight][stat === 'auc' ? 1 : 0]) : groups[stat];
+  $('sightBar').hidden = !visibility;
+  $('sightNote').textContent = {height:'카메라 0.85m · 물체 중심 높이 · 차단 허용폭 ±5cm',
+    planar:'높이 반영 방식과 동일한 정답 물체로 비교합니다.',
+    original:'기존 R의 GT를 사용합니다. ID가 없는 문항은 제외합니다.'}[sight];
+  press('sight', sight);
   $('cohort').textContent = 'ROSE-Nav R2 기준 · 질의 ' + total + '개 · ' + v.n.toLocaleString('ko-KR') +
     '회 · ' + (weight() === 'seed' ? '시드 평균' : '공통 시행, 질의 동일 가중');
-  $('charts').innerHTML = groups[stat].map((k,i) => stat === 'steps' ?
+  $('charts').innerHTML = metrics.map((k,i) => stat === 'steps' ?
     chart('Q3', k, steps[i]) : chart(tasks[i], k, titles[tasks[i]])).join('');
   const notes = {
     main:'Q1은 수량 정답률, Q2와 Q3는 ' + (mode() === 'near' ? '근접' : '엄격') + ' 성공률을 표시합니다.',
@@ -89,27 +119,36 @@ function charts() {
   };
   $('formula').textContent = notes[stat] + ' 증감은 SysNav 대비 차이입니다.' +
     (weight() === 'seed' && db.views[key()].question.omitted ? ' 정책별 시행 수가 다릅니다.' : '');
-  $('openR').href = $('report').href = rReport + '?weight=' + weight() + '&mode=' + mode() + '#' + key();
+  const params = new URLSearchParams({weight:weight(),mode:mode(),baseline:sight === 'original'?'original':'planar',chart:sight});
+  $('openR').href = $('report').href = rReport + '?' + params + '#' + key();
   press('stat', stat);
 }
 
 function metrics() {
-  const rows = scores()[task], cols = columns[task];
+  const rows = scores(task), cols = metricKeys(task);
   const best = cols.map(k => {
     const values = rows.map(r => r.stats[k]?.[0]).filter(Number.isFinite);
     return lower(k) ? Math.min(...values) : Math.max(...values);
   });
-  const head = ['정책','질의','시행',...cols.map(k => (label[k] || k) + arrow(k))];
+  const head = ['정책','질의','시행',...cols.map(k => (observation.original.includes(k) ? '원본 ' : '') + (label[k] || k) + arrow(k))];
+  const missing = rows.reduce((n,row) => n + (row.planar ?? row.covered) - row.covered, 0);
+  $('tableNote').hidden = task === 'micro';
+  $('tableNote').textContent = (sight === 'original' ? '기존 R의 2D 값' : '동일 GT의 2D 값') +
+    '과 높이 반영 값을 비교합니다.' + (missing ? (sight === 'original' ?
+      ' 기존 2D 집계에서는 HB2 빨간 베개 ' + missing + '회가 제외됩니다.' :
+      ' 두 방식 모두 HB2 빨간 베개 ' + missing + '회에 GT 85, 213을 적용했습니다.') : '');
   $('metrics').innerHTML = '<table aria-label="' + task + ' 정책별 지표"><thead><tr>' +
-    head.map(s => '<th scope="col">' + s + '</th>').join('') + '</tr></thead><tbody>' +
+    head.map((s,i) => '<th scope="col" class="'+ (observation.height.includes(cols[i-3])?'height':'') +'">' + s + '</th>').join('') + '</tr></thead><tbody>' +
     rows.map((row,i) => {
       const p = db.policies[i];
       return '<tr class="' + (p === rose ? 'ours' : '') + '"><th scope="row">' + names[p] +
         '</th><td>' + row.q + '</td><td>' + row.n + '</td>' + cols.map((k,j) => {
           const [mean, sd, n] = row.stats[k] || [null, null, 0];
-          const digits = k === 'MAE' ? 2 : 1;
+          const digits = precision(k);
+          const count = observation.height.includes(k) ? row.height : observation.planar.includes(k) ? row.planar :
+            observation.original.includes(k) ? row.covered : null;
           const title = '유효 ' + (weight() === 'seed' ? '시드 ' : '질의 ') + n + '개' +
-            (['AUC','OFC_T'].includes(k) ? ' · 관측 지표 산출 ' + row.covered + '/' + row.n + '회' : '');
+            (count != null ? ' · 관측 지표 산출 ' + count + '/' + row.n + '회' : '');
           return '<td data-key="' + k + '" class="' + (mean != null && Math.abs(mean - best[j]) < 1e-9 ? 'win' : '') + '" title="' + title + '">' + fmt(mean,digits) +
             (sd == null ? '' : '<small> ±' + fmt(sd,digits) + '</small>') + '</td>';
         }).join('') + '</tr>';
@@ -123,8 +162,8 @@ function exportResults() {
   const rows = [['version','weighting','criterion','task','policy','questions','runs','metric','mean','seed_sd','valid_groups']];
   for (const q of Object.keys(columns)) {
     const group = q === 'micro' ? (weight() === 'seed' ? 'Q2+Q3 micro' : 'Q2+Q3 macro') : q;
-    scores()[q].forEach((row,i) => {
-      for (const k of columns[q]) {
+    scores(q).forEach((row,i) => {
+      for (const k of metricKeys(q,true)) {
         rows.push([db.sets[key()].join('+'),weight(),mode(),group,db.policies[i],row.q,row.n,csvNames[k] || k,...(row.stats[k] || [null,null,0])]);
       }
     });
@@ -138,12 +177,12 @@ function exportResults() {
 }
 
 function curve() {
-  const r = selectedRun;
-  if (!r) return;
-  const T = r.task === 'Q3' ? 600 : 420;
+  if (!selectedRun) return;
+  const r = observed(selectedRun);
+  const T = selectedRun.task === 'Q3' ? 600 : 420;
   $('coverageNote').textContent = 'OFC(T) ' + pct(r.coverage) + ' · AUC ' + pct(r.auc) + ' · ' + T + '초 기준';
   if (r.coverage == null) {
-    $('curve').innerHTML = '<p class="empty">정답 외곽점이 없어 OFC를 계산하지 않았습니다.</p>';
+    $('curve').innerHTML = '<p class="empty">이 기준으로 계산할 수 있는 관측 기록이 없습니다.</p>';
     return;
   }
   const w = Math.max(250, $('curve').clientWidth), right = w - 20;
@@ -178,7 +217,7 @@ function selectRun(policy) {
     if (!row) return start + ' disabled><b>' + names[p] + '</b><span>기록 없음</span></button>';
     const time = row.task === 'Q1' ? row.tau : row.elapsed_s;
     return start + ' aria-pressed="' + (p === r.policy) + '"><b>' + names[p] + '</b><span>' + fmt(time) + ' s</span>' +
-      '<span>OFC(T) ' + pct(row.coverage) + '</span>' + (passed(row) ? '<em>성공</em>' : '<em class="fail">실패</em>') + icon('chev') + '</button>';
+      '<span>OFC(T) ' + pct(observed(row).coverage) + '</span>' + (passed(row) ? '<em>성공</em>' : '<em class="fail">실패</em>') + icon('chev') + '</button>';
   }).join('');
   const first = r['first_' + mode()];
   const info = r.task === 'Q1' ? '응답 ' + (r.pred ?? '없음') + ' · 정답 ' + r.gt :
@@ -285,6 +324,12 @@ function wire() {
   $('scope').onchange = () => { charts(); metrics(); };
   $('criterion').onchange = () => { charts(); metrics(); search(); selectRun(selectedPolicy); };
   $('export').onclick = exportResults;
+  $('curveMode').onchange = () => { selectRun(selectedPolicy); curve(); };
+  all('[data-sight]').forEach(b => b.onclick = () => {
+    sight = b.dataset.sight;
+    $('curveMode').value = sight;
+    charts(); metrics(); selectRun(selectedPolicy); curve();
+  });
   all('[data-stat]').forEach(b => b.onclick = () => {
     stat = b.dataset.stat;
     if (stat === 'steps') task = 'Q3';
@@ -320,26 +365,50 @@ function wire() {
   };
 }
 
+function buildingSummary(tags) {
+  // Use inventory counts, independent of the selected scoring mode and number of seeds.
+  const scenes = [...new Set(tags.map(tag => db.tags[tag]))].sort();
+  const totals = tasks.map(() => 0);
+  function row(name, versions, counts) {
+    const sum = counts.reduce((a,b) => a+b, 0);
+    return '<tr><th scope="row">' + escape(name) +
+      (versions.length ? '<small>' + escape(versions.join(' + ')) + '</small>' : '') +
+      '</th>' + [...counts,sum].map(n => '<td>' + n + '</td>').join('') + '</tr>';
+  }
+  $('buildingRows').innerHTML = scenes.map(scene => {
+    const versions = tags.filter(t => db.tags[t] === scene);
+    const counts = tasks.map((task,i) => {
+      const n = versions.reduce((sum,t) => sum + db.views[t].seed.counts[task][0], 0);
+      totals[i] += n;
+      return n;
+    });
+    return row('홈빌딩 ' + scene.split('_').at(-1), versions, counts);
+  }).join('');
+  $('buildingTotal').innerHTML = row('전체', [], totals);
+}
+
 function dataSummary(tags) {
+  buildingSummary(tags);
   const n = db.runs.length.toLocaleString('ko-KR');
   const texts = new Set(questions.map(q => q.query)).size;
   const full = db.runs.filter(r => r.common).length.toLocaleString('ko-KR');
   $('questionFile').textContent = questions.length + '개 질의 · 영어 ' + texts + '문장 · CSV';
   $('trialFile').textContent = n + '회 · 정책과 시드별 · CSV';
   $('metricFile').textContent = Object.keys(db.views).length + '개 범위 · 근접과 엄격 · CSV';
-  $('dataSummary').textContent = '전체 ' + n + '회 중 공통 시행 ' + full + '회 · 버전별 구성 보기';
+  $('dataSummary').textContent = '전체 ' + n + '회 중 공통 시행 ' + full + '회 · 버전별 상세 보기';
   $('breakdown').innerHTML = '<table aria-label="버전별 질의와 시행 수"><thead><tr><th>버전</th><th>환경</th>' +
-    '<th>Q1</th><th>Q2</th><th>Q3</th><th>전체 시행</th><th>공통 시행</th></tr></thead><tbody>' +
-    tags.map(tag => {
+    '<th>Q1</th><th>Q2</th><th>Q3</th><th>질의 합계</th><th>전체 시행</th><th>공통 시행</th></tr></thead><tbody>' +
+    [...tags].sort((a,b) => db.tags[a].localeCompare(db.tags[b])).map(tag => {
       const v = db.views[tag];
       return '<tr><th scope="row">' + escape(tag) + '</th><td>홈빌딩 ' + escape(db.tags[tag].split('_').at(-1)) + '</td>' +
         tasks.map(q => '<td>' + v.seed.counts[q][0] + '</td>').join('') +
-        '<td>' + v.seed.n + '</td><td>' + v.question.n + '</td></tr>';
+        '<td>' + howMany(v.seed) + '</td><td>' + v.seed.n + '</td><td>' + v.question.n + '</td></tr>';
     }).join('') + '</tbody></table>';
 }
 
 async function init() {
   db = await loadData();
+  if (!db.visibility) throw new Error('높이 지표가 있는 R 평가표가 필요합니다.');
   const groups = new Map();
   for (const r of db.runs) {
     const id = JSON.stringify([r.tag,r.task,r.query]);
@@ -350,6 +419,9 @@ async function init() {
   if (!questions.length) throw new Error('채점된 질의가 없습니다.');
   const tags = Object.keys(db.tags).filter(t => questions.some(q => q.tag === t)).sort();
   const params = new URLSearchParams(location.search);
+  if (['main','coverage','auc','time','steps'].includes(params.get('stat'))) stat = params.get('stat');
+  if (['height','planar','original'].includes(params.get('sight'))) sight = params.get('sight');
+  $('curveMode').value = sight;
   const scope = params.get('scope') || 'all';
   options('scope', Object.entries(scopes).filter(([k]) => db.views[k]), scope);
   if (params.get('mode') === 'strict') $('criterion').value = 'strict';
@@ -366,7 +438,7 @@ async function init() {
   const selected = db.runs.find(r => r.id && r.id === params.get('trial'));
   if (selected) openQuestion(questions.find(q => q.runs.includes(selected)).id, selected);
   else queries();
-  if (['#data','#results','#replay','#queries'].includes(location.hash)) {
+  if (['#data','#buildings','#results','#replay','#queries'].includes(location.hash)) {
     $(location.hash.slice(1)).scrollIntoView({behavior:'instant'});
   }
 }
