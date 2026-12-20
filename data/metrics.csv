@@ -1,59 +1,59 @@
 ﻿scope,tags,weighting,criterion,task,policy,questions,runs,metric,mean,seed_sd,valid_groups
-all,v38+v39+v48+v49,question,near,Q1,sysnav,18,62,Acc,82.96296296296296,,18
-all,v38+v39+v48+v49,question,near,Q1,sysnav,18,62,MAE,0.24074074074074073,,18
-all,v38+v39+v48+v49,question,near,Q1,sysnav,18,62,VR,100.0,,18
-all,v38+v39+v48+v49,question,near,Q1,sysnav,18,62,Time,282.3184259259259,,18
-all,v38+v39+v48+v49,question,near,Q1,sysnav,18,62,OFC,21.770594601476954,,17
-all,v38+v39+v48+v49,question,near,Q1,sysnav,18,62,OFC_T,21.50321492233257,,17
-all,v38+v39+v48+v49,question,near,Q1,sysnav,18,62,AUC,12.758428674500104,,17
-all,v38+v39+v48+v49,question,near,Q1,sysnav,18,62,planar_coverage,20.308591871091874,,18
-all,v38+v39+v48+v49,question,near,Q1,sysnav,18,62,planar_auc,12.04962708147232,,18
-all,v38+v39+v48+v49,question,near,Q1,sysnav,18,62,height_coverage,37.53544372294372,,18
-all,v38+v39+v48+v49,question,near,Q1,sysnav,18,62,height_auc,22.640448936645367,,18
-all,v38+v39+v48+v49,question,near,Q1,frontier,18,62,Acc,83.61111111111111,,18
-all,v38+v39+v48+v49,question,near,Q1,frontier,18,62,MAE,0.18611111111111112,,18
-all,v38+v39+v48+v49,question,near,Q1,frontier,18,62,VR,100.0,,18
-all,v38+v39+v48+v49,question,near,Q1,frontier,18,62,Time,282.5786111111111,,18
-all,v38+v39+v48+v49,question,near,Q1,frontier,18,62,OFC,25.744525082760376,,17
-all,v38+v39+v48+v49,question,near,Q1,frontier,18,62,OFC_T,25.744525082760376,,17
-all,v38+v39+v48+v49,question,near,Q1,frontier,18,62,AUC,16.088673628542328,,17
-all,v38+v39+v48+v49,question,near,Q1,frontier,18,62,planar_coverage,24.31427368927369,,18
-all,v38+v39+v48+v49,question,near,Q1,frontier,18,62,planar_auc,15.194858426956642,,18
-all,v38+v39+v48+v49,question,near,Q1,frontier,18,62,height_coverage,43.408068783068785,,18
-all,v38+v39+v48+v49,question,near,Q1,frontier,18,62,height_auc,28.116967235421107,,18
-all,v38+v39+v48+v49,question,near,Q1,room,18,62,Acc,92.31481481481482,,18
-all,v38+v39+v48+v49,question,near,Q1,room,18,62,MAE,0.12129629629629629,,18
-all,v38+v39+v48+v49,question,near,Q1,room,18,62,VR,100.0,,18
-all,v38+v39+v48+v49,question,near,Q1,room,18,62,Time,294.38046296296295,,18
-all,v38+v39+v48+v49,question,near,Q1,room,18,62,OFC,28.738540870893814,,17
-all,v38+v39+v48+v49,question,near,Q1,room,18,62,OFC_T,28.738540870893814,,17
-all,v38+v39+v48+v49,question,near,Q1,room,18,62,AUC,17.20410538457807,,17
-all,v38+v39+v48+v49,question,near,Q1,room,18,62,planar_coverage,27.141955266955268,,18
-all,v38+v39+v48+v49,question,near,Q1,room,18,62,planar_auc,16.248321752101514,,18
-all,v38+v39+v48+v49,question,near,Q1,room,18,62,height_coverage,43.35425685425685,,18
-all,v38+v39+v48+v49,question,near,Q1,room,18,62,height_auc,26.936053605069972,,18
-all,v38+v39+v48+v49,question,near,Q1,hull,18,62,Acc,89.25925925925927,,18
-all,v38+v39+v48+v49,question,near,Q1,hull,18,62,MAE,0.2037037037037037,,18
-all,v38+v39+v48+v49,question,near,Q1,hull,18,62,VR,100.0,,18
-all,v38+v39+v48+v49,question,near,Q1,hull,18,62,Time,270.7187962962963,,18
-all,v38+v39+v48+v49,question,near,Q1,hull,18,62,OFC,23.997326203208555,,17
-all,v38+v39+v48+v49,question,near,Q1,hull,18,62,OFC_T,23.997326203208555,,17
-all,v38+v39+v48+v49,question,near,Q1,hull,18,62,AUC,15.734885166187686,,17
-all,v38+v39+v48+v49,question,near,Q1,hull,18,62,planar_coverage,22.66414141414141,,18
-all,v38+v39+v48+v49,question,near,Q1,hull,18,62,planar_auc,14.86072487917726,,18
-all,v38+v39+v48+v49,question,near,Q1,hull,18,62,height_coverage,37.89935064935065,,18
-all,v38+v39+v48+v49,question,near,Q1,hull,18,62,height_auc,24.66852161567489,,18
-all,v38+v39+v48+v49,question,near,Q1,room_hull_R2,18,62,Acc,92.68518518518518,,18
-all,v38+v39+v48+v49,question,near,Q1,room_hull_R2,18,62,MAE,0.11018518518518518,,18
-all,v38+v39+v48+v49,question,near,Q1,room_hull_R2,18,62,VR,100.0,,18
-all,v38+v39+v48+v49,question,near,Q1,room_hull_R2,18,62,Time,271.2849074074074,,18
-all,v38+v39+v48+v49,question,near,Q1,room_hull_R2,18,62,OFC,32.17086834733894,,17
-all,v38+v39+v48+v49,question,near,Q1,room_hull_R2,18,62,OFC_T,31.88375350140056,,17
-all,v38+v39+v48+v49,question,near,Q1,room_hull_R2,18,62,AUC,21.113308050492922,,17
-all,v38+v39+v48+v49,question,near,Q1,room_hull_R2,18,62,planar_coverage,30.11243386243386,,18
-all,v38+v39+v48+v49,question,near,Q1,room_hull_R2,18,62,planar_auc,19.940346492132207,,18
-all,v38+v39+v48+v49,question,near,Q1,room_hull_R2,18,62,height_coverage,49.434824434824435,,18
-all,v38+v39+v48+v49,question,near,Q1,room_hull_R2,18,62,height_auc,33.33794595043405,,18
+all,v38+v39+v48+v49,question,near,Q1,sysnav,20,66,Acc,82.16666666666666,,20
+all,v38+v39+v48+v49,question,near,Q1,sysnav,20,66,MAE,0.24166666666666667,,20
+all,v38+v39+v48+v49,question,near,Q1,sysnav,20,66,VR,100.0,,20
+all,v38+v39+v48+v49,question,near,Q1,sysnav,20,66,Time,296.32908333333336,,20
+all,v38+v39+v48+v49,question,near,Q1,sysnav,20,66,OFC,19.47895306447938,,19
+all,v38+v39+v48+v49,question,near,Q1,sysnav,20,66,OFC_T,19.239718614718615,,19
+all,v38+v39+v48+v49,question,near,Q1,sysnav,20,66,AUC,11.415436182447461,,19
+all,v38+v39+v48+v49,question,near,Q1,sysnav,20,66,planar_coverage,18.277732683982684,,20
+all,v38+v39+v48+v49,question,near,Q1,sysnav,20,66,planar_auc,10.844664373325088,,20
+all,v38+v39+v48+v49,question,near,Q1,sysnav,20,66,height_coverage,35.03189935064935,,20
+all,v38+v39+v48+v49,question,near,Q1,sysnav,20,66,height_auc,20.5528326144094,,20
+all,v38+v39+v48+v49,question,near,Q1,frontier,20,66,Acc,85.25,,20
+all,v38+v39+v48+v49,question,near,Q1,frontier,20,66,MAE,0.1675,,20
+all,v38+v39+v48+v49,question,near,Q1,frontier,20,66,VR,100.0,,20
+all,v38+v39+v48+v49,question,near,Q1,frontier,20,66,Time,281.06325,,20
+all,v38+v39+v48+v49,question,near,Q1,frontier,20,66,OFC,23.34417259726857,,19
+all,v38+v39+v48+v49,question,near,Q1,frontier,20,66,OFC_T,23.34417259726857,,19
+all,v38+v39+v48+v49,question,near,Q1,frontier,20,66,AUC,14.498881063190828,,19
+all,v38+v39+v48+v49,question,near,Q1,frontier,20,66,planar_coverage,22.176963967405143,,20
+all,v38+v39+v48+v49,question,near,Q1,frontier,20,66,planar_auc,13.773937010031286,,20
+all,v38+v39+v48+v49,question,near,Q1,frontier,20,66,height_coverage,41.861379551820725,,20
+all,v38+v39+v48+v49,question,near,Q1,frontier,20,66,height_auc,26.668398429712795,,20
+all,v38+v39+v48+v49,question,near,Q1,room,20,66,Acc,93.08333333333334,,20
+all,v38+v39+v48+v49,question,near,Q1,room,20,66,MAE,0.10916666666666666,,20
+all,v38+v39+v48+v49,question,near,Q1,room,20,66,VR,100.0,,20
+all,v38+v39+v48+v49,question,near,Q1,room,20,66,Time,301.99241666666666,,20
+all,v38+v39+v48+v49,question,near,Q1,room,20,66,OFC,27.106620160025734,,19
+all,v38+v39+v48+v49,question,near,Q1,room,20,66,OFC_T,27.106620160025734,,19
+all,v38+v39+v48+v49,question,near,Q1,room,20,66,AUC,15.887529939407978,,19
+all,v38+v39+v48+v49,question,near,Q1,room,20,66,planar_coverage,25.751289152024448,,20
+all,v38+v39+v48+v49,question,near,Q1,room,20,66,planar_auc,15.093153442437579,,20
+all,v38+v39+v48+v49,question,near,Q1,room,20,66,height_coverage,42.989419404125286,,20
+all,v38+v39+v48+v49,question,near,Q1,room,20,66,height_auc,26.857703263237113,,20
+all,v38+v39+v48+v49,question,near,Q1,hull,20,66,Acc,90.33333333333334,,20
+all,v38+v39+v48+v49,question,near,Q1,hull,20,66,MAE,0.18333333333333332,,20
+all,v38+v39+v48+v49,question,near,Q1,hull,20,66,VR,100.0,,20
+all,v38+v39+v48+v49,question,near,Q1,hull,20,66,Time,271.71191666666664,,20
+all,v38+v39+v48+v49,question,near,Q1,hull,20,66,OFC,23.01927948212778,,19
+all,v38+v39+v48+v49,question,near,Q1,hull,20,66,OFC_T,23.01927948212778,,19
+all,v38+v39+v48+v49,question,near,Q1,hull,20,66,AUC,14.96982427739836,,19
+all,v38+v39+v48+v49,question,near,Q1,hull,20,66,planar_coverage,21.86831550802139,,20
+all,v38+v39+v48+v49,question,near,Q1,hull,20,66,planar_auc,14.221333063528443,,20
+all,v38+v39+v48+v49,question,near,Q1,hull,20,66,height_coverage,38.227062643239115,,20
+all,v38+v39+v48+v49,question,near,Q1,hull,20,66,height_auc,24.31786576596548,,20
+all,v38+v39+v48+v49,question,near,Q1,room_hull_R2,20,66,Acc,93.41666666666666,,20
+all,v38+v39+v48+v49,question,near,Q1,room_hull_R2,20,66,MAE,0.09916666666666665,,20
+all,v38+v39+v48+v49,question,near,Q1,room_hull_R2,20,66,VR,100.0,,20
+all,v38+v39+v48+v49,question,near,Q1,room_hull_R2,20,66,Time,269.15891666666664,,20
+all,v38+v39+v48+v49,question,near,Q1,room_hull_R2,20,66,OFC,28.784461152882205,,19
+all,v38+v39+v48+v49,question,near,Q1,room_hull_R2,20,66,OFC_T,28.527568922305765,,19
+all,v38+v39+v48+v49,question,near,Q1,room_hull_R2,20,66,AUC,18.89085457149367,,19
+all,v38+v39+v48+v49,question,near,Q1,room_hull_R2,20,66,planar_coverage,27.101190476190474,,20
+all,v38+v39+v48+v49,question,near,Q1,room_hull_R2,20,66,planar_auc,17.946311842918984,,20
+all,v38+v39+v48+v49,question,near,Q1,room_hull_R2,20,66,height_coverage,47.408008658008654,,20
+all,v38+v39+v48+v49,question,near,Q1,room_hull_R2,20,66,height_auc,32.13160175221604,,20
 all,v38+v39+v48+v49,question,near,Q2,sysnav,20,76,SR,78.0,,20
 all,v38+v39+v48+v49,question,near,Q2,sysnav,20,76,SPT,39.53566666666667,,20
 all,v38+v39+v48+v49,question,near,Q2,sysnav,20,76,AT,295.87948717948717,,19
@@ -114,141 +114,141 @@ all,v38+v39+v48+v49,question,near,Q2,room_hull_R2,20,76,planar_coverage,30.08045
 all,v38+v39+v48+v49,question,near,Q2,room_hull_R2,20,76,planar_auc,21.20542587862651,,20
 all,v38+v39+v48+v49,question,near,Q2,room_hull_R2,20,76,height_coverage,36.331049097960864,,20
 all,v38+v39+v48+v49,question,near,Q2,room_hull_R2,20,76,height_auc,24.60268564336574,,20
-all,v38+v39+v48+v49,question,near,Q3,sysnav,19,71,SR,83.6842105263158,,19
-all,v38+v39+v48+v49,question,near,Q3,sysnav,19,71,SPT,57.44043859649123,,19
-all,v38+v39+v48+v49,question,near,Q3,sysnav,19,71,AT,188.162893081761,,19
-all,v38+v39+v48+v49,question,near,Q3,sysnav,19,71,OFC,34.98409997966953,,19
-all,v38+v39+v48+v49,question,near,Q3,sysnav,19,71,OFC_T,43.33033551564031,,19
-all,v38+v39+v48+v49,question,near,Q3,sysnav,19,71,AUC,33.8160301954707,,19
-all,v38+v39+v48+v49,question,near,Q3,sysnav,19,71,Entry,160.09855555555555,,9
-all,v38+v39+v48+v49,question,near,Q3,sysnav,19,71,First,94.73684210526316,,19
-all,v38+v39+v48+v49,question,near,Q3,sysnav,19,71,Conditional,88.33333333333333,,19
-all,v38+v39+v48+v49,question,near,Q3,sysnav,19,71,planar_coverage,43.33033551564031,,19
-all,v38+v39+v48+v49,question,near,Q3,sysnav,19,71,planar_auc,33.8160301954707,,19
-all,v38+v39+v48+v49,question,near,Q3,sysnav,19,71,height_coverage,52.513107508009824,,19
-all,v38+v39+v48+v49,question,near,Q3,sysnav,19,71,height_auc,41.645548035767376,,19
-all,v38+v39+v48+v49,question,near,Q3,frontier,19,71,SR,78.94736842105263,,19
-all,v38+v39+v48+v49,question,near,Q3,frontier,19,71,SPT,56.251842105263165,,19
-all,v38+v39+v48+v49,question,near,Q3,frontier,19,71,AT,172.486,,18
-all,v38+v39+v48+v49,question,near,Q3,frontier,19,71,OFC,32.948600750004616,,19
-all,v38+v39+v48+v49,question,near,Q3,frontier,19,71,OFC_T,41.80425296030612,,19
-all,v38+v39+v48+v49,question,near,Q3,frontier,19,71,AUC,31.860590298329814,,19
-all,v38+v39+v48+v49,question,near,Q3,frontier,19,71,Entry,154.2198888888889,,9
-all,v38+v39+v48+v49,question,near,Q3,frontier,19,71,First,91.57894736842105,,19
-all,v38+v39+v48+v49,question,near,Q3,frontier,19,71,Conditional,86.20689655172414,,19
-all,v38+v39+v48+v49,question,near,Q3,frontier,19,71,planar_coverage,41.80425296030612,,19
-all,v38+v39+v48+v49,question,near,Q3,frontier,19,71,planar_auc,31.860590298329814,,19
-all,v38+v39+v48+v49,question,near,Q3,frontier,19,71,height_coverage,49.496684797474806,,19
-all,v38+v39+v48+v49,question,near,Q3,frontier,19,71,height_auc,38.51420373588985,,19
-all,v38+v39+v48+v49,question,near,Q3,room,19,71,SR,84.21052631578948,,19
-all,v38+v39+v48+v49,question,near,Q3,room,19,71,SPT,61.310438596491224,,19
-all,v38+v39+v48+v49,question,near,Q3,room,19,71,AT,163.163125,,19
-all,v38+v39+v48+v49,question,near,Q3,room,19,71,OFC,32.45323170832939,,19
-all,v38+v39+v48+v49,question,near,Q3,room,19,71,OFC_T,41.59042017701407,,19
-all,v38+v39+v48+v49,question,near,Q3,room,19,71,AUC,32.58295505315071,,19
-all,v38+v39+v48+v49,question,near,Q3,room,19,71,Entry,133.3828888888889,,9
-all,v38+v39+v48+v49,question,near,Q3,room,19,71,First,95.26315789473684,,19
-all,v38+v39+v48+v49,question,near,Q3,room,19,71,Conditional,88.39779005524862,,19
-all,v38+v39+v48+v49,question,near,Q3,room,19,71,planar_coverage,41.59042017701407,,19
-all,v38+v39+v48+v49,question,near,Q3,room,19,71,planar_auc,32.58295505315071,,19
-all,v38+v39+v48+v49,question,near,Q3,room,19,71,height_coverage,51.41331743799183,,19
-all,v38+v39+v48+v49,question,near,Q3,room,19,71,height_auc,41.11157983573254,,19
-all,v38+v39+v48+v49,question,near,Q3,hull,19,71,SR,71.05263157894737,,19
-all,v38+v39+v48+v49,question,near,Q3,hull,19,71,SPT,51.853157894736846,,19
-all,v38+v39+v48+v49,question,near,Q3,hull,19,71,AT,162.1288888888889,,17
-all,v38+v39+v48+v49,question,near,Q3,hull,19,71,OFC,32.07907048083999,,19
-all,v38+v39+v48+v49,question,near,Q3,hull,19,71,OFC_T,40.10069374417618,,19
-all,v38+v39+v48+v49,question,near,Q3,hull,19,71,AUC,29.83190734018738,,19
-all,v38+v39+v48+v49,question,near,Q3,hull,19,71,Entry,177.25188888888889,,9
-all,v38+v39+v48+v49,question,near,Q3,hull,19,71,First,91.57894736842105,,19
-all,v38+v39+v48+v49,question,near,Q3,hull,19,71,Conditional,77.58620689655173,,19
-all,v38+v39+v48+v49,question,near,Q3,hull,19,71,planar_coverage,40.10069374417618,,19
-all,v38+v39+v48+v49,question,near,Q3,hull,19,71,planar_auc,29.83190734018738,,19
-all,v38+v39+v48+v49,question,near,Q3,hull,19,71,height_coverage,46.90454048223344,,19
-all,v38+v39+v48+v49,question,near,Q3,hull,19,71,height_auc,35.75630131043497,,19
-all,v38+v39+v48+v49,question,near,Q3,room_hull_R2,19,71,SR,86.84210526315789,,19
-all,v38+v39+v48+v49,question,near,Q3,room_hull_R2,19,71,SPT,67.83105263157894,,19
-all,v38+v39+v48+v49,question,near,Q3,room_hull_R2,19,71,AT,131.3490909090909,,19
-all,v38+v39+v48+v49,question,near,Q3,room_hull_R2,19,71,OFC,31.349742243834726,,19
-all,v38+v39+v48+v49,question,near,Q3,room_hull_R2,19,71,OFC_T,40.43283296570101,,19
-all,v38+v39+v48+v49,question,near,Q3,room_hull_R2,19,71,AUC,33.61806176006718,,19
-all,v38+v39+v48+v49,question,near,Q3,room_hull_R2,19,71,Entry,117.58266666666665,,9
-all,v38+v39+v48+v49,question,near,Q3,room_hull_R2,19,71,First,93.15789473684211,,19
-all,v38+v39+v48+v49,question,near,Q3,room_hull_R2,19,71,Conditional,93.22033898305085,,19
-all,v38+v39+v48+v49,question,near,Q3,room_hull_R2,19,71,planar_coverage,40.43283296570101,,19
-all,v38+v39+v48+v49,question,near,Q3,room_hull_R2,19,71,planar_auc,33.61806176006718,,19
-all,v38+v39+v48+v49,question,near,Q3,room_hull_R2,19,71,height_coverage,50.78684299076367,,19
-all,v38+v39+v48+v49,question,near,Q3,room_hull_R2,19,71,height_auc,42.47352534950348,,19
-all,v38+v39+v48+v49,question,near,Q2+Q3 macro,sysnav,39,147,SR,80.76923076923077,,39
-all,v38+v39+v48+v49,question,near,Q2+Q3 macro,sysnav,39,147,SPT,48.25850427350427,,39
-all,v38+v39+v48+v49,question,near,Q2+Q3 macro,sysnav,39,147,AT,241.50825396825397,,38
-all,v38+v39+v48+v49,question,near,Q2+Q3 macro,frontier,39,147,SR,80.25641025641026,,39
-all,v38+v39+v48+v49,question,near,Q2+Q3 macro,frontier,39,147,SPT,48.4591452991453,,39
-all,v38+v39+v48+v49,question,near,Q2+Q3 macro,frontier,39,147,AT,237.71757188498404,,38
-all,v38+v39+v48+v49,question,near,Q2+Q3 macro,room,39,147,SR,79.48717948717949,,39
-all,v38+v39+v48+v49,question,near,Q2+Q3 macro,room,39,147,SPT,52.08675213675213,,39
-all,v38+v39+v48+v49,question,near,Q2+Q3 macro,room,39,147,AT,206.82903225806453,,37
-all,v38+v39+v48+v49,question,near,Q2+Q3 macro,hull,39,147,SR,75.64102564102564,,39
-all,v38+v39+v48+v49,question,near,Q2+Q3 macro,hull,39,147,SPT,46.68008547008547,,39
-all,v38+v39+v48+v49,question,near,Q2+Q3 macro,hull,39,147,AT,229.72406779661017,,36
-all,v38+v39+v48+v49,question,near,Q2+Q3 macro,room_hull_R2,39,147,SR,86.15384615384616,,39
-all,v38+v39+v48+v49,question,near,Q2+Q3 macro,room_hull_R2,39,147,SPT,55.73863247863248,,39
-all,v38+v39+v48+v49,question,near,Q2+Q3 macro,room_hull_R2,39,147,AT,211.8202380952381,,38
-all,v38+v39+v48+v49,question,strict,Q1,sysnav,18,62,Acc,82.96296296296296,,18
-all,v38+v39+v48+v49,question,strict,Q1,sysnav,18,62,MAE,0.24074074074074073,,18
-all,v38+v39+v48+v49,question,strict,Q1,sysnav,18,62,VR,100.0,,18
-all,v38+v39+v48+v49,question,strict,Q1,sysnav,18,62,Time,282.3184259259259,,18
-all,v38+v39+v48+v49,question,strict,Q1,sysnav,18,62,OFC,21.770594601476954,,17
-all,v38+v39+v48+v49,question,strict,Q1,sysnav,18,62,OFC_T,21.50321492233257,,17
-all,v38+v39+v48+v49,question,strict,Q1,sysnav,18,62,AUC,12.758428674500104,,17
-all,v38+v39+v48+v49,question,strict,Q1,sysnav,18,62,planar_coverage,20.308591871091874,,18
-all,v38+v39+v48+v49,question,strict,Q1,sysnav,18,62,planar_auc,12.04962708147232,,18
-all,v38+v39+v48+v49,question,strict,Q1,sysnav,18,62,height_coverage,37.53544372294372,,18
-all,v38+v39+v48+v49,question,strict,Q1,sysnav,18,62,height_auc,22.640448936645367,,18
-all,v38+v39+v48+v49,question,strict,Q1,frontier,18,62,Acc,83.61111111111111,,18
-all,v38+v39+v48+v49,question,strict,Q1,frontier,18,62,MAE,0.18611111111111112,,18
-all,v38+v39+v48+v49,question,strict,Q1,frontier,18,62,VR,100.0,,18
-all,v38+v39+v48+v49,question,strict,Q1,frontier,18,62,Time,282.5786111111111,,18
-all,v38+v39+v48+v49,question,strict,Q1,frontier,18,62,OFC,25.744525082760376,,17
-all,v38+v39+v48+v49,question,strict,Q1,frontier,18,62,OFC_T,25.744525082760376,,17
-all,v38+v39+v48+v49,question,strict,Q1,frontier,18,62,AUC,16.088673628542328,,17
-all,v38+v39+v48+v49,question,strict,Q1,frontier,18,62,planar_coverage,24.31427368927369,,18
-all,v38+v39+v48+v49,question,strict,Q1,frontier,18,62,planar_auc,15.194858426956642,,18
-all,v38+v39+v48+v49,question,strict,Q1,frontier,18,62,height_coverage,43.408068783068785,,18
-all,v38+v39+v48+v49,question,strict,Q1,frontier,18,62,height_auc,28.116967235421107,,18
-all,v38+v39+v48+v49,question,strict,Q1,room,18,62,Acc,92.31481481481482,,18
-all,v38+v39+v48+v49,question,strict,Q1,room,18,62,MAE,0.12129629629629629,,18
-all,v38+v39+v48+v49,question,strict,Q1,room,18,62,VR,100.0,,18
-all,v38+v39+v48+v49,question,strict,Q1,room,18,62,Time,294.38046296296295,,18
-all,v38+v39+v48+v49,question,strict,Q1,room,18,62,OFC,28.738540870893814,,17
-all,v38+v39+v48+v49,question,strict,Q1,room,18,62,OFC_T,28.738540870893814,,17
-all,v38+v39+v48+v49,question,strict,Q1,room,18,62,AUC,17.20410538457807,,17
-all,v38+v39+v48+v49,question,strict,Q1,room,18,62,planar_coverage,27.141955266955268,,18
-all,v38+v39+v48+v49,question,strict,Q1,room,18,62,planar_auc,16.248321752101514,,18
-all,v38+v39+v48+v49,question,strict,Q1,room,18,62,height_coverage,43.35425685425685,,18
-all,v38+v39+v48+v49,question,strict,Q1,room,18,62,height_auc,26.936053605069972,,18
-all,v38+v39+v48+v49,question,strict,Q1,hull,18,62,Acc,89.25925925925927,,18
-all,v38+v39+v48+v49,question,strict,Q1,hull,18,62,MAE,0.2037037037037037,,18
-all,v38+v39+v48+v49,question,strict,Q1,hull,18,62,VR,100.0,,18
-all,v38+v39+v48+v49,question,strict,Q1,hull,18,62,Time,270.7187962962963,,18
-all,v38+v39+v48+v49,question,strict,Q1,hull,18,62,OFC,23.997326203208555,,17
-all,v38+v39+v48+v49,question,strict,Q1,hull,18,62,OFC_T,23.997326203208555,,17
-all,v38+v39+v48+v49,question,strict,Q1,hull,18,62,AUC,15.734885166187686,,17
-all,v38+v39+v48+v49,question,strict,Q1,hull,18,62,planar_coverage,22.66414141414141,,18
-all,v38+v39+v48+v49,question,strict,Q1,hull,18,62,planar_auc,14.86072487917726,,18
-all,v38+v39+v48+v49,question,strict,Q1,hull,18,62,height_coverage,37.89935064935065,,18
-all,v38+v39+v48+v49,question,strict,Q1,hull,18,62,height_auc,24.66852161567489,,18
-all,v38+v39+v48+v49,question,strict,Q1,room_hull_R2,18,62,Acc,92.68518518518518,,18
-all,v38+v39+v48+v49,question,strict,Q1,room_hull_R2,18,62,MAE,0.11018518518518518,,18
-all,v38+v39+v48+v49,question,strict,Q1,room_hull_R2,18,62,VR,100.0,,18
-all,v38+v39+v48+v49,question,strict,Q1,room_hull_R2,18,62,Time,271.2849074074074,,18
-all,v38+v39+v48+v49,question,strict,Q1,room_hull_R2,18,62,OFC,32.17086834733894,,17
-all,v38+v39+v48+v49,question,strict,Q1,room_hull_R2,18,62,OFC_T,31.88375350140056,,17
-all,v38+v39+v48+v49,question,strict,Q1,room_hull_R2,18,62,AUC,21.113308050492922,,17
-all,v38+v39+v48+v49,question,strict,Q1,room_hull_R2,18,62,planar_coverage,30.11243386243386,,18
-all,v38+v39+v48+v49,question,strict,Q1,room_hull_R2,18,62,planar_auc,19.940346492132207,,18
-all,v38+v39+v48+v49,question,strict,Q1,room_hull_R2,18,62,height_coverage,49.434824434824435,,18
-all,v38+v39+v48+v49,question,strict,Q1,room_hull_R2,18,62,height_auc,33.33794595043405,,18
+all,v38+v39+v48+v49,question,near,Q3,sysnav,20,73,SR,82.0,,20
+all,v38+v39+v48+v49,question,near,Q3,sysnav,20,73,SPT,56.65008333333334,,20
+all,v38+v39+v48+v49,question,near,Q3,sysnav,20,73,AT,185.48719512195123,,20
+all,v38+v39+v48+v49,question,near,Q3,sysnav,20,73,OFC,33.327487573278646,,20
+all,v38+v39+v48+v49,question,near,Q3,sysnav,20,73,OFC_T,41.302707628747186,,20
+all,v38+v39+v48+v49,question,near,Q3,sysnav,20,73,AUC,32.254085167178644,,20
+all,v38+v39+v48+v49,question,near,Q3,sysnav,20,73,Entry,156.2762,,10
+all,v38+v39+v48+v49,question,near,Q3,sysnav,20,73,First,95.0,,20
+all,v38+v39+v48+v49,question,near,Q3,sysnav,20,73,Conditional,86.3157894736842,,20
+all,v38+v39+v48+v49,question,near,Q3,sysnav,20,73,planar_coverage,41.302707628747186,,20
+all,v38+v39+v48+v49,question,near,Q3,sysnav,20,73,planar_auc,32.254085167178644,,20
+all,v38+v39+v48+v49,question,near,Q3,sysnav,20,73,height_coverage,51.20689657705378,,20
+all,v38+v39+v48+v49,question,near,Q3,sysnav,20,73,height_auc,40.650726652497525,,20
+all,v38+v39+v48+v49,question,near,Q3,frontier,20,73,SR,77.5,,20
+all,v38+v39+v48+v49,question,near,Q3,frontier,20,73,SPT,55.49633333333334,,20
+all,v38+v39+v48+v49,question,near,Q3,frontier,20,73,AT,170.35096774193548,,19
+all,v38+v39+v48+v49,question,near,Q3,frontier,20,73,OFC,31.48635589768957,,20
+all,v38+v39+v48+v49,question,near,Q3,frontier,20,73,OFC_T,39.9918180900686,,20
+all,v38+v39+v48+v49,question,near,Q3,frontier,20,73,AUC,30.472060783413326,,20
+all,v38+v39+v48+v49,question,near,Q3,frontier,20,73,Entry,152.18540000000002,,10
+all,v38+v39+v48+v49,question,near,Q3,frontier,20,73,First,92.0,,20
+all,v38+v39+v48+v49,question,near,Q3,frontier,20,73,Conditional,84.23913043478261,,20
+all,v38+v39+v48+v49,question,near,Q3,frontier,20,73,planar_coverage,39.9918180900686,,20
+all,v38+v39+v48+v49,question,near,Q3,frontier,20,73,planar_auc,30.472060783413326,,20
+all,v38+v39+v48+v49,question,near,Q3,frontier,20,73,height_coverage,48.75796166871218,,20
+all,v38+v39+v48+v49,question,near,Q3,frontier,20,73,height_auc,37.89904910465091,,20
+all,v38+v39+v48+v49,question,near,Q3,room,20,73,SR,82.5,,20
+all,v38+v39+v48+v49,question,near,Q3,room,20,73,SPT,59.922000000000004,,20
+all,v38+v39+v48+v49,question,near,Q3,room,20,73,AT,164.20363636363638,,20
+all,v38+v39+v48+v49,question,near,Q3,room,20,73,OFC,31.723816310276753,,20
+all,v38+v39+v48+v49,question,near,Q3,room,20,73,OFC_T,40.48312139038559,,20
+all,v38+v39+v48+v49,question,near,Q3,room,20,73,AUC,31.590453133826514,,20
+all,v38+v39+v48+v49,question,near,Q3,room,20,73,Entry,156.1776,,10
+all,v38+v39+v48+v49,question,near,Q3,room,20,73,First,93.0,,20
+all,v38+v39+v48+v49,question,near,Q3,room,20,73,Conditional,88.70967741935483,,20
+all,v38+v39+v48+v49,question,near,Q3,room,20,73,planar_coverage,40.48312139038559,,20
+all,v38+v39+v48+v49,question,near,Q3,room,20,73,planar_auc,31.590453133826514,,20
+all,v38+v39+v48+v49,question,near,Q3,room,20,73,height_coverage,50.717651566092236,,20
+all,v38+v39+v48+v49,question,near,Q3,room,20,73,height_auc,40.37002514950147,,20
+all,v38+v39+v48+v49,question,near,Q3,hull,20,73,SR,72.5,,20
+all,v38+v39+v48+v49,question,near,Q3,hull,20,73,SPT,52.50216666666667,,20
+all,v38+v39+v48+v49,question,near,Q3,hull,20,73,AT,165.4993103448276,,18
+all,v38+v39+v48+v49,question,near,Q3,hull,20,73,OFC,30.965313035229364,,20
+all,v38+v39+v48+v49,question,near,Q3,hull,20,73,OFC_T,38.830953174614436,,20
+all,v38+v39+v48+v49,question,near,Q3,hull,20,73,AUC,28.86951908102115,,20
+all,v38+v39+v48+v49,question,near,Q3,hull,20,73,Entry,175.81369999999998,,10
+all,v38+v39+v48+v49,question,near,Q3,hull,20,73,First,92.0,,20
+all,v38+v39+v48+v49,question,near,Q3,hull,20,73,Conditional,78.80434782608695,,20
+all,v38+v39+v48+v49,question,near,Q3,hull,20,73,planar_coverage,38.830953174614436,,20
+all,v38+v39+v48+v49,question,near,Q3,hull,20,73,planar_auc,28.86951908102115,,20
+all,v38+v39+v48+v49,question,near,Q3,hull,20,73,height_coverage,46.48333306596491,,20
+all,v38+v39+v48+v49,question,near,Q3,hull,20,73,height_auc,35.36030752759296,,20
+all,v38+v39+v48+v49,question,near,Q3,room_hull_R2,20,73,SR,85.0,,20
+all,v38+v39+v48+v49,question,near,Q3,room_hull_R2,20,73,SPT,66.16575,,20
+all,v38+v39+v48+v49,question,near,Q3,room_hull_R2,20,73,AT,132.94764705882352,,20
+all,v38+v39+v48+v49,question,near,Q3,room_hull_R2,20,73,OFC,30.201645109856496,,20
+all,v38+v39+v48+v49,question,near,Q3,room_hull_R2,20,73,OFC_T,39.04027628473622,,20
+all,v38+v39+v48+v49,question,near,Q3,room_hull_R2,20,73,AUC,32.44251297489606,,20
+all,v38+v39+v48+v49,question,near,Q3,room_hull_R2,20,73,Entry,116.43289999999999,,10
+all,v38+v39+v48+v49,question,near,Q3,room_hull_R2,20,73,First,93.5,,20
+all,v38+v39+v48+v49,question,near,Q3,room_hull_R2,20,73,Conditional,90.9090909090909,,20
+all,v38+v39+v48+v49,question,near,Q3,room_hull_R2,20,73,planar_coverage,39.04027628473622,,20
+all,v38+v39+v48+v49,question,near,Q3,room_hull_R2,20,73,planar_auc,32.44251297489606,,20
+all,v38+v39+v48+v49,question,near,Q3,room_hull_R2,20,73,height_coverage,50.26547469743464,,20
+all,v38+v39+v48+v49,question,near,Q3,room_hull_R2,20,73,height_auc,41.99023926449018,,20
+all,v38+v39+v48+v49,question,near,Q2+Q3 macro,sysnav,40,149,SR,80.0,,40
+all,v38+v39+v48+v49,question,near,Q2+Q3 macro,sysnav,40,149,SPT,48.092875,,40
+all,v38+v39+v48+v49,question,near,Q2+Q3 macro,sysnav,40,149,AT,239.3034375,,39
+all,v38+v39+v48+v49,question,near,Q2+Q3 macro,frontier,40,149,SR,79.5,,40
+all,v38+v39+v48+v49,question,near,Q2+Q3 macro,frontier,40,149,SPT,48.27620833333334,,40
+all,v38+v39+v48+v49,question,near,Q2+Q3 macro,frontier,40,149,AT,235.65125786163523,,39
+all,v38+v39+v48+v49,question,near,Q2+Q3 macro,room,40,149,SR,78.75,,40
+all,v38+v39+v48+v49,question,near,Q2+Q3 macro,room,40,149,SPT,51.623125,,40
+all,v38+v39+v48+v49,question,near,Q2+Q3 macro,room,40,149,AT,206.6809523809524,,38
+all,v38+v39+v48+v49,question,near,Q2+Q3 macro,hull,40,149,SR,76.25,,40
+all,v38+v39+v48+v49,question,near,Q2+Q3 macro,hull,40,149,SPT,47.13391666666667,,40
+all,v38+v39+v48+v49,question,near,Q2+Q3 macro,hull,40,149,AT,229.11016393442623,,37
+all,v38+v39+v48+v49,question,near,Q2+Q3 macro,room_hull_R2,40,149,SR,85.25,,40
+all,v38+v39+v48+v49,question,near,Q2+Q3 macro,room_hull_R2,40,149,SPT,55.20829166666666,,40
+all,v38+v39+v48+v49,question,near,Q2+Q3 macro,room_hull_R2,40,149,AT,211.43724340175953,,39
+all,v38+v39+v48+v49,question,strict,Q1,sysnav,20,66,Acc,82.16666666666666,,20
+all,v38+v39+v48+v49,question,strict,Q1,sysnav,20,66,MAE,0.24166666666666667,,20
+all,v38+v39+v48+v49,question,strict,Q1,sysnav,20,66,VR,100.0,,20
+all,v38+v39+v48+v49,question,strict,Q1,sysnav,20,66,Time,296.32908333333336,,20
+all,v38+v39+v48+v49,question,strict,Q1,sysnav,20,66,OFC,19.47895306447938,,19
+all,v38+v39+v48+v49,question,strict,Q1,sysnav,20,66,OFC_T,19.239718614718615,,19
+all,v38+v39+v48+v49,question,strict,Q1,sysnav,20,66,AUC,11.415436182447461,,19
+all,v38+v39+v48+v49,question,strict,Q1,sysnav,20,66,planar_coverage,18.277732683982684,,20
+all,v38+v39+v48+v49,question,strict,Q1,sysnav,20,66,planar_auc,10.844664373325088,,20
+all,v38+v39+v48+v49,question,strict,Q1,sysnav,20,66,height_coverage,35.03189935064935,,20
+all,v38+v39+v48+v49,question,strict,Q1,sysnav,20,66,height_auc,20.5528326144094,,20
+all,v38+v39+v48+v49,question,strict,Q1,frontier,20,66,Acc,85.25,,20
+all,v38+v39+v48+v49,question,strict,Q1,frontier,20,66,MAE,0.1675,,20
+all,v38+v39+v48+v49,question,strict,Q1,frontier,20,66,VR,100.0,,20
+all,v38+v39+v48+v49,question,strict,Q1,frontier,20,66,Time,281.06325,,20
+all,v38+v39+v48+v49,question,strict,Q1,frontier,20,66,OFC,23.34417259726857,,19
+all,v38+v39+v48+v49,question,strict,Q1,frontier,20,66,OFC_T,23.34417259726857,,19
+all,v38+v39+v48+v49,question,strict,Q1,frontier,20,66,AUC,14.498881063190828,,19
+all,v38+v39+v48+v49,question,strict,Q1,frontier,20,66,planar_coverage,22.176963967405143,,20
+all,v38+v39+v48+v49,question,strict,Q1,frontier,20,66,planar_auc,13.773937010031286,,20
+all,v38+v39+v48+v49,question,strict,Q1,frontier,20,66,height_coverage,41.861379551820725,,20
+all,v38+v39+v48+v49,question,strict,Q1,frontier,20,66,height_auc,26.668398429712795,,20
+all,v38+v39+v48+v49,question,strict,Q1,room,20,66,Acc,93.08333333333334,,20
+all,v38+v39+v48+v49,question,strict,Q1,room,20,66,MAE,0.10916666666666666,,20
+all,v38+v39+v48+v49,question,strict,Q1,room,20,66,VR,100.0,,20
+all,v38+v39+v48+v49,question,strict,Q1,room,20,66,Time,301.99241666666666,,20
+all,v38+v39+v48+v49,question,strict,Q1,room,20,66,OFC,27.106620160025734,,19
+all,v38+v39+v48+v49,question,strict,Q1,room,20,66,OFC_T,27.106620160025734,,19
+all,v38+v39+v48+v49,question,strict,Q1,room,20,66,AUC,15.887529939407978,,19
+all,v38+v39+v48+v49,question,strict,Q1,room,20,66,planar_coverage,25.751289152024448,,20
+all,v38+v39+v48+v49,question,strict,Q1,room,20,66,planar_auc,15.093153442437579,,20
+all,v38+v39+v48+v49,question,strict,Q1,room,20,66,height_coverage,42.989419404125286,,20
+all,v38+v39+v48+v49,question,strict,Q1,room,20,66,height_auc,26.857703263237113,,20
+all,v38+v39+v48+v49,question,strict,Q1,hull,20,66,Acc,90.33333333333334,,20
+all,v38+v39+v48+v49,question,strict,Q1,hull,20,66,MAE,0.18333333333333332,,20
+all,v38+v39+v48+v49,question,strict,Q1,hull,20,66,VR,100.0,,20
+all,v38+v39+v48+v49,question,strict,Q1,hull,20,66,Time,271.71191666666664,,20
+all,v38+v39+v48+v49,question,strict,Q1,hull,20,66,OFC,23.01927948212778,,19
+all,v38+v39+v48+v49,question,strict,Q1,hull,20,66,OFC_T,23.01927948212778,,19
+all,v38+v39+v48+v49,question,strict,Q1,hull,20,66,AUC,14.96982427739836,,19
+all,v38+v39+v48+v49,question,strict,Q1,hull,20,66,planar_coverage,21.86831550802139,,20
+all,v38+v39+v48+v49,question,strict,Q1,hull,20,66,planar_auc,14.221333063528443,,20
+all,v38+v39+v48+v49,question,strict,Q1,hull,20,66,height_coverage,38.227062643239115,,20
+all,v38+v39+v48+v49,question,strict,Q1,hull,20,66,height_auc,24.31786576596548,,20
+all,v38+v39+v48+v49,question,strict,Q1,room_hull_R2,20,66,Acc,93.41666666666666,,20
+all,v38+v39+v48+v49,question,strict,Q1,room_hull_R2,20,66,MAE,0.09916666666666665,,20
+all,v38+v39+v48+v49,question,strict,Q1,room_hull_R2,20,66,VR,100.0,,20
+all,v38+v39+v48+v49,question,strict,Q1,room_hull_R2,20,66,Time,269.15891666666664,,20
+all,v38+v39+v48+v49,question,strict,Q1,room_hull_R2,20,66,OFC,28.784461152882205,,19
+all,v38+v39+v48+v49,question,strict,Q1,room_hull_R2,20,66,OFC_T,28.527568922305765,,19
+all,v38+v39+v48+v49,question,strict,Q1,room_hull_R2,20,66,AUC,18.89085457149367,,19
+all,v38+v39+v48+v49,question,strict,Q1,room_hull_R2,20,66,planar_coverage,27.101190476190474,,20
+all,v38+v39+v48+v49,question,strict,Q1,room_hull_R2,20,66,planar_auc,17.946311842918984,,20
+all,v38+v39+v48+v49,question,strict,Q1,room_hull_R2,20,66,height_coverage,47.408008658008654,,20
+all,v38+v39+v48+v49,question,strict,Q1,room_hull_R2,20,66,height_auc,32.13160175221604,,20
 all,v38+v39+v48+v49,question,strict,Q2,sysnav,20,76,SR,77.0,,20
 all,v38+v39+v48+v49,question,strict,Q2,sysnav,20,76,SPT,39.14,,20
 all,v38+v39+v48+v49,question,strict,Q2,sysnav,20,76,AT,295.012987012987,,19
@@ -309,86 +309,86 @@ all,v38+v39+v48+v49,question,strict,Q2,room_hull_R2,20,76,planar_coverage,30.080
 all,v38+v39+v48+v49,question,strict,Q2,room_hull_R2,20,76,planar_auc,21.20542587862651,,20
 all,v38+v39+v48+v49,question,strict,Q2,room_hull_R2,20,76,height_coverage,36.331049097960864,,20
 all,v38+v39+v48+v49,question,strict,Q2,room_hull_R2,20,76,height_auc,24.60268564336574,,20
-all,v38+v39+v48+v49,question,strict,Q3,sysnav,19,71,SR,12.105263157894736,,19
-all,v38+v39+v48+v49,question,strict,Q3,sysnav,19,71,SPT,8.501315789473685,,19
-all,v38+v39+v48+v49,question,strict,Q3,sysnav,19,71,AT,178.6304347826087,,6
-all,v38+v39+v48+v49,question,strict,Q3,sysnav,19,71,OFC,34.98409997966953,,19
-all,v38+v39+v48+v49,question,strict,Q3,sysnav,19,71,OFC_T,43.33033551564031,,19
-all,v38+v39+v48+v49,question,strict,Q3,sysnav,19,71,AUC,33.8160301954707,,19
-all,v38+v39+v48+v49,question,strict,Q3,sysnav,19,71,Entry,160.09855555555555,,9
-all,v38+v39+v48+v49,question,strict,Q3,sysnav,19,71,First,57.36842105263158,,19
-all,v38+v39+v48+v49,question,strict,Q3,sysnav,19,71,Conditional,21.10091743119266,,15
-all,v38+v39+v48+v49,question,strict,Q3,sysnav,19,71,planar_coverage,43.33033551564031,,19
-all,v38+v39+v48+v49,question,strict,Q3,sysnav,19,71,planar_auc,33.8160301954707,,19
-all,v38+v39+v48+v49,question,strict,Q3,sysnav,19,71,height_coverage,52.513107508009824,,19
-all,v38+v39+v48+v49,question,strict,Q3,sysnav,19,71,height_auc,41.645548035767376,,19
-all,v38+v39+v48+v49,question,strict,Q3,frontier,19,71,SR,7.368421052631579,,19
-all,v38+v39+v48+v49,question,strict,Q3,frontier,19,71,SPT,4.933859649122806,,19
-all,v38+v39+v48+v49,question,strict,Q3,frontier,19,71,AT,198.24285714285713,,4
-all,v38+v39+v48+v49,question,strict,Q3,frontier,19,71,OFC,32.948600750004616,,19
-all,v38+v39+v48+v49,question,strict,Q3,frontier,19,71,OFC_T,41.80425296030612,,19
-all,v38+v39+v48+v49,question,strict,Q3,frontier,19,71,AUC,31.860590298329814,,19
-all,v38+v39+v48+v49,question,strict,Q3,frontier,19,71,Entry,154.2198888888889,,9
-all,v38+v39+v48+v49,question,strict,Q3,frontier,19,71,First,47.36842105263158,,19
-all,v38+v39+v48+v49,question,strict,Q3,frontier,19,71,Conditional,15.555555555555555,,11
-all,v38+v39+v48+v49,question,strict,Q3,frontier,19,71,planar_coverage,41.80425296030612,,19
-all,v38+v39+v48+v49,question,strict,Q3,frontier,19,71,planar_auc,31.860590298329814,,19
-all,v38+v39+v48+v49,question,strict,Q3,frontier,19,71,height_coverage,49.496684797474806,,19
-all,v38+v39+v48+v49,question,strict,Q3,frontier,19,71,height_auc,38.51420373588985,,19
-all,v38+v39+v48+v49,question,strict,Q3,room,19,71,SR,17.36842105263158,,19
-all,v38+v39+v48+v49,question,strict,Q3,room,19,71,SPT,12.264473684210527,,19
-all,v38+v39+v48+v49,question,strict,Q3,room,19,71,AT,176.3181818181818,,8
-all,v38+v39+v48+v49,question,strict,Q3,room,19,71,OFC,32.45323170832939,,19
-all,v38+v39+v48+v49,question,strict,Q3,room,19,71,OFC_T,41.59042017701407,,19
-all,v38+v39+v48+v49,question,strict,Q3,room,19,71,AUC,32.58295505315071,,19
-all,v38+v39+v48+v49,question,strict,Q3,room,19,71,Entry,133.3828888888889,,9
-all,v38+v39+v48+v49,question,strict,Q3,room,19,71,First,56.8421052631579,,19
-all,v38+v39+v48+v49,question,strict,Q3,room,19,71,Conditional,30.555555555555557,,15
-all,v38+v39+v48+v49,question,strict,Q3,room,19,71,planar_coverage,41.59042017701407,,19
-all,v38+v39+v48+v49,question,strict,Q3,room,19,71,planar_auc,32.58295505315071,,19
-all,v38+v39+v48+v49,question,strict,Q3,room,19,71,height_coverage,51.41331743799183,,19
-all,v38+v39+v48+v49,question,strict,Q3,room,19,71,height_auc,41.11157983573254,,19
-all,v38+v39+v48+v49,question,strict,Q3,hull,19,71,SR,7.894736842105263,,19
-all,v38+v39+v48+v49,question,strict,Q3,hull,19,71,SPT,5.5718421052631575,,19
-all,v38+v39+v48+v49,question,strict,Q3,hull,19,71,AT,176.54,,4
-all,v38+v39+v48+v49,question,strict,Q3,hull,19,71,OFC,32.07907048083999,,19
-all,v38+v39+v48+v49,question,strict,Q3,hull,19,71,OFC_T,40.10069374417618,,19
-all,v38+v39+v48+v49,question,strict,Q3,hull,19,71,AUC,29.83190734018738,,19
-all,v38+v39+v48+v49,question,strict,Q3,hull,19,71,Entry,177.25188888888889,,9
-all,v38+v39+v48+v49,question,strict,Q3,hull,19,71,First,51.05263157894737,,19
-all,v38+v39+v48+v49,question,strict,Q3,hull,19,71,Conditional,15.463917525773196,,15
-all,v38+v39+v48+v49,question,strict,Q3,hull,19,71,planar_coverage,40.10069374417618,,19
-all,v38+v39+v48+v49,question,strict,Q3,hull,19,71,planar_auc,29.83190734018738,,19
-all,v38+v39+v48+v49,question,strict,Q3,hull,19,71,height_coverage,46.90454048223344,,19
-all,v38+v39+v48+v49,question,strict,Q3,hull,19,71,height_auc,35.75630131043497,,19
-all,v38+v39+v48+v49,question,strict,Q3,room_hull_R2,19,71,SR,15.263157894736842,,19
-all,v38+v39+v48+v49,question,strict,Q3,room_hull_R2,19,71,SPT,11.541578947368421,,19
-all,v38+v39+v48+v49,question,strict,Q3,room_hull_R2,19,71,AT,146.29655172413794,,6
-all,v38+v39+v48+v49,question,strict,Q3,room_hull_R2,19,71,OFC,31.349742243834726,,19
-all,v38+v39+v48+v49,question,strict,Q3,room_hull_R2,19,71,OFC_T,40.43283296570101,,19
-all,v38+v39+v48+v49,question,strict,Q3,room_hull_R2,19,71,AUC,33.61806176006718,,19
-all,v38+v39+v48+v49,question,strict,Q3,room_hull_R2,19,71,Entry,117.58266666666665,,9
-all,v38+v39+v48+v49,question,strict,Q3,room_hull_R2,19,71,First,51.578947368421055,,19
-all,v38+v39+v48+v49,question,strict,Q3,room_hull_R2,19,71,Conditional,29.591836734693878,,14
-all,v38+v39+v48+v49,question,strict,Q3,room_hull_R2,19,71,planar_coverage,40.43283296570101,,19
-all,v38+v39+v48+v49,question,strict,Q3,room_hull_R2,19,71,planar_auc,33.61806176006718,,19
-all,v38+v39+v48+v49,question,strict,Q3,room_hull_R2,19,71,height_coverage,50.78684299076367,,19
-all,v38+v39+v48+v49,question,strict,Q3,room_hull_R2,19,71,height_auc,42.47352534950348,,19
-all,v38+v39+v48+v49,question,strict,Q2+Q3 macro,sysnav,39,147,SR,45.38461538461539,,39
-all,v38+v39+v48+v49,question,strict,Q2+Q3 macro,sysnav,39,147,SPT,24.21346153846154,,39
-all,v38+v39+v48+v49,question,strict,Q2+Q3 macro,sysnav,39,147,AT,279.8898305084746,,25
-all,v38+v39+v48+v49,question,strict,Q2+Q3 macro,frontier,39,147,SR,44.87179487179487,,39
-all,v38+v39+v48+v49,question,strict,Q2+Q3 macro,frontier,39,147,SPT,23.283376068376068,,39
-all,v38+v39+v48+v49,question,strict,Q2+Q3 macro,frontier,39,147,AT,288.668,,24
-all,v38+v39+v48+v49,question,strict,Q2+Q3 macro,room,39,147,SR,44.35897435897436,,39
-all,v38+v39+v48+v49,question,strict,Q2+Q3 macro,room,39,147,SPT,26.810726495726495,,39
-all,v38+v39+v48+v49,question,strict,Q2+Q3 macro,room,39,147,AT,237.3578034682081,,25
-all,v38+v39+v48+v49,question,strict,Q2+Q3 macro,hull,39,147,SR,43.84615384615385,,39
-all,v38+v39+v48+v49,question,strict,Q2+Q3 macro,hull,39,147,SPT,23.79423076923077,,39
-all,v38+v39+v48+v49,question,strict,Q2+Q3 macro,hull,39,147,AT,274.39473684210526,,23
-all,v38+v39+v48+v49,question,strict,Q2+Q3 macro,room_hull_R2,39,147,SR,50.256410256410255,,39
-all,v38+v39+v48+v49,question,strict,Q2+Q3 macro,room_hull_R2,39,147,SPT,27.848376068376066,,39
-all,v38+v39+v48+v49,question,strict,Q2+Q3 macro,room_hull_R2,39,147,AT,267.5244897959184,,25
+all,v38+v39+v48+v49,question,strict,Q3,sysnav,20,73,SR,11.5,,20
+all,v38+v39+v48+v49,question,strict,Q3,sysnav,20,73,SPT,8.07625,,20
+all,v38+v39+v48+v49,question,strict,Q3,sysnav,20,73,AT,178.6304347826087,,6
+all,v38+v39+v48+v49,question,strict,Q3,sysnav,20,73,OFC,33.327487573278646,,20
+all,v38+v39+v48+v49,question,strict,Q3,sysnav,20,73,OFC_T,41.302707628747186,,20
+all,v38+v39+v48+v49,question,strict,Q3,sysnav,20,73,AUC,32.254085167178644,,20
+all,v38+v39+v48+v49,question,strict,Q3,sysnav,20,73,Entry,156.2762,,10
+all,v38+v39+v48+v49,question,strict,Q3,sysnav,20,73,First,54.5,,20
+all,v38+v39+v48+v49,question,strict,Q3,sysnav,20,73,Conditional,21.10091743119266,,15
+all,v38+v39+v48+v49,question,strict,Q3,sysnav,20,73,planar_coverage,41.302707628747186,,20
+all,v38+v39+v48+v49,question,strict,Q3,sysnav,20,73,planar_auc,32.254085167178644,,20
+all,v38+v39+v48+v49,question,strict,Q3,sysnav,20,73,height_coverage,51.20689657705378,,20
+all,v38+v39+v48+v49,question,strict,Q3,sysnav,20,73,height_auc,40.650726652497525,,20
+all,v38+v39+v48+v49,question,strict,Q3,frontier,20,73,SR,7.0,,20
+all,v38+v39+v48+v49,question,strict,Q3,frontier,20,73,SPT,4.687166666666666,,20
+all,v38+v39+v48+v49,question,strict,Q3,frontier,20,73,AT,198.24285714285713,,4
+all,v38+v39+v48+v49,question,strict,Q3,frontier,20,73,OFC,31.48635589768957,,20
+all,v38+v39+v48+v49,question,strict,Q3,frontier,20,73,OFC_T,39.9918180900686,,20
+all,v38+v39+v48+v49,question,strict,Q3,frontier,20,73,AUC,30.472060783413326,,20
+all,v38+v39+v48+v49,question,strict,Q3,frontier,20,73,Entry,152.18540000000002,,10
+all,v38+v39+v48+v49,question,strict,Q3,frontier,20,73,First,45.0,,20
+all,v38+v39+v48+v49,question,strict,Q3,frontier,20,73,Conditional,15.555555555555555,,11
+all,v38+v39+v48+v49,question,strict,Q3,frontier,20,73,planar_coverage,39.9918180900686,,20
+all,v38+v39+v48+v49,question,strict,Q3,frontier,20,73,planar_auc,30.472060783413326,,20
+all,v38+v39+v48+v49,question,strict,Q3,frontier,20,73,height_coverage,48.75796166871218,,20
+all,v38+v39+v48+v49,question,strict,Q3,frontier,20,73,height_auc,37.89904910465091,,20
+all,v38+v39+v48+v49,question,strict,Q3,room,20,73,SR,16.5,,20
+all,v38+v39+v48+v49,question,strict,Q3,room,20,73,SPT,11.651250000000001,,20
+all,v38+v39+v48+v49,question,strict,Q3,room,20,73,AT,176.3181818181818,,8
+all,v38+v39+v48+v49,question,strict,Q3,room,20,73,OFC,31.723816310276753,,20
+all,v38+v39+v48+v49,question,strict,Q3,room,20,73,OFC_T,40.48312139038559,,20
+all,v38+v39+v48+v49,question,strict,Q3,room,20,73,AUC,31.590453133826514,,20
+all,v38+v39+v48+v49,question,strict,Q3,room,20,73,Entry,156.1776,,10
+all,v38+v39+v48+v49,question,strict,Q3,room,20,73,First,54.0,,20
+all,v38+v39+v48+v49,question,strict,Q3,room,20,73,Conditional,30.555555555555557,,15
+all,v38+v39+v48+v49,question,strict,Q3,room,20,73,planar_coverage,40.48312139038559,,20
+all,v38+v39+v48+v49,question,strict,Q3,room,20,73,planar_auc,31.590453133826514,,20
+all,v38+v39+v48+v49,question,strict,Q3,room,20,73,height_coverage,50.717651566092236,,20
+all,v38+v39+v48+v49,question,strict,Q3,room,20,73,height_auc,40.37002514950147,,20
+all,v38+v39+v48+v49,question,strict,Q3,hull,20,73,SR,7.5,,20
+all,v38+v39+v48+v49,question,strict,Q3,hull,20,73,SPT,5.29325,,20
+all,v38+v39+v48+v49,question,strict,Q3,hull,20,73,AT,176.54,,4
+all,v38+v39+v48+v49,question,strict,Q3,hull,20,73,OFC,30.965313035229364,,20
+all,v38+v39+v48+v49,question,strict,Q3,hull,20,73,OFC_T,38.830953174614436,,20
+all,v38+v39+v48+v49,question,strict,Q3,hull,20,73,AUC,28.86951908102115,,20
+all,v38+v39+v48+v49,question,strict,Q3,hull,20,73,Entry,175.81369999999998,,10
+all,v38+v39+v48+v49,question,strict,Q3,hull,20,73,First,48.5,,20
+all,v38+v39+v48+v49,question,strict,Q3,hull,20,73,Conditional,15.463917525773196,,15
+all,v38+v39+v48+v49,question,strict,Q3,hull,20,73,planar_coverage,38.830953174614436,,20
+all,v38+v39+v48+v49,question,strict,Q3,hull,20,73,planar_auc,28.86951908102115,,20
+all,v38+v39+v48+v49,question,strict,Q3,hull,20,73,height_coverage,46.48333306596491,,20
+all,v38+v39+v48+v49,question,strict,Q3,hull,20,73,height_auc,35.36030752759296,,20
+all,v38+v39+v48+v49,question,strict,Q3,room_hull_R2,20,73,SR,14.5,,20
+all,v38+v39+v48+v49,question,strict,Q3,room_hull_R2,20,73,SPT,10.9645,,20
+all,v38+v39+v48+v49,question,strict,Q3,room_hull_R2,20,73,AT,146.29655172413794,,6
+all,v38+v39+v48+v49,question,strict,Q3,room_hull_R2,20,73,OFC,30.201645109856496,,20
+all,v38+v39+v48+v49,question,strict,Q3,room_hull_R2,20,73,OFC_T,39.04027628473622,,20
+all,v38+v39+v48+v49,question,strict,Q3,room_hull_R2,20,73,AUC,32.44251297489606,,20
+all,v38+v39+v48+v49,question,strict,Q3,room_hull_R2,20,73,Entry,116.43289999999999,,10
+all,v38+v39+v48+v49,question,strict,Q3,room_hull_R2,20,73,First,49.0,,20
+all,v38+v39+v48+v49,question,strict,Q3,room_hull_R2,20,73,Conditional,29.591836734693878,,14
+all,v38+v39+v48+v49,question,strict,Q3,room_hull_R2,20,73,planar_coverage,39.04027628473622,,20
+all,v38+v39+v48+v49,question,strict,Q3,room_hull_R2,20,73,planar_auc,32.44251297489606,,20
+all,v38+v39+v48+v49,question,strict,Q3,room_hull_R2,20,73,height_coverage,50.26547469743464,,20
+all,v38+v39+v48+v49,question,strict,Q3,room_hull_R2,20,73,height_auc,41.99023926449018,,20
+all,v38+v39+v48+v49,question,strict,Q2+Q3 macro,sysnav,40,149,SR,44.25,,40
+all,v38+v39+v48+v49,question,strict,Q2+Q3 macro,sysnav,40,149,SPT,23.608125,,40
+all,v38+v39+v48+v49,question,strict,Q2+Q3 macro,sysnav,40,149,AT,279.8898305084746,,25
+all,v38+v39+v48+v49,question,strict,Q2+Q3 macro,frontier,40,149,SR,43.75,,40
+all,v38+v39+v48+v49,question,strict,Q2+Q3 macro,frontier,40,149,SPT,22.701291666666666,,40
+all,v38+v39+v48+v49,question,strict,Q2+Q3 macro,frontier,40,149,AT,288.668,,24
+all,v38+v39+v48+v49,question,strict,Q2+Q3 macro,room,40,149,SR,43.25,,40
+all,v38+v39+v48+v49,question,strict,Q2+Q3 macro,room,40,149,SPT,26.140458333333335,,40
+all,v38+v39+v48+v49,question,strict,Q2+Q3 macro,room,40,149,AT,237.3578034682081,,25
+all,v38+v39+v48+v49,question,strict,Q2+Q3 macro,hull,40,149,SR,42.75,,40
+all,v38+v39+v48+v49,question,strict,Q2+Q3 macro,hull,40,149,SPT,23.199375,,40
+all,v38+v39+v48+v49,question,strict,Q2+Q3 macro,hull,40,149,AT,274.39473684210526,,23
+all,v38+v39+v48+v49,question,strict,Q2+Q3 macro,room_hull_R2,40,149,SR,49.0,,40
+all,v38+v39+v48+v49,question,strict,Q2+Q3 macro,room_hull_R2,40,149,SPT,27.152166666666666,,40
+all,v38+v39+v48+v49,question,strict,Q2+Q3 macro,room_hull_R2,40,149,AT,267.5244897959184,,25
 v38,v38,seed,near,Q1,sysnav,4,19,Acc,53.333333333333336,26.087459737497547,5
 v38,v38,seed,near,Q1,sysnav,4,19,MAE,0.6166666666666667,0.47360907461276075,5
 v38,v38,seed,near,Q1,sysnav,4,19,VR,100.0,0.0,5
@@ -1169,61 +1169,61 @@ v39,v39,seed,strict,Q2+Q3 micro,hull,12,60,AT,274.4541666666667,94.4605385604956
 v39,v39,seed,strict,Q2+Q3 micro,room_hull_R2,12,60,SR,48.33333333333333,6.972166887783965,5
 v39,v39,seed,strict,Q2+Q3 micro,room_hull_R2,12,60,SPT,23.139166666666664,5.093455067959371,5
 v39,v39,seed,strict,Q2+Q3 micro,room_hull_R2,12,60,AT,307.2772380952381,82.6818434131949,5
-v48,v48,seed,near,Q1,sysnav,4,8,Acc,100.0,0.0,2
-v48,v48,seed,near,Q1,sysnav,4,8,MAE,0.0,0.0,2
-v48,v48,seed,near,Q1,sysnav,4,8,VR,100.0,0.0,2
-v48,v48,seed,near,Q1,sysnav,4,8,Time,266.975,23.33452377915609,2
-v48,v48,seed,near,Q1,sysnav,4,8,OFC,13.333333333333334,11.785113019775793,2
-v48,v48,seed,near,Q1,sysnav,4,8,OFC_T,13.333333333333334,11.785113019775793,2
-v48,v48,seed,near,Q1,sysnav,4,8,AUC,8.549456845238096,8.77813091035766,2
-v48,v48,seed,near,Q1,sysnav,4,8,planar_coverage,13.333333333333334,11.785113019775793,2
-v48,v48,seed,near,Q1,sysnav,4,8,planar_auc,8.549456845238096,8.77813091035766,2
-v48,v48,seed,near,Q1,sysnav,4,8,height_coverage,25.833333333333336,5.892556509887895,2
-v48,v48,seed,near,Q1,sysnav,4,8,height_auc,8.594397321428572,8.714575479429584,2
-v48,v48,seed,near,Q1,frontier,4,8,Acc,100.0,0.0,2
-v48,v48,seed,near,Q1,frontier,4,8,MAE,0.0,0.0,2
-v48,v48,seed,near,Q1,frontier,4,8,VR,100.0,0.0,2
-v48,v48,seed,near,Q1,frontier,4,8,Time,243.42499999999998,21.35462479183373,2
-v48,v48,seed,near,Q1,frontier,4,8,OFC,18.93939393939394,8.276363461615272,2
-v48,v48,seed,near,Q1,frontier,4,8,OFC_T,18.93939393939394,8.276363461615272,2
-v48,v48,seed,near,Q1,frontier,4,8,AUC,13.513866341991342,5.944029011357871,2
-v48,v48,seed,near,Q1,frontier,4,8,planar_coverage,18.93939393939394,8.276363461615272,2
-v48,v48,seed,near,Q1,frontier,4,8,planar_auc,13.513866341991342,5.944029011357871,2
-v48,v48,seed,near,Q1,frontier,4,8,height_coverage,45.07575757575758,6.669302595282213,2
-v48,v48,seed,near,Q1,frontier,4,8,height_auc,25.554099025974025,2.852464801426624,2
-v48,v48,seed,near,Q1,room,4,8,Acc,100.0,0.0,2
-v48,v48,seed,near,Q1,room,4,8,MAE,0.0,0.0,2
-v48,v48,seed,near,Q1,room,4,8,VR,100.0,0.0,2
-v48,v48,seed,near,Q1,room,4,8,Time,292.75,5.126524163602469,2
-v48,v48,seed,near,Q1,room,4,8,OFC,26.458333333333336,5.008673033404711,2
-v48,v48,seed,near,Q1,room,4,8,OFC_T,26.458333333333336,5.008673033404711,2
-v48,v48,seed,near,Q1,room,4,8,AUC,18.135830853174603,0.7864002484597817,2
-v48,v48,seed,near,Q1,room,4,8,planar_coverage,26.458333333333336,5.008673033404711,2
-v48,v48,seed,near,Q1,room,4,8,planar_auc,18.135830853174603,0.7864002484597817,2
-v48,v48,seed,near,Q1,room,4,8,height_coverage,38.958333333333336,12.66899649625898,2
-v48,v48,seed,near,Q1,room,4,8,height_auc,24.060235615079364,7.59197331481368,2
-v48,v48,seed,near,Q1,hull,4,8,Acc,100.0,0.0,2
-v48,v48,seed,near,Q1,hull,4,8,MAE,0.0,0.0,2
-v48,v48,seed,near,Q1,hull,4,8,VR,100.0,0.0,2
-v48,v48,seed,near,Q1,hull,4,8,Time,216.85000000000002,70.81674413583274,2
-v48,v48,seed,near,Q1,hull,4,8,OFC,23.75,21.829243434357434,2
-v48,v48,seed,near,Q1,hull,4,8,OFC_T,23.75,21.829243434357434,2
-v48,v48,seed,near,Q1,hull,4,8,AUC,18.40000405844156,15.447258450795502,2
-v48,v48,seed,near,Q1,hull,4,8,planar_coverage,23.75,21.829243434357434,2
-v48,v48,seed,near,Q1,hull,4,8,planar_auc,18.40000405844156,15.447258450795502,2
-v48,v48,seed,near,Q1,hull,4,8,height_coverage,38.52272727272727,5.758634771026806,2
-v48,v48,seed,near,Q1,hull,4,8,height_auc,23.133743235930737,11.828004326397604,2
-v48,v48,seed,near,Q1,room_hull_R2,4,8,Acc,100.0,0.0,2
-v48,v48,seed,near,Q1,room_hull_R2,4,8,MAE,0.0,0.0,2
-v48,v48,seed,near,Q1,room_hull_R2,4,8,VR,100.0,0.0,2
-v48,v48,seed,near,Q1,room_hull_R2,4,8,Time,264.4375,77.19838283604132,2
-v48,v48,seed,near,Q1,room_hull_R2,4,8,OFC,44.09090909090909,13.17789910393111,2
-v48,v48,seed,near,Q1,room_hull_R2,4,8,OFC_T,44.09090909090909,13.17789910393111,2
-v48,v48,seed,near,Q1,room_hull_R2,4,8,AUC,33.67625631313131,12.89817740569452,2
-v48,v48,seed,near,Q1,room_hull_R2,4,8,planar_coverage,44.09090909090909,13.17789910393111,2
-v48,v48,seed,near,Q1,room_hull_R2,4,8,planar_auc,33.67625631313131,12.89817740569452,2
-v48,v48,seed,near,Q1,room_hull_R2,4,8,height_coverage,72.5,13.17789910393111,2
-v48,v48,seed,near,Q1,room_hull_R2,4,8,height_auc,53.12505230880231,14.177990937282031,2
+v48,v48,seed,near,Q1,sysnav,6,12,Acc,91.66666666666666,11.785113019775796,2
+v48,v48,seed,near,Q1,sysnav,6,12,MAE,0.08333333333333333,0.11785113019775792,2
+v48,v48,seed,near,Q1,sysnav,6,12,VR,100.0,0.0,2
+v48,v48,seed,near,Q1,sysnav,6,12,Time,318.79166666666663,11.7261874546769,2
+v48,v48,seed,near,Q1,sysnav,6,12,OFC,8.88888888888889,7.856742013183862,2
+v48,v48,seed,near,Q1,sysnav,6,12,OFC_T,8.88888888888889,7.856742013183862,2
+v48,v48,seed,near,Q1,sysnav,6,12,AUC,5.699637896825398,5.852087273571774,2
+v48,v48,seed,near,Q1,sysnav,6,12,planar_coverage,8.88888888888889,7.856742013183862,2
+v48,v48,seed,near,Q1,sysnav,6,12,planar_auc,5.699637896825398,5.852087273571774,2
+v48,v48,seed,near,Q1,sysnav,6,12,height_coverage,21.388888888888893,1.9641855032959685,2
+v48,v48,seed,near,Q1,sysnav,6,12,height_auc,6.3176934523809525,6.64140924796771,2
+v48,v48,seed,near,Q1,frontier,6,12,Acc,100.0,0.0,2
+v48,v48,seed,near,Q1,frontier,6,12,MAE,0.0,0.0,2
+v48,v48,seed,near,Q1,frontier,6,12,VR,100.0,0.0,2
+v48,v48,seed,near,Q1,frontier,6,12,Time,251.425,14.271771866948466,2
+v48,v48,seed,near,Q1,frontier,6,12,OFC,13.606654783125371,4.131091756397344,2
+v48,v48,seed,near,Q1,frontier,6,12,OFC_T,13.606654783125371,4.131091756397344,2
+v48,v48,seed,near,Q1,frontier,6,12,AUC,9.337792313895255,3.4980488485989607,2
+v48,v48,seed,near,Q1,frontier,6,12,planar_coverage,13.606654783125371,4.131091756397344,2
+v48,v48,seed,near,Q1,frontier,6,12,planar_auc,9.337792313895255,3.4980488485989607,2
+v48,v48,seed,near,Q1,frontier,6,12,height_coverage,39.36423054070113,3.0597178455086356,2
+v48,v48,seed,near,Q1,frontier,6,12,height_auc,21.579825743428685,3.466196732168887,2
+v48,v48,seed,near,Q1,room,6,12,Acc,100.0,0.0,2
+v48,v48,seed,near,Q1,room,6,12,MAE,0.0,0.0,2
+v48,v48,seed,near,Q1,room,6,12,VR,100.0,0.0,2
+v48,v48,seed,near,Q1,room,6,12,Time,318.66666666666663,23.57022603955157,2
+v48,v48,seed,near,Q1,room,6,12,OFC,22.05065359477124,4.032357297942893,2
+v48,v48,seed,near,Q1,room,6,12,OFC_T,22.05065359477124,4.032357297942893,2
+v48,v48,seed,near,Q1,room,6,12,AUC,13.656100120603798,1.4150940071494673,2
+v48,v48,seed,near,Q1,room,6,12,planar_coverage,22.05065359477124,4.032357297942893,2
+v48,v48,seed,near,Q1,room,6,12,planar_auc,13.656100120603798,1.4150940071494673,2
+v48,v48,seed,near,Q1,room,6,12,height_coverage,39.20751633986929,7.059513779493145,2
+v48,v48,seed,near,Q1,room,6,12,height_auc,24.757673805633367,7.349759463114325,2
+v48,v48,seed,near,Q1,hull,6,12,Acc,100.0,0.0,2
+v48,v48,seed,near,Q1,hull,6,12,MAE,0.0,0.0,2
+v48,v48,seed,near,Q1,hull,6,12,VR,100.0,0.0,2
+v48,v48,seed,near,Q1,hull,6,12,Time,238.11666666666667,14.472118788284673,2
+v48,v48,seed,near,Q1,hull,6,12,OFC,20.735294117647058,14.552828956238288,2
+v48,v48,seed,near,Q1,hull,6,12,OFC_T,20.735294117647058,14.552828956238288,2
+v48,v48,seed,near,Q1,hull,6,12,AUC,15.088938279857398,11.808086262467379,2
+v48,v48,seed,near,Q1,hull,6,12,planar_coverage,20.735294117647058,14.552828956238288,2
+v48,v48,seed,near,Q1,hull,6,12,planar_auc,15.088938279857398,11.808086262467379,2
+v48,v48,seed,near,Q1,hull,6,12,height_coverage,39.40730837789661,4.532331789690959,2
+v48,v48,seed,near,Q1,hull,6,12,height_auc,22.47648319681408,13.84671074506396,2
+v48,v48,seed,near,Q1,room_hull_R2,6,12,Acc,100.0,0.0,2
+v48,v48,seed,near,Q1,room_hull_R2,6,12,MAE,0.0,0.0,2
+v48,v48,seed,near,Q1,room_hull_R2,6,12,VR,100.0,0.0,2
+v48,v48,seed,near,Q1,room_hull_R2,6,12,Time,259.6333333333333,29.91061684419097,2
+v48,v48,seed,near,Q1,room_hull_R2,6,12,OFC,29.39393939393939,8.785266069287404,2
+v48,v48,seed,near,Q1,room_hull_R2,6,12,OFC_T,29.39393939393939,8.785266069287404,2
+v48,v48,seed,near,Q1,room_hull_R2,6,12,AUC,22.45083754208754,8.59878493712968,2
+v48,v48,seed,near,Q1,room_hull_R2,6,12,planar_coverage,29.39393939393939,8.785266069287404,2
+v48,v48,seed,near,Q1,room_hull_R2,6,12,planar_auc,22.45083754208754,8.59878493712968,2
+v48,v48,seed,near,Q1,room_hull_R2,6,12,height_coverage,58.05555555555556,6.8210805659914415,2
+v48,v48,seed,near,Q1,room_hull_R2,6,12,height_auc,42.50820286195287,8.124157791638439,2
 v48,v48,seed,near,Q2,sysnav,4,8,SR,87.5,17.67766952966369,2
 v48,v48,seed,near,Q2,sysnav,4,8,SPT,34.447916666666664,24.074039621147,2
 v48,v48,seed,near,Q2,sysnav,4,8,AT,375.8875,119.80156640253078,2
@@ -1284,141 +1284,141 @@ v48,v48,seed,near,Q2,room_hull_R2,4,8,planar_coverage,21.009358288770052,3.35592
 v48,v48,seed,near,Q2,room_hull_R2,4,8,planar_auc,16.5988523363891,1.2749126711808454,2
 v48,v48,seed,near,Q2,room_hull_R2,4,8,height_coverage,35.07185828877005,18.823882059327712,2
 v48,v48,seed,near,Q2,room_hull_R2,4,8,height_auc,26.93043715781767,9.783258801299219,2
-v48,v48,seed,near,Q3,sysnav,4,8,SR,87.5,17.67766952966369,2
-v48,v48,seed,near,Q3,sysnav,4,8,SPT,65.17708333333333,11.929480654268044,2
-v48,v48,seed,near,Q3,sysnav,4,8,AT,152.19583333333333,8.667950626045089,2
-v48,v48,seed,near,Q3,sysnav,4,8,OFC,29.239948504654386,0.4481564071691337,2
-v48,v48,seed,near,Q3,sysnav,4,8,OFC_T,33.33184789067142,4.311754808037401,2
-v48,v48,seed,near,Q3,sysnav,4,8,AUC,29.18792460140622,2.883449685191374,2
-v48,v48,seed,near,Q3,sysnav,4,8,Entry,55.9575,9.111070875588668,2
-v48,v48,seed,near,Q3,sysnav,4,8,First,100.0,0.0,2
-v48,v48,seed,near,Q3,sysnav,4,8,Conditional,87.5,17.67766952966369,2
-v48,v48,seed,near,Q3,sysnav,4,8,planar_coverage,33.33184789067142,4.311754808037401,2
-v48,v48,seed,near,Q3,sysnav,4,8,planar_auc,29.18792460140622,2.883449685191374,2
-v48,v48,seed,near,Q3,sysnav,4,8,height_coverage,46.17349970291147,8.418688133110784,2
-v48,v48,seed,near,Q3,sysnav,4,8,height_auc,38.92989070855615,7.397374360775553,2
-v48,v48,seed,near,Q3,frontier,4,8,SR,75.0,0.0,2
-v48,v48,seed,near,Q3,frontier,4,8,SPT,57.0125,6.870720890529293,2
-v48,v48,seed,near,Q3,frontier,4,8,AT,143.9,54.965767124234276,2
-v48,v48,seed,near,Q3,frontier,4,8,OFC,24.126312141018023,1.990444667778532,2
-v48,v48,seed,near,Q3,frontier,4,8,OFC_T,31.9281045751634,0.17331048558493625,2
-v48,v48,seed,near,Q3,frontier,4,8,AUC,27.908020901416123,0.444257647747022,2
-v48,v48,seed,near,Q3,frontier,4,8,Entry,48.9675,6.021014241803453,2
-v48,v48,seed,near,Q3,frontier,4,8,First,75.0,0.0,2
-v48,v48,seed,near,Q3,frontier,4,8,Conditional,100.0,0.0,2
-v48,v48,seed,near,Q3,frontier,4,8,planar_coverage,31.9281045751634,0.17331048558493625,2
-v48,v48,seed,near,Q3,frontier,4,8,planar_auc,27.908020901416123,0.444257647747022,2
-v48,v48,seed,near,Q3,frontier,4,8,height_coverage,34.01143790849673,1.1554032372329217,2
-v48,v48,seed,near,Q3,frontier,4,8,height_auc,29.634950708061,1.2939012307128221,2
-v48,v48,seed,near,Q3,room,4,8,SR,75.0,0.0,2
-v48,v48,seed,near,Q3,room,4,8,SPT,59.6625,8.821157095302187,2
-v48,v48,seed,near,Q3,room,4,8,AT,122.70000000000002,70.56925676241747,2
-v48,v48,seed,near,Q3,room,4,8,OFC,22.39824717765894,2.9987965839090784,2
-v48,v48,seed,near,Q3,room,4,8,OFC_T,27.347370766488414,4.340639888968224,2
-v48,v48,seed,near,Q3,room,4,8,AUC,23.910884420182214,4.851376366663381,2
-v48,v48,seed,near,Q3,room,4,8,Entry,56.655,31.81273408558278,2
-v48,v48,seed,near,Q3,room,4,8,First,87.5,17.67766952966369,2
-v48,v48,seed,near,Q3,room,4,8,Conditional,87.5,17.67766952966369,2
-v48,v48,seed,near,Q3,room,4,8,planar_coverage,27.347370766488414,4.340639888968224,2
-v48,v48,seed,near,Q3,room,4,8,planar_auc,23.910884420182214,4.851376366663381,2
-v48,v48,seed,near,Q3,room,4,8,height_coverage,39.72853535353535,0.04464057962036412,2
-v48,v48,seed,near,Q3,room,4,8,height_auc,35.02418581649832,0.38965809618249875,2
-v48,v48,seed,near,Q3,hull,4,8,SR,37.5,17.67766952966369,2
-v48,v48,seed,near,Q3,hull,4,8,SPT,30.800000000000004,14.165705849770504,2
-v48,v48,seed,near,Q3,hull,4,8,AT,105.69999999999999,6.363961030678918,2
-v48,v48,seed,near,Q3,hull,4,8,OFC,21.087344028520498,10.96582708791972,2
-v48,v48,seed,near,Q3,hull,4,8,OFC_T,27.954545454545453,11.249426064331436,2
-v48,v48,seed,near,Q3,hull,4,8,AUC,24.05744696969697,9.533610032304063,2
-v48,v48,seed,near,Q3,hull,4,8,Entry,55.8575,9.910101538329458,2
-v48,v48,seed,near,Q3,hull,4,8,First,75.0,35.35533905932738,2
-v48,v48,seed,near,Q3,hull,4,8,Conditional,50.0,0.0,2
-v48,v48,seed,near,Q3,hull,4,8,planar_coverage,27.954545454545453,11.249426064331436,2
-v48,v48,seed,near,Q3,hull,4,8,planar_auc,24.05744696969697,9.533610032304063,2
-v48,v48,seed,near,Q3,hull,4,8,height_coverage,29.659090909090907,13.660017363831027,2
-v48,v48,seed,near,Q3,hull,4,8,height_auc,25.605972853535356,11.713784516035192,2
-v48,v48,seed,near,Q3,room_hull_R2,4,8,SR,87.5,17.67766952966369,2
-v48,v48,seed,near,Q3,room_hull_R2,4,8,SPT,72.45208333333333,18.093094763610782,2
-v48,v48,seed,near,Q3,room_hull_R2,4,8,AT,105.62916666666666,24.18894447308981,2
-v48,v48,seed,near,Q3,room_hull_R2,4,8,OFC,21.222271736977618,0.8665524279246888,2
-v48,v48,seed,near,Q3,room_hull_R2,4,8,OFC_T,28.708407605466427,5.719246024302959,2
-v48,v48,seed,near,Q3,room_hull_R2,4,8,AUC,24.542929169142404,5.882885452176173,2
-v48,v48,seed,near,Q3,room_hull_R2,4,8,Entry,60.510000000000005,41.570807665957126,2
-v48,v48,seed,near,Q3,room_hull_R2,4,8,First,87.5,17.67766952966369,2
-v48,v48,seed,near,Q3,room_hull_R2,4,8,Conditional,100.0,0.0,2
-v48,v48,seed,near,Q3,room_hull_R2,4,8,planar_coverage,28.708407605466427,5.719246024302959,2
-v48,v48,seed,near,Q3,room_hull_R2,4,8,planar_auc,24.542929169142404,5.882885452176173,2
-v48,v48,seed,near,Q3,room_hull_R2,4,8,height_coverage,44.30184194890077,0.7089974410292906,2
-v48,v48,seed,near,Q3,room_hull_R2,4,8,height_auc,37.347351765201026,1.212401659756539,2
-v48,v48,seed,near,Q2+Q3 micro,sysnav,8,16,SR,87.5,0.0,2
-v48,v48,seed,near,Q2+Q3 micro,sysnav,8,16,SPT,49.8125,6.072279483439481,2
-v48,v48,seed,near,Q2+Q3 micro,sysnav,8,16,AT,258.42857142857144,41.638487886442114,2
-v48,v48,seed,near,Q2+Q3 micro,frontier,8,16,SR,81.25,8.838834764831844,2
-v48,v48,seed,near,Q2+Q3 micro,frontier,8,16,SPT,45.672916666666666,4.896714459716844,2
-v48,v48,seed,near,Q2+Q3 micro,frontier,8,16,AT,262.69404761904764,0.5336972610384092,2
-v48,v48,seed,near,Q2+Q3 micro,room,8,16,SR,62.5,17.67766952966369,2
-v48,v48,seed,near,Q2+Q3 micro,room,8,16,SPT,43.23645833333333,0.2577993473075971,2
-v48,v48,seed,near,Q2+Q3 micro,room,8,16,AT,167.27083333333334,124.86916500103443,2
-v48,v48,seed,near,Q2+Q3 micro,hull,8,16,SR,68.75,8.838834764831844,2
-v48,v48,seed,near,Q2+Q3 micro,hull,8,16,SPT,37.796875,6.0413435617625675,2
-v48,v48,seed,near,Q2+Q3 micro,hull,8,16,AT,270.80499999999995,10.4015407512541,2
-v48,v48,seed,near,Q2+Q3 micro,room_hull_R2,8,16,SR,87.5,0.0,2
-v48,v48,seed,near,Q2+Q3 micro,room_hull_R2,8,16,SPT,57.03958333333334,11.82930719359995,2
-v48,v48,seed,near,Q2+Q3 micro,room_hull_R2,8,16,AT,208.87142857142857,81.11524932754254,2
-v48,v48,seed,strict,Q1,sysnav,4,8,Acc,100.0,0.0,2
-v48,v48,seed,strict,Q1,sysnav,4,8,MAE,0.0,0.0,2
-v48,v48,seed,strict,Q1,sysnav,4,8,VR,100.0,0.0,2
-v48,v48,seed,strict,Q1,sysnav,4,8,Time,266.975,23.33452377915609,2
-v48,v48,seed,strict,Q1,sysnav,4,8,OFC,13.333333333333334,11.785113019775793,2
-v48,v48,seed,strict,Q1,sysnav,4,8,OFC_T,13.333333333333334,11.785113019775793,2
-v48,v48,seed,strict,Q1,sysnav,4,8,AUC,8.549456845238096,8.77813091035766,2
-v48,v48,seed,strict,Q1,sysnav,4,8,planar_coverage,13.333333333333334,11.785113019775793,2
-v48,v48,seed,strict,Q1,sysnav,4,8,planar_auc,8.549456845238096,8.77813091035766,2
-v48,v48,seed,strict,Q1,sysnav,4,8,height_coverage,25.833333333333336,5.892556509887895,2
-v48,v48,seed,strict,Q1,sysnav,4,8,height_auc,8.594397321428572,8.714575479429584,2
-v48,v48,seed,strict,Q1,frontier,4,8,Acc,100.0,0.0,2
-v48,v48,seed,strict,Q1,frontier,4,8,MAE,0.0,0.0,2
-v48,v48,seed,strict,Q1,frontier,4,8,VR,100.0,0.0,2
-v48,v48,seed,strict,Q1,frontier,4,8,Time,243.42499999999998,21.35462479183373,2
-v48,v48,seed,strict,Q1,frontier,4,8,OFC,18.93939393939394,8.276363461615272,2
-v48,v48,seed,strict,Q1,frontier,4,8,OFC_T,18.93939393939394,8.276363461615272,2
-v48,v48,seed,strict,Q1,frontier,4,8,AUC,13.513866341991342,5.944029011357871,2
-v48,v48,seed,strict,Q1,frontier,4,8,planar_coverage,18.93939393939394,8.276363461615272,2
-v48,v48,seed,strict,Q1,frontier,4,8,planar_auc,13.513866341991342,5.944029011357871,2
-v48,v48,seed,strict,Q1,frontier,4,8,height_coverage,45.07575757575758,6.669302595282213,2
-v48,v48,seed,strict,Q1,frontier,4,8,height_auc,25.554099025974025,2.852464801426624,2
-v48,v48,seed,strict,Q1,room,4,8,Acc,100.0,0.0,2
-v48,v48,seed,strict,Q1,room,4,8,MAE,0.0,0.0,2
-v48,v48,seed,strict,Q1,room,4,8,VR,100.0,0.0,2
-v48,v48,seed,strict,Q1,room,4,8,Time,292.75,5.126524163602469,2
-v48,v48,seed,strict,Q1,room,4,8,OFC,26.458333333333336,5.008673033404711,2
-v48,v48,seed,strict,Q1,room,4,8,OFC_T,26.458333333333336,5.008673033404711,2
-v48,v48,seed,strict,Q1,room,4,8,AUC,18.135830853174603,0.7864002484597817,2
-v48,v48,seed,strict,Q1,room,4,8,planar_coverage,26.458333333333336,5.008673033404711,2
-v48,v48,seed,strict,Q1,room,4,8,planar_auc,18.135830853174603,0.7864002484597817,2
-v48,v48,seed,strict,Q1,room,4,8,height_coverage,38.958333333333336,12.66899649625898,2
-v48,v48,seed,strict,Q1,room,4,8,height_auc,24.060235615079364,7.59197331481368,2
-v48,v48,seed,strict,Q1,hull,4,8,Acc,100.0,0.0,2
-v48,v48,seed,strict,Q1,hull,4,8,MAE,0.0,0.0,2
-v48,v48,seed,strict,Q1,hull,4,8,VR,100.0,0.0,2
-v48,v48,seed,strict,Q1,hull,4,8,Time,216.85000000000002,70.81674413583274,2
-v48,v48,seed,strict,Q1,hull,4,8,OFC,23.75,21.829243434357434,2
-v48,v48,seed,strict,Q1,hull,4,8,OFC_T,23.75,21.829243434357434,2
-v48,v48,seed,strict,Q1,hull,4,8,AUC,18.40000405844156,15.447258450795502,2
-v48,v48,seed,strict,Q1,hull,4,8,planar_coverage,23.75,21.829243434357434,2
-v48,v48,seed,strict,Q1,hull,4,8,planar_auc,18.40000405844156,15.447258450795502,2
-v48,v48,seed,strict,Q1,hull,4,8,height_coverage,38.52272727272727,5.758634771026806,2
-v48,v48,seed,strict,Q1,hull,4,8,height_auc,23.133743235930737,11.828004326397604,2
-v48,v48,seed,strict,Q1,room_hull_R2,4,8,Acc,100.0,0.0,2
-v48,v48,seed,strict,Q1,room_hull_R2,4,8,MAE,0.0,0.0,2
-v48,v48,seed,strict,Q1,room_hull_R2,4,8,VR,100.0,0.0,2
-v48,v48,seed,strict,Q1,room_hull_R2,4,8,Time,264.4375,77.19838283604132,2
-v48,v48,seed,strict,Q1,room_hull_R2,4,8,OFC,44.09090909090909,13.17789910393111,2
-v48,v48,seed,strict,Q1,room_hull_R2,4,8,OFC_T,44.09090909090909,13.17789910393111,2
-v48,v48,seed,strict,Q1,room_hull_R2,4,8,AUC,33.67625631313131,12.89817740569452,2
-v48,v48,seed,strict,Q1,room_hull_R2,4,8,planar_coverage,44.09090909090909,13.17789910393111,2
-v48,v48,seed,strict,Q1,room_hull_R2,4,8,planar_auc,33.67625631313131,12.89817740569452,2
-v48,v48,seed,strict,Q1,room_hull_R2,4,8,height_coverage,72.5,13.17789910393111,2
-v48,v48,seed,strict,Q1,room_hull_R2,4,8,height_auc,53.12505230880231,14.177990937282031,2
+v48,v48,seed,near,Q3,sysnav,5,10,SR,80.0,28.284271247461902,2
+v48,v48,seed,near,Q3,sysnav,5,10,SPT,60.468333333333334,21.319269452774396,2
+v48,v48,seed,near,Q3,sysnav,5,10,AT,146.40333333333334,0.47611856599895114,2
+v48,v48,seed,near,Q3,sysnav,5,10,OFC,23.762329174093882,0.8823079266142319,2
+v48,v48,seed,near,Q3,sysnav,5,10,OFC_T,27.221033868092693,4.235078047748308,2
+v48,v48,seed,near,Q3,sysnav,5,10,AUC,23.8657656070509,3.0356820829962534,2
+v48,v48,seed,near,Q3,sysnav,5,10,Entry,77.92999999999999,27.794010545839228,2
+v48,v48,seed,near,Q3,sysnav,5,10,First,100.0,0.0,2
+v48,v48,seed,near,Q3,sysnav,5,10,Conditional,80.0,28.284271247461902,2
+v48,v48,seed,near,Q3,sysnav,5,10,planar_coverage,27.221033868092693,4.235078047748308,2
+v48,v48,seed,near,Q3,sysnav,5,10,planar_auc,23.8657656070509,3.0356820829962534,2
+v48,v48,seed,near,Q3,sysnav,5,10,height_coverage,42.216577540106954,3.9850908018742737,2
+v48,v48,seed,near,Q3,sysnav,5,10,height_auc,35.493736640918996,3.024038797474455,2
+v48,v48,seed,near,Q3,frontier,5,10,SR,70.0,14.142135623730951,2
+v48,v48,seed,near,Q3,frontier,5,10,SPT,53.83833333333334,17.133197308150045,2
+v48,v48,seed,near,Q3,frontier,5,10,AT,144.05833333333334,54.741849976858546,2
+v48,v48,seed,near,Q3,frontier,5,10,OFC,20.04179045355516,1.592355734222825,2
+v48,v48,seed,near,Q3,frontier,5,10,OFC_T,26.653594771241828,0.13864838846795252,2
+v48,v48,seed,near,Q3,frontier,5,10,AUC,23.1444167211329,0.21288481807846368,2
+v48,v48,seed,near,Q3,frontier,5,10,Entry,77.27000000000001,18.90332128372037,2
+v48,v48,seed,near,Q3,frontier,5,10,First,80.0,0.0,2
+v48,v48,seed,near,Q3,frontier,5,10,Conditional,87.5,17.67766952966369,2
+v48,v48,seed,near,Q3,frontier,5,10,planar_coverage,26.653594771241828,0.13864838846795252,2
+v48,v48,seed,near,Q3,frontier,5,10,planar_auc,23.1444167211329,0.21288481807846368,2
+v48,v48,seed,near,Q3,frontier,5,10,height_coverage,34.15359477124183,1.3171596904455325,2
+v48,v48,seed,near,Q3,frontier,5,10,height_auc,28.95018278867102,0.5398712517692091,2
+v48,v48,seed,near,Q3,room,5,10,SR,70.0,14.142135623730951,2
+v48,v48,seed,near,Q3,room,5,10,SPT,54.43833333333333,2.4300903046777687,2
+v48,v48,seed,near,Q3,room,5,10,AT,125.8125,74.97099647530372,2
+v48,v48,seed,near,Q3,room,5,10,OFC,21.49158249158249,0.48877058156883263,2
+v48,v48,seed,near,Q3,room,5,10,OFC_T,25.76678550207962,4.258186112492964,2
+v48,v48,seed,near,Q3,room,5,10,AUC,21.675290869479106,4.310118490960609,2
+v48,v48,seed,near,Q3,room,5,10,Entry,158.21333333333334,91.30162758680703,2
+v48,v48,seed,near,Q3,room,5,10,First,80.0,28.284271247461902,2
+v48,v48,seed,near,Q3,room,5,10,Conditional,90.0,14.142135623730951,2
+v48,v48,seed,near,Q3,room,5,10,planar_coverage,25.76678550207962,4.258186112492964,2
+v48,v48,seed,near,Q3,room,5,10,planar_auc,21.675290869479106,4.310118490960609,2
+v48,v48,seed,near,Q3,room,5,10,height_coverage,39.28282828282828,2.714147240918063,2
+v48,v48,seed,near,Q3,room,5,10,height_auc,33.27544587542088,2.071910840578823,2
+v48,v48,seed,near,Q3,hull,5,10,SR,50.0,14.142135623730951,2
+v48,v48,seed,near,Q3,hull,5,10,SPT,37.60666666666667,11.57298098541983,2
+v48,v48,seed,near,Q3,hull,5,10,AT,150.375,11.70261722863737,2
+v48,v48,seed,near,Q3,hull,5,10,OFC,18.83065953654189,8.772661670335777,2
+v48,v48,seed,near,Q3,hull,5,10,OFC_T,25.3048128342246,8.99954085146515,2
+v48,v48,seed,near,Q3,hull,5,10,AUC,21.362786007130126,7.383539306823726,2
+v48,v48,seed,near,Q3,hull,5,10,Entry,91.52833333333332,8.662058069535208,2
+v48,v48,seed,near,Q3,hull,5,10,First,80.0,28.284271247461902,2
+v48,v48,seed,near,Q3,hull,5,10,Conditional,63.33333333333333,4.71404520791031,2
+v48,v48,seed,near,Q3,hull,5,10,planar_coverage,25.3048128342246,8.99954085146515,2
+v48,v48,seed,near,Q3,hull,5,10,planar_auc,21.362786007130126,7.383539306823726,2
+v48,v48,seed,near,Q3,hull,5,10,height_coverage,31.423351158645275,9.749502589087243,2
+v48,v48,seed,near,Q3,hull,5,10,height_auc,26.052063413547238,8.185384006667135,2
+v48,v48,seed,near,Q3,room_hull_R2,5,10,SR,80.0,28.284271247461902,2
+v48,v48,seed,near,Q3,room_hull_R2,5,10,SPT,64.86666666666667,24.239620459074857,2
+v48,v48,seed,near,Q3,room_hull_R2,5,10,AT,115.34666666666666,10.446324180729267,2
+v48,v48,seed,near,Q3,room_hull_R2,5,10,OFC,18.65537730243613,2.5110763689195483,2
+v48,v48,seed,near,Q3,room_hull_R2,5,10,OFC_T,25.48306595365419,7.3021484593120585,2
+v48,v48,seed,near,Q3,room_hull_R2,5,10,AUC,21.6557605466429,6.869674599372311,2
+v48,v48,seed,near,Q3,room_hull_R2,5,10,Entry,75.70166666666667,6.776439986371087,2
+v48,v48,seed,near,Q3,room_hull_R2,5,10,First,90.0,14.142135623730951,2
+v48,v48,seed,near,Q3,room_hull_R2,5,10,Conditional,87.5,17.67766952966369,2
+v48,v48,seed,near,Q3,room_hull_R2,5,10,planar_coverage,25.48306595365419,7.3021484593120585,2
+v48,v48,seed,near,Q3,room_hull_R2,5,10,planar_auc,21.6557605466429,6.869674599372311,2
+v48,v48,seed,near,Q3,room_hull_R2,5,10,height_coverage,43.51336898395722,2.9452278883646463,2
+v48,v48,seed,near,Q3,room_hull_R2,5,10,height_auc,36.43944214200832,3.2380637674674144,2
+v48,v48,seed,near,Q2+Q3 micro,sysnav,9,18,SR,83.33333333333333,7.8567420131838634,2
+v48,v48,seed,near,Q2+Q3 micro,sysnav,9,18,SPT,48.903703703703705,1.1444654199204456,2
+v48,v48,seed,near,Q2+Q3 micro,sysnav,9,18,AT,246.71160714285713,25.068198083743795,2
+v48,v48,seed,near,Q2+Q3 micro,frontier,9,18,SR,77.77777777777777,15.713484026367718,2
+v48,v48,seed,near,Q2+Q3 micro,frontier,9,18,SPT,45.169444444444444,10.817424295151987,2
+v48,v48,seed,near,Q2+Q3 micro,frontier,9,18,AT,252.89583333333331,13.323070268856535,2
+v48,v48,seed,near,Q2+Q3 micro,room,9,18,SR,61.11111111111111,23.57022603955158,2
+v48,v48,seed,near,Q2+Q3 micro,room,9,18,SPT,42.15925925925926,5.041409458459647,2
+v48,v48,seed,near,Q2+Q3 micro,room,9,18,AT,163.12321428571428,119.00354589233457,2
+v48,v48,seed,near,Q2+Q3 micro,hull,9,18,SR,72.22222222222223,7.856742013183854,2
+v48,v48,seed,near,Q2+Q3 micro,hull,9,18,SPT,40.800925925925924,5.503647780235293,2
+v48,v48,seed,near,Q2+Q3 micro,hull,9,18,AT,261.52261904761906,8.901127505079208,2
+v48,v48,seed,near,Q2+Q3 micro,room_hull_R2,9,18,SR,83.33333333333333,7.8567420131838634,2
+v48,v48,seed,near,Q2+Q3 micro,room_hull_R2,9,18,SPT,54.537962962962965,15.940020087747847,2
+v48,v48,seed,near,Q2+Q3 micro,room_hull_R2,9,18,AT,211.0080357142857,78.09363052865075,2
+v48,v48,seed,strict,Q1,sysnav,6,12,Acc,91.66666666666666,11.785113019775796,2
+v48,v48,seed,strict,Q1,sysnav,6,12,MAE,0.08333333333333333,0.11785113019775792,2
+v48,v48,seed,strict,Q1,sysnav,6,12,VR,100.0,0.0,2
+v48,v48,seed,strict,Q1,sysnav,6,12,Time,318.79166666666663,11.7261874546769,2
+v48,v48,seed,strict,Q1,sysnav,6,12,OFC,8.88888888888889,7.856742013183862,2
+v48,v48,seed,strict,Q1,sysnav,6,12,OFC_T,8.88888888888889,7.856742013183862,2
+v48,v48,seed,strict,Q1,sysnav,6,12,AUC,5.699637896825398,5.852087273571774,2
+v48,v48,seed,strict,Q1,sysnav,6,12,planar_coverage,8.88888888888889,7.856742013183862,2
+v48,v48,seed,strict,Q1,sysnav,6,12,planar_auc,5.699637896825398,5.852087273571774,2
+v48,v48,seed,strict,Q1,sysnav,6,12,height_coverage,21.388888888888893,1.9641855032959685,2
+v48,v48,seed,strict,Q1,sysnav,6,12,height_auc,6.3176934523809525,6.64140924796771,2
+v48,v48,seed,strict,Q1,frontier,6,12,Acc,100.0,0.0,2
+v48,v48,seed,strict,Q1,frontier,6,12,MAE,0.0,0.0,2
+v48,v48,seed,strict,Q1,frontier,6,12,VR,100.0,0.0,2
+v48,v48,seed,strict,Q1,frontier,6,12,Time,251.425,14.271771866948466,2
+v48,v48,seed,strict,Q1,frontier,6,12,OFC,13.606654783125371,4.131091756397344,2
+v48,v48,seed,strict,Q1,frontier,6,12,OFC_T,13.606654783125371,4.131091756397344,2
+v48,v48,seed,strict,Q1,frontier,6,12,AUC,9.337792313895255,3.4980488485989607,2
+v48,v48,seed,strict,Q1,frontier,6,12,planar_coverage,13.606654783125371,4.131091756397344,2
+v48,v48,seed,strict,Q1,frontier,6,12,planar_auc,9.337792313895255,3.4980488485989607,2
+v48,v48,seed,strict,Q1,frontier,6,12,height_coverage,39.36423054070113,3.0597178455086356,2
+v48,v48,seed,strict,Q1,frontier,6,12,height_auc,21.579825743428685,3.466196732168887,2
+v48,v48,seed,strict,Q1,room,6,12,Acc,100.0,0.0,2
+v48,v48,seed,strict,Q1,room,6,12,MAE,0.0,0.0,2
+v48,v48,seed,strict,Q1,room,6,12,VR,100.0,0.0,2
+v48,v48,seed,strict,Q1,room,6,12,Time,318.66666666666663,23.57022603955157,2
+v48,v48,seed,strict,Q1,room,6,12,OFC,22.05065359477124,4.032357297942893,2
+v48,v48,seed,strict,Q1,room,6,12,OFC_T,22.05065359477124,4.032357297942893,2
+v48,v48,seed,strict,Q1,room,6,12,AUC,13.656100120603798,1.4150940071494673,2
+v48,v48,seed,strict,Q1,room,6,12,planar_coverage,22.05065359477124,4.032357297942893,2
+v48,v48,seed,strict,Q1,room,6,12,planar_auc,13.656100120603798,1.4150940071494673,2
+v48,v48,seed,strict,Q1,room,6,12,height_coverage,39.20751633986929,7.059513779493145,2
+v48,v48,seed,strict,Q1,room,6,12,height_auc,24.757673805633367,7.349759463114325,2
+v48,v48,seed,strict,Q1,hull,6,12,Acc,100.0,0.0,2
+v48,v48,seed,strict,Q1,hull,6,12,MAE,0.0,0.0,2
+v48,v48,seed,strict,Q1,hull,6,12,VR,100.0,0.0,2
+v48,v48,seed,strict,Q1,hull,6,12,Time,238.11666666666667,14.472118788284673,2
+v48,v48,seed,strict,Q1,hull,6,12,OFC,20.735294117647058,14.552828956238288,2
+v48,v48,seed,strict,Q1,hull,6,12,OFC_T,20.735294117647058,14.552828956238288,2
+v48,v48,seed,strict,Q1,hull,6,12,AUC,15.088938279857398,11.808086262467379,2
+v48,v48,seed,strict,Q1,hull,6,12,planar_coverage,20.735294117647058,14.552828956238288,2
+v48,v48,seed,strict,Q1,hull,6,12,planar_auc,15.088938279857398,11.808086262467379,2
+v48,v48,seed,strict,Q1,hull,6,12,height_coverage,39.40730837789661,4.532331789690959,2
+v48,v48,seed,strict,Q1,hull,6,12,height_auc,22.47648319681408,13.84671074506396,2
+v48,v48,seed,strict,Q1,room_hull_R2,6,12,Acc,100.0,0.0,2
+v48,v48,seed,strict,Q1,room_hull_R2,6,12,MAE,0.0,0.0,2
+v48,v48,seed,strict,Q1,room_hull_R2,6,12,VR,100.0,0.0,2
+v48,v48,seed,strict,Q1,room_hull_R2,6,12,Time,259.6333333333333,29.91061684419097,2
+v48,v48,seed,strict,Q1,room_hull_R2,6,12,OFC,29.39393939393939,8.785266069287404,2
+v48,v48,seed,strict,Q1,room_hull_R2,6,12,OFC_T,29.39393939393939,8.785266069287404,2
+v48,v48,seed,strict,Q1,room_hull_R2,6,12,AUC,22.45083754208754,8.59878493712968,2
+v48,v48,seed,strict,Q1,room_hull_R2,6,12,planar_coverage,29.39393939393939,8.785266069287404,2
+v48,v48,seed,strict,Q1,room_hull_R2,6,12,planar_auc,22.45083754208754,8.59878493712968,2
+v48,v48,seed,strict,Q1,room_hull_R2,6,12,height_coverage,58.05555555555556,6.8210805659914415,2
+v48,v48,seed,strict,Q1,room_hull_R2,6,12,height_auc,42.50820286195287,8.124157791638439,2
 v48,v48,seed,strict,Q2,sysnav,4,8,SR,87.5,17.67766952966369,2
 v48,v48,seed,strict,Q2,sysnav,4,8,SPT,34.447916666666664,24.074039621147,2
 v48,v48,seed,strict,Q2,sysnav,4,8,AT,375.8875,119.80156640253078,2
@@ -1479,86 +1479,86 @@ v48,v48,seed,strict,Q2,room_hull_R2,4,8,planar_coverage,21.009358288770052,3.355
 v48,v48,seed,strict,Q2,room_hull_R2,4,8,planar_auc,16.5988523363891,1.2749126711808454,2
 v48,v48,seed,strict,Q2,room_hull_R2,4,8,height_coverage,35.07185828877005,18.823882059327712,2
 v48,v48,seed,strict,Q2,room_hull_R2,4,8,height_auc,26.93043715781767,9.783258801299219,2
-v48,v48,seed,strict,Q3,sysnav,4,8,SR,12.5,17.67766952966369,2
-v48,v48,seed,strict,Q3,sysnav,4,8,SPT,10.78125,15.246989969334932,2
-v48,v48,seed,strict,Q3,sysnav,4,8,AT,82.5,,1
-v48,v48,seed,strict,Q3,sysnav,4,8,OFC,29.239948504654386,0.4481564071691337,2
-v48,v48,seed,strict,Q3,sysnav,4,8,OFC_T,33.33184789067142,4.311754808037401,2
-v48,v48,seed,strict,Q3,sysnav,4,8,AUC,29.18792460140622,2.883449685191374,2
-v48,v48,seed,strict,Q3,sysnav,4,8,Entry,55.9575,9.111070875588668,2
-v48,v48,seed,strict,Q3,sysnav,4,8,First,62.5,17.67766952966369,2
-v48,v48,seed,strict,Q3,sysnav,4,8,Conditional,16.666666666666664,23.57022603955158,2
-v48,v48,seed,strict,Q3,sysnav,4,8,planar_coverage,33.33184789067142,4.311754808037401,2
-v48,v48,seed,strict,Q3,sysnav,4,8,planar_auc,29.18792460140622,2.883449685191374,2
-v48,v48,seed,strict,Q3,sysnav,4,8,height_coverage,46.17349970291147,8.418688133110784,2
-v48,v48,seed,strict,Q3,sysnav,4,8,height_auc,38.92989070855615,7.397374360775553,2
-v48,v48,seed,strict,Q3,frontier,4,8,SR,0.0,0.0,2
-v48,v48,seed,strict,Q3,frontier,4,8,SPT,0.0,0.0,2
-v48,v48,seed,strict,Q3,frontier,4,8,AT,,,0
-v48,v48,seed,strict,Q3,frontier,4,8,OFC,24.126312141018023,1.990444667778532,2
-v48,v48,seed,strict,Q3,frontier,4,8,OFC_T,31.9281045751634,0.17331048558493625,2
-v48,v48,seed,strict,Q3,frontier,4,8,AUC,27.908020901416123,0.444257647747022,2
-v48,v48,seed,strict,Q3,frontier,4,8,Entry,48.9675,6.021014241803453,2
-v48,v48,seed,strict,Q3,frontier,4,8,First,50.0,0.0,2
-v48,v48,seed,strict,Q3,frontier,4,8,Conditional,0.0,0.0,2
-v48,v48,seed,strict,Q3,frontier,4,8,planar_coverage,31.9281045751634,0.17331048558493625,2
-v48,v48,seed,strict,Q3,frontier,4,8,planar_auc,27.908020901416123,0.444257647747022,2
-v48,v48,seed,strict,Q3,frontier,4,8,height_coverage,34.01143790849673,1.1554032372329217,2
-v48,v48,seed,strict,Q3,frontier,4,8,height_auc,29.634950708061,1.2939012307128221,2
-v48,v48,seed,strict,Q3,room,4,8,SR,0.0,0.0,2
-v48,v48,seed,strict,Q3,room,4,8,SPT,0.0,0.0,2
-v48,v48,seed,strict,Q3,room,4,8,AT,,,0
-v48,v48,seed,strict,Q3,room,4,8,OFC,22.39824717765894,2.9987965839090784,2
-v48,v48,seed,strict,Q3,room,4,8,OFC_T,27.347370766488414,4.340639888968224,2
-v48,v48,seed,strict,Q3,room,4,8,AUC,23.910884420182214,4.851376366663381,2
-v48,v48,seed,strict,Q3,room,4,8,Entry,56.655,31.81273408558278,2
-v48,v48,seed,strict,Q3,room,4,8,First,50.0,35.35533905932738,2
-v48,v48,seed,strict,Q3,room,4,8,Conditional,0.0,0.0,2
-v48,v48,seed,strict,Q3,room,4,8,planar_coverage,27.347370766488414,4.340639888968224,2
-v48,v48,seed,strict,Q3,room,4,8,planar_auc,23.910884420182214,4.851376366663381,2
-v48,v48,seed,strict,Q3,room,4,8,height_coverage,39.72853535353535,0.04464057962036412,2
-v48,v48,seed,strict,Q3,room,4,8,height_auc,35.02418581649832,0.38965809618249875,2
-v48,v48,seed,strict,Q3,hull,4,8,SR,12.5,17.67766952966369,2
-v48,v48,seed,strict,Q3,hull,4,8,SPT,9.789583333333333,13.84456151998161,2
-v48,v48,seed,strict,Q3,hull,4,8,AT,130.1,,1
-v48,v48,seed,strict,Q3,hull,4,8,OFC,21.087344028520498,10.96582708791972,2
-v48,v48,seed,strict,Q3,hull,4,8,OFC_T,27.954545454545453,11.249426064331436,2
-v48,v48,seed,strict,Q3,hull,4,8,AUC,24.05744696969697,9.533610032304063,2
-v48,v48,seed,strict,Q3,hull,4,8,Entry,55.8575,9.910101538329458,2
-v48,v48,seed,strict,Q3,hull,4,8,First,37.5,53.033008588991066,2
-v48,v48,seed,strict,Q3,hull,4,8,Conditional,33.33333333333333,,1
-v48,v48,seed,strict,Q3,hull,4,8,planar_coverage,27.954545454545453,11.249426064331436,2
-v48,v48,seed,strict,Q3,hull,4,8,planar_auc,24.05744696969697,9.533610032304063,2
-v48,v48,seed,strict,Q3,hull,4,8,height_coverage,29.659090909090907,13.660017363831027,2
-v48,v48,seed,strict,Q3,hull,4,8,height_auc,25.605972853535356,11.713784516035192,2
-v48,v48,seed,strict,Q3,room_hull_R2,4,8,SR,12.5,17.67766952966369,2
-v48,v48,seed,strict,Q3,room_hull_R2,4,8,SPT,11.206249999999999,15.848030733343496,2
-v48,v48,seed,strict,Q3,room_hull_R2,4,8,AT,62.1,,1
-v48,v48,seed,strict,Q3,room_hull_R2,4,8,OFC,21.222271736977618,0.8665524279246888,2
-v48,v48,seed,strict,Q3,room_hull_R2,4,8,OFC_T,28.708407605466427,5.719246024302959,2
-v48,v48,seed,strict,Q3,room_hull_R2,4,8,AUC,24.542929169142404,5.882885452176173,2
-v48,v48,seed,strict,Q3,room_hull_R2,4,8,Entry,60.510000000000005,41.570807665957126,2
-v48,v48,seed,strict,Q3,room_hull_R2,4,8,First,50.0,70.71067811865476,2
-v48,v48,seed,strict,Q3,room_hull_R2,4,8,Conditional,25.0,,1
-v48,v48,seed,strict,Q3,room_hull_R2,4,8,planar_coverage,28.708407605466427,5.719246024302959,2
-v48,v48,seed,strict,Q3,room_hull_R2,4,8,planar_auc,24.542929169142404,5.882885452176173,2
-v48,v48,seed,strict,Q3,room_hull_R2,4,8,height_coverage,44.30184194890077,0.7089974410292906,2
-v48,v48,seed,strict,Q3,room_hull_R2,4,8,height_auc,37.347351765201026,1.212401659756539,2
-v48,v48,seed,strict,Q2+Q3 micro,sysnav,8,16,SR,50.0,17.67766952966369,2
-v48,v48,seed,strict,Q2+Q3 micro,sysnav,8,16,SPT,22.614583333333336,19.66051479524097,2
-v48,v48,seed,strict,Q2+Q3 micro,sysnav,8,16,AT,355.02,149.31266791535134,2
-v48,v48,seed,strict,Q2+Q3 micro,frontier,8,16,SR,43.75,8.838834764831844,2
-v48,v48,seed,strict,Q2+Q3 micro,frontier,8,16,SPT,17.166666666666664,1.4613540144521981,2
-v48,v48,seed,strict,Q2+Q3 micro,frontier,8,16,AT,361.73333333333335,28.09570943914546,2
-v48,v48,seed,strict,Q2+Q3 micro,room,8,16,SR,18.75,8.838834764831844,2
-v48,v48,seed,strict,Q2+Q3 micro,room,8,16,SPT,8.080208333333333,3.377908019293236,2
-v48,v48,seed,strict,Q2+Q3 micro,room,8,16,AT,280.45,258.73037123615774,2
-v48,v48,seed,strict,Q2+Q3 micro,hull,8,16,SR,56.25,8.838834764831844,2
-v48,v48,seed,strict,Q2+Q3 micro,hull,8,16,SPT,27.291666666666664,5.88077139686812,2
-v48,v48,seed,strict,Q2+Q3 micro,hull,8,16,AT,310.24,17.19683691845679,2
-v48,v48,seed,strict,Q2+Q3 micro,room_hull_R2,8,16,SR,50.0,0.0,2
-v48,v48,seed,strict,Q2+Q3 micro,room_hull_R2,8,16,SPT,26.416666666666664,10.706775178466303,2
-v48,v48,seed,strict,Q2+Q3 micro,room_hull_R2,8,16,AT,283.0,128.4813021415957,2
+v48,v48,seed,strict,Q3,sysnav,5,10,SR,10.0,14.142135623730951,2
+v48,v48,seed,strict,Q3,sysnav,5,10,SPT,8.625,12.197591975467946,2
+v48,v48,seed,strict,Q3,sysnav,5,10,AT,82.5,,1
+v48,v48,seed,strict,Q3,sysnav,5,10,OFC,23.762329174093882,0.8823079266142319,2
+v48,v48,seed,strict,Q3,sysnav,5,10,OFC_T,27.221033868092693,4.235078047748308,2
+v48,v48,seed,strict,Q3,sysnav,5,10,AUC,23.8657656070509,3.0356820829962534,2
+v48,v48,seed,strict,Q3,sysnav,5,10,Entry,77.92999999999999,27.794010545839228,2
+v48,v48,seed,strict,Q3,sysnav,5,10,First,50.0,14.142135623730951,2
+v48,v48,seed,strict,Q3,sysnav,5,10,Conditional,16.666666666666664,23.57022603955158,2
+v48,v48,seed,strict,Q3,sysnav,5,10,planar_coverage,27.221033868092693,4.235078047748308,2
+v48,v48,seed,strict,Q3,sysnav,5,10,planar_auc,23.8657656070509,3.0356820829962534,2
+v48,v48,seed,strict,Q3,sysnav,5,10,height_coverage,42.216577540106954,3.9850908018742737,2
+v48,v48,seed,strict,Q3,sysnav,5,10,height_auc,35.493736640918996,3.024038797474455,2
+v48,v48,seed,strict,Q3,frontier,5,10,SR,0.0,0.0,2
+v48,v48,seed,strict,Q3,frontier,5,10,SPT,0.0,0.0,2
+v48,v48,seed,strict,Q3,frontier,5,10,AT,,,0
+v48,v48,seed,strict,Q3,frontier,5,10,OFC,20.04179045355516,1.592355734222825,2
+v48,v48,seed,strict,Q3,frontier,5,10,OFC_T,26.653594771241828,0.13864838846795252,2
+v48,v48,seed,strict,Q3,frontier,5,10,AUC,23.1444167211329,0.21288481807846368,2
+v48,v48,seed,strict,Q3,frontier,5,10,Entry,77.27000000000001,18.90332128372037,2
+v48,v48,seed,strict,Q3,frontier,5,10,First,40.0,0.0,2
+v48,v48,seed,strict,Q3,frontier,5,10,Conditional,0.0,0.0,2
+v48,v48,seed,strict,Q3,frontier,5,10,planar_coverage,26.653594771241828,0.13864838846795252,2
+v48,v48,seed,strict,Q3,frontier,5,10,planar_auc,23.1444167211329,0.21288481807846368,2
+v48,v48,seed,strict,Q3,frontier,5,10,height_coverage,34.15359477124183,1.3171596904455325,2
+v48,v48,seed,strict,Q3,frontier,5,10,height_auc,28.95018278867102,0.5398712517692091,2
+v48,v48,seed,strict,Q3,room,5,10,SR,0.0,0.0,2
+v48,v48,seed,strict,Q3,room,5,10,SPT,0.0,0.0,2
+v48,v48,seed,strict,Q3,room,5,10,AT,,,0
+v48,v48,seed,strict,Q3,room,5,10,OFC,21.49158249158249,0.48877058156883263,2
+v48,v48,seed,strict,Q3,room,5,10,OFC_T,25.76678550207962,4.258186112492964,2
+v48,v48,seed,strict,Q3,room,5,10,AUC,21.675290869479106,4.310118490960609,2
+v48,v48,seed,strict,Q3,room,5,10,Entry,158.21333333333334,91.30162758680703,2
+v48,v48,seed,strict,Q3,room,5,10,First,40.0,28.284271247461902,2
+v48,v48,seed,strict,Q3,room,5,10,Conditional,0.0,0.0,2
+v48,v48,seed,strict,Q3,room,5,10,planar_coverage,25.76678550207962,4.258186112492964,2
+v48,v48,seed,strict,Q3,room,5,10,planar_auc,21.675290869479106,4.310118490960609,2
+v48,v48,seed,strict,Q3,room,5,10,height_coverage,39.28282828282828,2.714147240918063,2
+v48,v48,seed,strict,Q3,room,5,10,height_auc,33.27544587542088,2.071910840578823,2
+v48,v48,seed,strict,Q3,hull,5,10,SR,10.0,14.142135623730951,2
+v48,v48,seed,strict,Q3,hull,5,10,SPT,7.831666666666667,11.07564921598529,2
+v48,v48,seed,strict,Q3,hull,5,10,AT,130.1,,1
+v48,v48,seed,strict,Q3,hull,5,10,OFC,18.83065953654189,8.772661670335777,2
+v48,v48,seed,strict,Q3,hull,5,10,OFC_T,25.3048128342246,8.99954085146515,2
+v48,v48,seed,strict,Q3,hull,5,10,AUC,21.362786007130126,7.383539306823726,2
+v48,v48,seed,strict,Q3,hull,5,10,Entry,91.52833333333332,8.662058069535208,2
+v48,v48,seed,strict,Q3,hull,5,10,First,30.0,42.42640687119285,2
+v48,v48,seed,strict,Q3,hull,5,10,Conditional,33.33333333333333,,1
+v48,v48,seed,strict,Q3,hull,5,10,planar_coverage,25.3048128342246,8.99954085146515,2
+v48,v48,seed,strict,Q3,hull,5,10,planar_auc,21.362786007130126,7.383539306823726,2
+v48,v48,seed,strict,Q3,hull,5,10,height_coverage,31.423351158645275,9.749502589087243,2
+v48,v48,seed,strict,Q3,hull,5,10,height_auc,26.052063413547238,8.185384006667135,2
+v48,v48,seed,strict,Q3,room_hull_R2,5,10,SR,10.0,14.142135623730951,2
+v48,v48,seed,strict,Q3,room_hull_R2,5,10,SPT,8.965,12.678424586674797,2
+v48,v48,seed,strict,Q3,room_hull_R2,5,10,AT,62.1,,1
+v48,v48,seed,strict,Q3,room_hull_R2,5,10,OFC,18.65537730243613,2.5110763689195483,2
+v48,v48,seed,strict,Q3,room_hull_R2,5,10,OFC_T,25.48306595365419,7.3021484593120585,2
+v48,v48,seed,strict,Q3,room_hull_R2,5,10,AUC,21.6557605466429,6.869674599372311,2
+v48,v48,seed,strict,Q3,room_hull_R2,5,10,Entry,75.70166666666667,6.776439986371087,2
+v48,v48,seed,strict,Q3,room_hull_R2,5,10,First,40.0,56.568542494923804,2
+v48,v48,seed,strict,Q3,room_hull_R2,5,10,Conditional,25.0,,1
+v48,v48,seed,strict,Q3,room_hull_R2,5,10,planar_coverage,25.48306595365419,7.3021484593120585,2
+v48,v48,seed,strict,Q3,room_hull_R2,5,10,planar_auc,21.6557605466429,6.869674599372311,2
+v48,v48,seed,strict,Q3,room_hull_R2,5,10,height_coverage,43.51336898395722,2.9452278883646463,2
+v48,v48,seed,strict,Q3,room_hull_R2,5,10,height_auc,36.43944214200832,3.2380637674674144,2
+v48,v48,seed,strict,Q2+Q3 micro,sysnav,9,18,SR,44.44444444444444,15.713484026367722,2
+v48,v48,seed,strict,Q2+Q3 micro,sysnav,9,18,SPT,20.101851851851855,17.476013151325304,2
+v48,v48,seed,strict,Q2+Q3 micro,sysnav,9,18,AT,355.02,149.31266791535134,2
+v48,v48,seed,strict,Q2+Q3 micro,frontier,9,18,SR,38.888888888888886,7.856742013183859,2
+v48,v48,seed,strict,Q2+Q3 micro,frontier,9,18,SPT,15.25925925925926,1.2989813461797317,2
+v48,v48,seed,strict,Q2+Q3 micro,frontier,9,18,AT,361.73333333333335,28.09570943914546,2
+v48,v48,seed,strict,Q2+Q3 micro,room,9,18,SR,16.666666666666664,7.856742013183861,2
+v48,v48,seed,strict,Q2+Q3 micro,room,9,18,SPT,7.182407407407408,3.0025849060384315,2
+v48,v48,seed,strict,Q2+Q3 micro,room,9,18,AT,280.45,258.73037123615774,2
+v48,v48,seed,strict,Q2+Q3 micro,hull,9,18,SR,50.0,7.8567420131838634,2
+v48,v48,seed,strict,Q2+Q3 micro,hull,9,18,SPT,24.25925925925926,5.227352352771662,2
+v48,v48,seed,strict,Q2+Q3 micro,hull,9,18,AT,310.24,17.19683691845679,2
+v48,v48,seed,strict,Q2+Q3 micro,room_hull_R2,9,18,SR,44.44444444444444,0.0,2
+v48,v48,seed,strict,Q2+Q3 micro,room_hull_R2,9,18,SPT,23.48148148148148,9.517133491970053,2
+v48,v48,seed,strict,Q2+Q3 micro,room_hull_R2,9,18,AT,283.0,128.4813021415957,2
 v49,v49,seed,near,Q1,sysnav,4,8,Acc,100.0,0.0,2
 v49,v49,seed,near,Q1,sysnav,4,8,MAE,0.0,0.0,2
 v49,v49,seed,near,Q1,sysnav,4,8,VR,100.0,0.0,2
@@ -1949,61 +1949,61 @@ v49,v49,seed,strict,Q2+Q3 micro,hull,8,16,AT,251.3125,9.17471048589547,2
 v49,v49,seed,strict,Q2+Q3 micro,room_hull_R2,8,16,SR,50.0,0.0,2
 v49,v49,seed,strict,Q2+Q3 micro,room_hull_R2,8,16,SPT,32.66875,6.5112749434261215,2
 v49,v49,seed,strict,Q2+Q3 micro,room_hull_R2,8,16,AT,207.97500000000002,78.13529932111352,2
-hb1,v38+v48,question,near,Q1,sysnav,8,25,Acc,72.91666666666667,,8
-hb1,v38+v48,question,near,Q1,sysnav,8,25,MAE,0.37916666666666665,,8
-hb1,v38+v48,question,near,Q1,sysnav,8,25,VR,100.0,,8
-hb1,v38+v48,question,near,Q1,sysnav,8,25,Time,318.43645833333335,,8
-hb1,v38+v48,question,near,Q1,sysnav,8,25,OFC,21.145833333333332,,8
-hb1,v38+v48,question,near,Q1,sysnav,8,25,OFC_T,21.145833333333332,,8
-hb1,v38+v48,question,near,Q1,sysnav,8,25,AUC,9.460579117063492,,8
-hb1,v38+v48,question,near,Q1,sysnav,8,25,planar_coverage,21.145833333333332,,8
-hb1,v38+v48,question,near,Q1,sysnav,8,25,planar_auc,9.460579117063492,,8
-hb1,v38+v48,question,near,Q1,sysnav,8,25,height_coverage,27.395833333333332,,8
-hb1,v38+v48,question,near,Q1,sysnav,8,25,height_auc,9.48304935515873,,8
-hb1,v38+v48,question,near,Q1,frontier,8,25,Acc,83.75,,8
-hb1,v38+v48,question,near,Q1,frontier,8,25,MAE,0.1875,,8
-hb1,v38+v48,question,near,Q1,frontier,8,25,VR,100.0,,8
-hb1,v38+v48,question,near,Q1,frontier,8,25,Time,316.158125,,8
-hb1,v38+v48,question,near,Q1,frontier,8,25,OFC,29.105113636363637,,8
-hb1,v38+v48,question,near,Q1,frontier,8,25,OFC_T,29.105113636363637,,8
-hb1,v38+v48,question,near,Q1,frontier,8,25,AUC,14.058065363455988,,8
-hb1,v38+v48,question,near,Q1,frontier,8,25,planar_coverage,29.105113636363637,,8
-hb1,v38+v48,question,near,Q1,frontier,8,25,planar_auc,14.058065363455988,,8
-hb1,v38+v48,question,near,Q1,frontier,8,25,height_coverage,43.214962121212125,,8
-hb1,v38+v48,question,near,Q1,frontier,8,25,height_auc,20.60538904671717,,8
-hb1,v38+v48,question,near,Q1,room,8,25,Acc,90.20833333333333,,8
-hb1,v38+v48,question,near,Q1,room,8,25,MAE,0.12291666666666666,,8
-hb1,v38+v48,question,near,Q1,room,8,25,VR,100.0,,8
-hb1,v38+v48,question,near,Q1,room,8,25,Time,322.50104166666665,,8
-hb1,v38+v48,question,near,Q1,room,8,25,OFC,36.71875,,8
-hb1,v38+v48,question,near,Q1,room,8,25,OFC_T,36.71875,,8
-hb1,v38+v48,question,near,Q1,room,8,25,AUC,18.392399553571426,,8
-hb1,v38+v48,question,near,Q1,room,8,25,planar_coverage,36.71875,,8
-hb1,v38+v48,question,near,Q1,room,8,25,planar_auc,18.392399553571426,,8
-hb1,v38+v48,question,near,Q1,room,8,25,height_coverage,43.75,,8
-hb1,v38+v48,question,near,Q1,room,8,25,height_auc,21.694675099206346,,8
-hb1,v38+v48,question,near,Q1,hull,8,25,Acc,83.33333333333333,,8
-hb1,v38+v48,question,near,Q1,hull,8,25,MAE,0.30833333333333335,,8
-hb1,v38+v48,question,near,Q1,hull,8,25,VR,100.0,,8
-hb1,v38+v48,question,near,Q1,hull,8,25,Time,294.74104166666666,,8
-hb1,v38+v48,question,near,Q1,hull,8,25,OFC,24.479166666666668,,8
-hb1,v38+v48,question,near,Q1,hull,8,25,OFC_T,24.479166666666668,,8
-hb1,v38+v48,question,near,Q1,hull,8,25,AUC,15.09860321969697,,8
-hb1,v38+v48,question,near,Q1,hull,8,25,planar_coverage,24.479166666666668,,8
-hb1,v38+v48,question,near,Q1,hull,8,25,planar_auc,15.09860321969697,,8
-hb1,v38+v48,question,near,Q1,hull,8,25,height_coverage,31.865530303030305,,8
-hb1,v38+v48,question,near,Q1,hull,8,25,height_auc,17.46547280844156,,8
-hb1,v38+v48,question,near,Q1,room_hull_R2,8,25,Acc,88.54166666666667,,8
-hb1,v38+v48,question,near,Q1,room_hull_R2,8,25,MAE,0.19791666666666663,,8
-hb1,v38+v48,question,near,Q1,room_hull_R2,8,25,VR,100.0,,8
-hb1,v38+v48,question,near,Q1,room_hull_R2,8,25,Time,302.06104166666665,,8
-hb1,v38+v48,question,near,Q1,room_hull_R2,8,25,OFC,44.33712121212121,,8
-hb1,v38+v48,question,near,Q1,room_hull_R2,8,25,OFC_T,44.02462121212121,,8
-hb1,v38+v48,question,near,Q1,room_hull_R2,8,25,AUC,29.540027958152958,,8
-hb1,v38+v48,question,near,Q1,room_hull_R2,8,25,planar_coverage,44.02462121212121,,8
-hb1,v38+v48,question,near,Q1,room_hull_R2,8,25,planar_auc,29.540027958152958,,8
-hb1,v38+v48,question,near,Q1,room_hull_R2,8,25,height_coverage,58.75,,8
-hb1,v38+v48,question,near,Q1,room_hull_R2,8,25,height_auc,39.56344629329004,,8
+hb1,v38+v48,question,near,Q1,sysnav,10,29,Acc,73.33333333333334,,10
+hb1,v38+v48,question,near,Q1,sysnav,10,29,MAE,0.35333333333333333,,10
+hb1,v38+v48,question,near,Q1,sysnav,10,29,VR,100.0,,10
+hb1,v38+v48,question,near,Q1,sysnav,10,29,Time,339.2341666666667,,10
+hb1,v38+v48,question,near,Q1,sysnav,10,29,OFC,16.916666666666664,,10
+hb1,v38+v48,question,near,Q1,sysnav,10,29,OFC_T,16.916666666666664,,10
+hb1,v38+v48,question,near,Q1,sysnav,10,29,AUC,7.568463293650794,,10
+hb1,v38+v48,question,near,Q1,sysnav,10,29,planar_coverage,16.916666666666664,,10
+hb1,v38+v48,question,near,Q1,sysnav,10,29,planar_auc,7.568463293650794,,10
+hb1,v38+v48,question,near,Q1,sysnav,10,29,height_coverage,24.416666666666664,,10
+hb1,v38+v48,question,near,Q1,sysnav,10,29,height_auc,7.9392966269841265,,10
+hb1,v38+v48,question,near,Q1,frontier,10,29,Acc,87.0,,10
+hb1,v38+v48,question,near,Q1,frontier,10,29,MAE,0.15,,10
+hb1,v38+v48,question,near,Q1,frontier,10,29,VR,100.0,,10
+hb1,v38+v48,question,near,Q1,frontier,10,29,Time,306.4115,,10
+hb1,v38+v48,question,near,Q1,frontier,10,29,OFC,23.872326203208555,,10
+hb1,v38+v48,question,near,Q1,frontier,10,29,OFC_T,23.872326203208555,,10
+hb1,v38+v48,question,near,Q1,frontier,10,29,AUC,11.443581142305407,,10
+hb1,v38+v48,question,near,Q1,frontier,10,29,planar_coverage,23.872326203208555,,10
+hb1,v38+v48,question,near,Q1,frontier,10,29,planar_auc,11.443581142305407,,10
+hb1,v38+v48,question,near,Q1,frontier,10,29,height_coverage,40.16020499108735,,10
+hb1,v38+v48,question,near,Q1,frontier,10,29,height_auc,19.21056707304134,,10
+hb1,v38+v48,question,near,Q1,room,10,29,Acc,92.16666666666666,,10
+hb1,v38+v48,question,near,Q1,room,10,29,MAE,0.09833333333333333,,10
+hb1,v38+v48,question,near,Q1,room,10,29,VR,100.0,,10
+hb1,v38+v48,question,near,Q1,room,10,29,Time,332.1008333333333,,10
+hb1,v38+v48,question,near,Q1,room,10,29,OFC,32.02205882352941,,10
+hb1,v38+v48,question,near,Q1,room,10,29,OFC_T,32.02205882352941,,10
+hb1,v38+v48,question,near,Q1,room,10,29,AUC,15.65324737394958,,10
+hb1,v38+v48,question,near,Q1,room,10,29,planar_coverage,32.02205882352941,,10
+hb1,v38+v48,question,near,Q1,room,10,29,planar_auc,15.65324737394958,,10
+hb1,v38+v48,question,near,Q1,room,10,29,height_coverage,42.94117647058824,,10
+hb1,v38+v48,question,near,Q1,room,10,29,height_auc,22.58625011671335,,10
+hb1,v38+v48,question,near,Q1,hull,10,29,Acc,86.66666666666666,,10
+hb1,v38+v48,question,near,Q1,hull,10,29,MAE,0.24666666666666665,,10
+hb1,v38+v48,question,near,Q1,hull,10,29,VR,100.0,,10
+hb1,v38+v48,question,near,Q1,hull,10,29,Time,291.92283333333336,,10
+hb1,v38+v48,question,near,Q1,hull,10,29,OFC,22.524509803921568,,10
+hb1,v38+v48,question,near,Q1,hull,10,29,OFC_T,22.524509803921568,,10
+hb1,v38+v48,question,near,Q1,hull,10,29,AUC,13.772243920295391,,10
+hb1,v38+v48,question,near,Q1,hull,10,29,planar_coverage,22.524509803921568,,10
+hb1,v38+v48,question,near,Q1,hull,10,29,planar_auc,13.772243920295391,,10
+hb1,v38+v48,question,near,Q1,hull,10,29,height_coverage,33.7277183600713,,10
+hb1,v38+v48,question,near,Q1,hull,10,29,height_auc,18.2047708704694,,10
+hb1,v38+v48,question,near,Q1,room_hull_R2,10,29,Acc,90.83333333333334,,10
+hb1,v38+v48,question,near,Q1,room_hull_R2,10,29,MAE,0.15833333333333333,,10
+hb1,v38+v48,question,near,Q1,room_hull_R2,10,29,VR,100.0,,10
+hb1,v38+v48,question,near,Q1,room_hull_R2,10,29,Time,291.65383333333335,,10
+hb1,v38+v48,question,near,Q1,room_hull_R2,10,29,OFC,35.46969696969697,,10
+hb1,v38+v48,question,near,Q1,room_hull_R2,10,29,OFC_T,35.21969696969697,,10
+hb1,v38+v48,question,near,Q1,room_hull_R2,10,29,AUC,23.632022366522367,,10
+hb1,v38+v48,question,near,Q1,room_hull_R2,10,29,planar_coverage,35.21969696969697,,10
+hb1,v38+v48,question,near,Q1,room_hull_R2,10,29,planar_auc,23.632022366522367,,10
+hb1,v38+v48,question,near,Q1,room_hull_R2,10,29,height_coverage,52.833333333333336,,10
+hb1,v38+v48,question,near,Q1,room_hull_R2,10,29,height_auc,35.90565782828283,,10
 hb1,v38+v48,question,near,Q2,sysnav,10,38,SR,89.0,,10
 hb1,v38+v48,question,near,Q2,sysnav,10,38,SPT,41.49316666666667,,10
 hb1,v38+v48,question,near,Q2,sysnav,10,38,AT,320.27078651685395,,10
@@ -2064,141 +2064,141 @@ hb1,v38+v48,question,near,Q2,room_hull_R2,10,38,planar_coverage,25.7370766488413
 hb1,v38+v48,question,near,Q2,room_hull_R2,10,38,planar_auc,13.818552839317544,,10
 hb1,v38+v48,question,near,Q2,room_hull_R2,10,38,height_coverage,34.062076648841355,,10
 hb1,v38+v48,question,near,Q2,room_hull_R2,10,38,height_auc,19.030623275825484,,10
-hb1,v38+v48,question,near,Q3,sysnav,9,33,SR,83.33333333333333,,9
-hb1,v38+v48,question,near,Q3,sysnav,9,33,SPT,51.16462962962963,,9
-hb1,v38+v48,question,near,Q3,sysnav,9,33,AT,231.61466666666666,,9
-hb1,v38+v48,question,near,Q3,sysnav,9,33,OFC,39.041388047923995,,9
-hb1,v38+v48,question,near,Q3,sysnav,9,33,OFC_T,48.804895358816935,,9
-hb1,v38+v48,question,near,Q3,sysnav,9,33,AUC,33.33631774980194,,9
-hb1,v38+v48,question,near,Q3,sysnav,9,33,Entry,170.52785714285713,,7
-hb1,v38+v48,question,near,Q3,sysnav,9,33,First,91.11111111111111,,9
-hb1,v38+v48,question,near,Q3,sysnav,9,33,Conditional,91.46341463414635,,9
-hb1,v38+v48,question,near,Q3,sysnav,9,33,planar_coverage,48.804895358816935,,9
-hb1,v38+v48,question,near,Q3,sysnav,9,33,planar_auc,33.33631774980194,,9
-hb1,v38+v48,question,near,Q3,sysnav,9,33,height_coverage,57.84562949759028,,9
-hb1,v38+v48,question,near,Q3,sysnav,9,33,height_auc,40.67399404433772,,9
-hb1,v38+v48,question,near,Q3,frontier,9,33,SR,68.88888888888889,,9
-hb1,v38+v48,question,near,Q3,frontier,9,33,SPT,40.697037037037035,,9
-hb1,v38+v48,question,near,Q3,frontier,9,33,AT,245.54193548387096,,8
-hb1,v38+v48,question,near,Q3,frontier,9,33,OFC,36.73074190394452,,9
-hb1,v38+v48,question,near,Q3,frontier,9,33,OFC_T,46.551379811183736,,9
-hb1,v38+v48,question,near,Q3,frontier,9,33,AUC,29.637189279230213,,9
-hb1,v38+v48,question,near,Q3,frontier,9,33,Entry,160.47414285714285,,7
-hb1,v38+v48,question,near,Q3,frontier,9,33,First,84.44444444444444,,9
-hb1,v38+v48,question,near,Q3,frontier,9,33,Conditional,81.57894736842105,,9
-hb1,v38+v48,question,near,Q3,frontier,9,33,planar_coverage,46.551379811183736,,9
-hb1,v38+v48,question,near,Q3,frontier,9,33,planar_auc,29.637189279230213,,9
-hb1,v38+v48,question,near,Q3,frontier,9,33,height_coverage,51.9217501815541,,9
-hb1,v38+v48,question,near,Q3,frontier,9,33,height_auc,33.96104079823287,,9
-hb1,v38+v48,question,near,Q3,room,9,33,SR,80.0,,9
-hb1,v38+v48,question,near,Q3,room,9,33,SPT,51.90888888888889,,9
-hb1,v38+v48,question,near,Q3,room,9,33,AT,210.68333333333334,,9
-hb1,v38+v48,question,near,Q3,room,9,33,OFC,36.98696347225759,,9
-hb1,v38+v48,question,near,Q3,room,9,33,OFC_T,47.81025120485905,,9
-hb1,v38+v48,question,near,Q3,room,9,33,AUC,32.03539348715917,,9
-hb1,v38+v48,question,near,Q3,room,9,33,Entry,151.98771428571428,,7
-hb1,v38+v48,question,near,Q3,room,9,33,First,90.0,,9
-hb1,v38+v48,question,near,Q3,room,9,33,Conditional,88.88888888888889,,9
-hb1,v38+v48,question,near,Q3,room,9,33,planar_coverage,47.81025120485905,,9
-hb1,v38+v48,question,near,Q3,room,9,33,planar_auc,32.03539348715917,,9
-hb1,v38+v48,question,near,Q3,room,9,33,height_coverage,57.75743546576879,,9
-hb1,v38+v48,question,near,Q3,room,9,33,height_auc,40.270437934904606,,9
-hb1,v38+v48,question,near,Q3,hull,9,33,SR,52.22222222222222,,9
-hb1,v38+v48,question,near,Q3,hull,9,33,SPT,29.85814814814815,,9
-hb1,v38+v48,question,near,Q3,hull,9,33,AT,256.9489361702128,,7
-hb1,v38+v48,question,near,Q3,hull,9,33,OFC,35.29675607616784,,9
-hb1,v38+v48,question,near,Q3,hull,9,33,OFC_T,44.53226711560045,,9
-hb1,v38+v48,question,near,Q3,hull,9,33,AUC,26.20760114805462,,9
-hb1,v38+v48,question,near,Q3,hull,9,33,Entry,211.01042857142858,,7
-hb1,v38+v48,question,near,Q3,hull,9,33,First,82.22222222222223,,9
-hb1,v38+v48,question,near,Q3,hull,9,33,Conditional,63.513513513513516,,9
-hb1,v38+v48,question,near,Q3,hull,9,33,planar_coverage,44.53226711560045,,9
-hb1,v38+v48,question,near,Q3,hull,9,33,planar_auc,26.20760114805462,,9
-hb1,v38+v48,question,near,Q3,hull,9,33,height_coverage,47.69725028058362,,9
-hb1,v38+v48,question,near,Q3,hull,9,33,height_auc,28.72624536803217,,9
-hb1,v38+v48,question,near,Q3,room_hull_R2,9,33,SR,81.11111111111111,,9
-hb1,v38+v48,question,near,Q3,room_hull_R2,9,33,SPT,60.04314814814815,,9
-hb1,v38+v48,question,near,Q3,room_hull_R2,9,33,AT,155.84520547945206,,9
-hb1,v38+v48,question,near,Q3,room_hull_R2,9,33,OFC,33.59286655178345,,9
-hb1,v38+v48,question,near,Q3,room_hull_R2,9,33,OFC_T,44.07256387403446,,9
-hb1,v38+v48,question,near,Q3,room_hull_R2,9,33,AUC,32.93504650315794,,9
-hb1,v38+v48,question,near,Q3,room_hull_R2,9,33,Entry,128.60314285714284,,7
-hb1,v38+v48,question,near,Q3,room_hull_R2,9,33,First,85.55555555555556,,9
-hb1,v38+v48,question,near,Q3,room_hull_R2,9,33,Conditional,94.8051948051948,,9
-hb1,v38+v48,question,near,Q3,room_hull_R2,9,33,planar_coverage,44.07256387403446,,9
-hb1,v38+v48,question,near,Q3,room_hull_R2,9,33,planar_auc,32.93504650315794,,9
-hb1,v38+v48,question,near,Q3,room_hull_R2,9,33,height_coverage,55.44742358222751,,9
-hb1,v38+v48,question,near,Q3,room_hull_R2,9,33,height_auc,42.112188027332145,,9
-hb1,v38+v48,question,near,Q2+Q3 macro,sysnav,19,71,SR,86.3157894736842,,19
-hb1,v38+v48,question,near,Q2+Q3 macro,sysnav,19,71,SPT,46.07438596491228,,19
-hb1,v38+v48,question,near,Q2+Q3 macro,sysnav,19,71,AT,279.7268292682927,,19
-hb1,v38+v48,question,near,Q2+Q3 macro,frontier,19,71,SR,78.42105263157895,,19
-hb1,v38+v48,question,near,Q2+Q3 macro,frontier,19,71,SPT,41.183157894736844,,19
-hb1,v38+v48,question,near,Q2+Q3 macro,frontier,19,71,AT,284.90738255033557,,18
-hb1,v38+v48,question,near,Q2+Q3 macro,room,19,71,SR,77.89473684210526,,19
-hb1,v38+v48,question,near,Q2+Q3 macro,room,19,71,SPT,47.975,,19
-hb1,v38+v48,question,near,Q2+Q3 macro,room,19,71,AT,230.46283783783784,,18
-hb1,v38+v48,question,near,Q2+Q3 macro,hull,19,71,SR,66.84210526315789,,19
-hb1,v38+v48,question,near,Q2+Q3 macro,hull,19,71,SPT,35.99464912280702,,19
-hb1,v38+v48,question,near,Q2+Q3 macro,hull,19,71,AT,276.8984251968504,,16
-hb1,v38+v48,question,near,Q2+Q3 macro,room_hull_R2,19,71,SR,85.26315789473684,,19
-hb1,v38+v48,question,near,Q2+Q3 macro,room_hull_R2,19,71,SPT,53.54456140350877,,19
-hb1,v38+v48,question,near,Q2+Q3 macro,room_hull_R2,19,71,AT,223.20493827160493,,19
-hb1,v38+v48,question,strict,Q1,sysnav,8,25,Acc,72.91666666666667,,8
-hb1,v38+v48,question,strict,Q1,sysnav,8,25,MAE,0.37916666666666665,,8
-hb1,v38+v48,question,strict,Q1,sysnav,8,25,VR,100.0,,8
-hb1,v38+v48,question,strict,Q1,sysnav,8,25,Time,318.43645833333335,,8
-hb1,v38+v48,question,strict,Q1,sysnav,8,25,OFC,21.145833333333332,,8
-hb1,v38+v48,question,strict,Q1,sysnav,8,25,OFC_T,21.145833333333332,,8
-hb1,v38+v48,question,strict,Q1,sysnav,8,25,AUC,9.460579117063492,,8
-hb1,v38+v48,question,strict,Q1,sysnav,8,25,planar_coverage,21.145833333333332,,8
-hb1,v38+v48,question,strict,Q1,sysnav,8,25,planar_auc,9.460579117063492,,8
-hb1,v38+v48,question,strict,Q1,sysnav,8,25,height_coverage,27.395833333333332,,8
-hb1,v38+v48,question,strict,Q1,sysnav,8,25,height_auc,9.48304935515873,,8
-hb1,v38+v48,question,strict,Q1,frontier,8,25,Acc,83.75,,8
-hb1,v38+v48,question,strict,Q1,frontier,8,25,MAE,0.1875,,8
-hb1,v38+v48,question,strict,Q1,frontier,8,25,VR,100.0,,8
-hb1,v38+v48,question,strict,Q1,frontier,8,25,Time,316.158125,,8
-hb1,v38+v48,question,strict,Q1,frontier,8,25,OFC,29.105113636363637,,8
-hb1,v38+v48,question,strict,Q1,frontier,8,25,OFC_T,29.105113636363637,,8
-hb1,v38+v48,question,strict,Q1,frontier,8,25,AUC,14.058065363455988,,8
-hb1,v38+v48,question,strict,Q1,frontier,8,25,planar_coverage,29.105113636363637,,8
-hb1,v38+v48,question,strict,Q1,frontier,8,25,planar_auc,14.058065363455988,,8
-hb1,v38+v48,question,strict,Q1,frontier,8,25,height_coverage,43.214962121212125,,8
-hb1,v38+v48,question,strict,Q1,frontier,8,25,height_auc,20.60538904671717,,8
-hb1,v38+v48,question,strict,Q1,room,8,25,Acc,90.20833333333333,,8
-hb1,v38+v48,question,strict,Q1,room,8,25,MAE,0.12291666666666666,,8
-hb1,v38+v48,question,strict,Q1,room,8,25,VR,100.0,,8
-hb1,v38+v48,question,strict,Q1,room,8,25,Time,322.50104166666665,,8
-hb1,v38+v48,question,strict,Q1,room,8,25,OFC,36.71875,,8
-hb1,v38+v48,question,strict,Q1,room,8,25,OFC_T,36.71875,,8
-hb1,v38+v48,question,strict,Q1,room,8,25,AUC,18.392399553571426,,8
-hb1,v38+v48,question,strict,Q1,room,8,25,planar_coverage,36.71875,,8
-hb1,v38+v48,question,strict,Q1,room,8,25,planar_auc,18.392399553571426,,8
-hb1,v38+v48,question,strict,Q1,room,8,25,height_coverage,43.75,,8
-hb1,v38+v48,question,strict,Q1,room,8,25,height_auc,21.694675099206346,,8
-hb1,v38+v48,question,strict,Q1,hull,8,25,Acc,83.33333333333333,,8
-hb1,v38+v48,question,strict,Q1,hull,8,25,MAE,0.30833333333333335,,8
-hb1,v38+v48,question,strict,Q1,hull,8,25,VR,100.0,,8
-hb1,v38+v48,question,strict,Q1,hull,8,25,Time,294.74104166666666,,8
-hb1,v38+v48,question,strict,Q1,hull,8,25,OFC,24.479166666666668,,8
-hb1,v38+v48,question,strict,Q1,hull,8,25,OFC_T,24.479166666666668,,8
-hb1,v38+v48,question,strict,Q1,hull,8,25,AUC,15.09860321969697,,8
-hb1,v38+v48,question,strict,Q1,hull,8,25,planar_coverage,24.479166666666668,,8
-hb1,v38+v48,question,strict,Q1,hull,8,25,planar_auc,15.09860321969697,,8
-hb1,v38+v48,question,strict,Q1,hull,8,25,height_coverage,31.865530303030305,,8
-hb1,v38+v48,question,strict,Q1,hull,8,25,height_auc,17.46547280844156,,8
-hb1,v38+v48,question,strict,Q1,room_hull_R2,8,25,Acc,88.54166666666667,,8
-hb1,v38+v48,question,strict,Q1,room_hull_R2,8,25,MAE,0.19791666666666663,,8
-hb1,v38+v48,question,strict,Q1,room_hull_R2,8,25,VR,100.0,,8
-hb1,v38+v48,question,strict,Q1,room_hull_R2,8,25,Time,302.06104166666665,,8
-hb1,v38+v48,question,strict,Q1,room_hull_R2,8,25,OFC,44.33712121212121,,8
-hb1,v38+v48,question,strict,Q1,room_hull_R2,8,25,OFC_T,44.02462121212121,,8
-hb1,v38+v48,question,strict,Q1,room_hull_R2,8,25,AUC,29.540027958152958,,8
-hb1,v38+v48,question,strict,Q1,room_hull_R2,8,25,planar_coverage,44.02462121212121,,8
-hb1,v38+v48,question,strict,Q1,room_hull_R2,8,25,planar_auc,29.540027958152958,,8
-hb1,v38+v48,question,strict,Q1,room_hull_R2,8,25,height_coverage,58.75,,8
-hb1,v38+v48,question,strict,Q1,room_hull_R2,8,25,height_auc,39.56344629329004,,8
+hb1,v38+v48,question,near,Q3,sysnav,10,35,SR,80.0,,10
+hb1,v38+v48,question,near,Q3,sysnav,10,35,SPT,50.2115,,10
+hb1,v38+v48,question,near,Q3,sysnav,10,35,AT,223.41375,,10
+hb1,v38+v48,question,near,Q3,sysnav,10,35,OFC,35.32243442831678,,10
+hb1,v38+v48,question,near,Q3,sysnav,10,35,OFC_T,44.20218360071301,,10
+hb1,v38+v48,question,near,Q3,sysnav,10,35,AUC,30.260398937784707,,10
+hb1,v38+v48,question,near,Q3,sysnav,10,35,Entry,164.44625,,8
+hb1,v38+v48,question,near,Q3,sysnav,10,35,First,92.0,,10
+hb1,v38+v48,question,near,Q3,sysnav,10,35,Conditional,86.95652173913044,,10
+hb1,v38+v48,question,near,Q3,sysnav,10,35,planar_coverage,44.20218360071301,,10
+hb1,v38+v48,question,near,Q3,sysnav,10,35,planar_auc,30.260398937784707,,10
+hb1,v38+v48,question,near,Q3,sysnav,10,35,height_coverage,54.699955436720145,,10
+hb1,v38+v48,question,near,Q3,sysnav,10,35,height_auc,38.78150667694098,,10
+hb1,v38+v48,question,near,Q3,frontier,10,35,SR,67.0,,10
+hb1,v38+v48,question,near,Q3,frontier,10,35,SPT,40.741499999999995,,10
+hb1,v38+v48,question,near,Q3,frontier,10,35,AT,235.15074626865672,,9
+hb1,v38+v48,question,near,Q3,frontier,10,35,OFC,33.42803808392044,,10
+hb1,v38+v48,question,near,Q3,frontier,10,35,OFC_T,42.451797385620914,,10
+hb1,v38+v48,question,near,Q3,frontier,10,35,AUC,27.082470351307187,,10
+hb1,v38+v48,question,near,Q3,frontier,10,35,Entry,157.14925,,8
+hb1,v38+v48,question,near,Q3,frontier,10,35,First,86.0,,10
+hb1,v38+v48,question,near,Q3,frontier,10,35,Conditional,77.90697674418605,,10
+hb1,v38+v48,question,near,Q3,frontier,10,35,planar_coverage,42.451797385620914,,10
+hb1,v38+v48,question,near,Q3,frontier,10,35,planar_auc,27.082470351307187,,10
+hb1,v38+v48,question,near,Q3,frontier,10,35,height_coverage,50.201797385620914,,10
+hb1,v38+v48,question,near,Q3,frontier,10,35,height_auc,33.186047829520696,,10
+hb1,v38+v48,question,near,Q3,room,10,35,SR,77.0,,10
+hb1,v38+v48,question,near,Q3,room,10,35,SPT,50.07216666666666,,10
+hb1,v38+v48,question,near,Q3,room,10,35,AT,209.8272727272727,,10
+hb1,v38+v48,question,near,Q3,room,10,35,OFC,35.0747594997595,,10
+hb1,v38+v48,question,near,Q3,room,10,35,OFC_T,44.973670528817586,,10
+hb1,v38+v48,question,near,Q3,room,10,35,AUC,30.105145805109924,,10
+hb1,v38+v48,question,near,Q3,room,10,35,Entry,178.1555,,8
+hb1,v38+v48,question,near,Q3,room,10,35,First,86.0,,10
+hb1,v38+v48,question,near,Q3,room,10,35,Conditional,89.53488372093024,,10
+hb1,v38+v48,question,near,Q3,room,10,35,planar_coverage,44.973670528817586,,10
+hb1,v38+v48,question,near,Q3,room,10,35,planar_auc,30.105145805109924,,10
+hb1,v38+v48,question,near,Q3,room,10,35,height_coverage,55.73169191919192,,10
+hb1,v38+v48,question,near,Q3,room,10,35,height_auc,38.871442752525255,,10
+hb1,v38+v48,question,near,Q3,hull,10,35,SR,57.0,,10
+hb1,v38+v48,question,near,Q3,hull,10,35,SPT,33.355666666666664,,10
+hb1,v38+v48,question,near,Q3,hull,10,35,AT,248.88771929824563,,8
+hb1,v38+v48,question,near,Q3,hull,10,35,OFC,32.747472625413806,,10
+hb1,v38+v48,question,near,Q3,hull,10,35,OFC_T,41.54962863933453,,10
+hb1,v38+v48,question,near,Q3,hull,10,35,AUC,24.645255248935435,,10
+hb1,v38+v48,question,near,Q3,hull,10,35,Entry,204.992875,,8
+hb1,v38+v48,question,near,Q3,hull,10,35,First,84.0,,10
+hb1,v38+v48,question,near,Q3,hull,10,35,Conditional,67.85714285714286,,10
+hb1,v38+v48,question,near,Q3,hull,10,35,planar_coverage,41.54962863933453,,10
+hb1,v38+v48,question,near,Q3,hull,10,35,planar_auc,24.645255248935435,,10
+hb1,v38+v48,question,near,Q3,hull,10,35,height_coverage,46.77556446821153,,10
+hb1,v38+v48,question,near,Q3,hull,10,35,height_auc,28.637263396588434,,10
+hb1,v38+v48,question,near,Q3,room_hull_R2,10,35,SR,78.0,,10
+hb1,v38+v48,question,near,Q3,room_hull_R2,10,35,SPT,57.49133333333333,,10
+hb1,v38+v48,question,near,Q3,room_hull_R2,10,35,AT,157.75897435897437,,10
+hb1,v38+v48,question,near,Q3,room_hull_R2,10,35,OFC,31.072359853032122,,10
+hb1,v38+v48,question,near,Q3,room_hull_R2,10,35,OFC_T,40.923477421271535,,10
+hb1,v38+v48,question,near,Q3,room_hull_R2,10,35,AUC,30.652250458506632,,10
+hb1,v38+v48,question,near,Q3,room_hull_R2,10,35,Entry,125.788375,,8
+hb1,v38+v48,question,near,Q3,room_hull_R2,10,35,First,87.0,,10
+hb1,v38+v48,question,near,Q3,room_hull_R2,10,35,Conditional,89.65517241379311,,10
+hb1,v38+v48,question,near,Q3,room_hull_R2,10,35,planar_coverage,40.923477421271535,,10
+hb1,v38+v48,question,near,Q3,room_hull_R2,10,35,planar_auc,30.652250458506632,,10
+hb1,v38+v48,question,near,Q3,room_hull_R2,10,35,height_coverage,53.93862893642306,,10
+hb1,v38+v48,question,near,Q3,room_hull_R2,10,35,height_auc,41.18174958952268,,10
+hb1,v38+v48,question,near,Q2+Q3 macro,sysnav,20,73,SR,84.5,,20
+hb1,v38+v48,question,near,Q2+Q3 macro,sysnav,20,73,SPT,45.852333333333334,,20
+hb1,v38+v48,question,near,Q2+Q3 macro,sysnav,20,73,AT,274.4213017751479,,20
+hb1,v38+v48,question,near,Q2+Q3 macro,frontier,20,73,SR,77.0,,20
+hb1,v38+v48,question,near,Q2+Q3 macro,frontier,20,73,SPT,41.18108333333333,,20
+hb1,v38+v48,question,near,Q2+Q3 macro,frontier,20,73,AT,279.10844155844154,,19
+hb1,v38+v48,question,near,Q2+Q3 macro,room,20,73,SR,76.5,,20
+hb1,v38+v48,question,near,Q2+Q3 macro,room,20,73,SPT,47.25333333333333,,20
+hb1,v38+v48,question,near,Q2+Q3 macro,room,20,73,AT,229.3856209150327,,19
+hb1,v38+v48,question,near,Q2+Q3 macro,hull,20,73,SR,68.5,,20
+hb1,v38+v48,question,near,Q2+Q3 macro,hull,20,73,SPT,37.43658333333333,,20
+hb1,v38+v48,question,near,Q2+Q3 macro,hull,20,73,AT,272.08832116788324,,17
+hb1,v38+v48,question,near,Q2+Q3 macro,room_hull_R2,20,73,SR,83.5,,20
+hb1,v38+v48,question,near,Q2+Q3 macro,room_hull_R2,20,73,SPT,52.593583333333335,,20
+hb1,v38+v48,question,near,Q2+Q3 macro,room_hull_R2,20,73,AT,222.0820359281437,,20
+hb1,v38+v48,question,strict,Q1,sysnav,10,29,Acc,73.33333333333334,,10
+hb1,v38+v48,question,strict,Q1,sysnav,10,29,MAE,0.35333333333333333,,10
+hb1,v38+v48,question,strict,Q1,sysnav,10,29,VR,100.0,,10
+hb1,v38+v48,question,strict,Q1,sysnav,10,29,Time,339.2341666666667,,10
+hb1,v38+v48,question,strict,Q1,sysnav,10,29,OFC,16.916666666666664,,10
+hb1,v38+v48,question,strict,Q1,sysnav,10,29,OFC_T,16.916666666666664,,10
+hb1,v38+v48,question,strict,Q1,sysnav,10,29,AUC,7.568463293650794,,10
+hb1,v38+v48,question,strict,Q1,sysnav,10,29,planar_coverage,16.916666666666664,,10
+hb1,v38+v48,question,strict,Q1,sysnav,10,29,planar_auc,7.568463293650794,,10
+hb1,v38+v48,question,strict,Q1,sysnav,10,29,height_coverage,24.416666666666664,,10
+hb1,v38+v48,question,strict,Q1,sysnav,10,29,height_auc,7.9392966269841265,,10
+hb1,v38+v48,question,strict,Q1,frontier,10,29,Acc,87.0,,10
+hb1,v38+v48,question,strict,Q1,frontier,10,29,MAE,0.15,,10
+hb1,v38+v48,question,strict,Q1,frontier,10,29,VR,100.0,,10
+hb1,v38+v48,question,strict,Q1,frontier,10,29,Time,306.4115,,10
+hb1,v38+v48,question,strict,Q1,frontier,10,29,OFC,23.872326203208555,,10
+hb1,v38+v48,question,strict,Q1,frontier,10,29,OFC_T,23.872326203208555,,10
+hb1,v38+v48,question,strict,Q1,frontier,10,29,AUC,11.443581142305407,,10
+hb1,v38+v48,question,strict,Q1,frontier,10,29,planar_coverage,23.872326203208555,,10
+hb1,v38+v48,question,strict,Q1,frontier,10,29,planar_auc,11.443581142305407,,10
+hb1,v38+v48,question,strict,Q1,frontier,10,29,height_coverage,40.16020499108735,,10
+hb1,v38+v48,question,strict,Q1,frontier,10,29,height_auc,19.21056707304134,,10
+hb1,v38+v48,question,strict,Q1,room,10,29,Acc,92.16666666666666,,10
+hb1,v38+v48,question,strict,Q1,room,10,29,MAE,0.09833333333333333,,10
+hb1,v38+v48,question,strict,Q1,room,10,29,VR,100.0,,10
+hb1,v38+v48,question,strict,Q1,room,10,29,Time,332.1008333333333,,10
+hb1,v38+v48,question,strict,Q1,room,10,29,OFC,32.02205882352941,,10
+hb1,v38+v48,question,strict,Q1,room,10,29,OFC_T,32.02205882352941,,10
+hb1,v38+v48,question,strict,Q1,room,10,29,AUC,15.65324737394958,,10
+hb1,v38+v48,question,strict,Q1,room,10,29,planar_coverage,32.02205882352941,,10
+hb1,v38+v48,question,strict,Q1,room,10,29,planar_auc,15.65324737394958,,10
+hb1,v38+v48,question,strict,Q1,room,10,29,height_coverage,42.94117647058824,,10
+hb1,v38+v48,question,strict,Q1,room,10,29,height_auc,22.58625011671335,,10
+hb1,v38+v48,question,strict,Q1,hull,10,29,Acc,86.66666666666666,,10
+hb1,v38+v48,question,strict,Q1,hull,10,29,MAE,0.24666666666666665,,10
+hb1,v38+v48,question,strict,Q1,hull,10,29,VR,100.0,,10
+hb1,v38+v48,question,strict,Q1,hull,10,29,Time,291.92283333333336,,10
+hb1,v38+v48,question,strict,Q1,hull,10,29,OFC,22.524509803921568,,10
+hb1,v38+v48,question,strict,Q1,hull,10,29,OFC_T,22.524509803921568,,10
+hb1,v38+v48,question,strict,Q1,hull,10,29,AUC,13.772243920295391,,10
+hb1,v38+v48,question,strict,Q1,hull,10,29,planar_coverage,22.524509803921568,,10
+hb1,v38+v48,question,strict,Q1,hull,10,29,planar_auc,13.772243920295391,,10
+hb1,v38+v48,question,strict,Q1,hull,10,29,height_coverage,33.7277183600713,,10
+hb1,v38+v48,question,strict,Q1,hull,10,29,height_auc,18.2047708704694,,10
+hb1,v38+v48,question,strict,Q1,room_hull_R2,10,29,Acc,90.83333333333334,,10
+hb1,v38+v48,question,strict,Q1,room_hull_R2,10,29,MAE,0.15833333333333333,,10
+hb1,v38+v48,question,strict,Q1,room_hull_R2,10,29,VR,100.0,,10
+hb1,v38+v48,question,strict,Q1,room_hull_R2,10,29,Time,291.65383333333335,,10
+hb1,v38+v48,question,strict,Q1,room_hull_R2,10,29,OFC,35.46969696969697,,10
+hb1,v38+v48,question,strict,Q1,room_hull_R2,10,29,OFC_T,35.21969696969697,,10
+hb1,v38+v48,question,strict,Q1,room_hull_R2,10,29,AUC,23.632022366522367,,10
+hb1,v38+v48,question,strict,Q1,room_hull_R2,10,29,planar_coverage,35.21969696969697,,10
+hb1,v38+v48,question,strict,Q1,room_hull_R2,10,29,planar_auc,23.632022366522367,,10
+hb1,v38+v48,question,strict,Q1,room_hull_R2,10,29,height_coverage,52.833333333333336,,10
+hb1,v38+v48,question,strict,Q1,room_hull_R2,10,29,height_auc,35.90565782828283,,10
 hb1,v38+v48,question,strict,Q2,sysnav,10,38,SR,89.0,,10
 hb1,v38+v48,question,strict,Q2,sysnav,10,38,SPT,41.49316666666667,,10
 hb1,v38+v48,question,strict,Q2,sysnav,10,38,AT,320.27078651685395,,10
@@ -2259,86 +2259,86 @@ hb1,v38+v48,question,strict,Q2,room_hull_R2,10,38,planar_coverage,25.73707664884
 hb1,v38+v48,question,strict,Q2,room_hull_R2,10,38,planar_auc,13.818552839317544,,10
 hb1,v38+v48,question,strict,Q2,room_hull_R2,10,38,height_coverage,34.062076648841355,,10
 hb1,v38+v48,question,strict,Q2,room_hull_R2,10,38,height_auc,19.030623275825484,,10
-hb1,v38+v48,question,strict,Q3,sysnav,9,33,SR,12.222222222222221,,9
-hb1,v38+v48,question,strict,Q3,sysnav,9,33,SPT,10.353148148148147,,9
-hb1,v38+v48,question,strict,Q3,sysnav,9,33,AT,91.75454545454545,,2
-hb1,v38+v48,question,strict,Q3,sysnav,9,33,OFC,39.041388047923995,,9
-hb1,v38+v48,question,strict,Q3,sysnav,9,33,OFC_T,48.804895358816935,,9
-hb1,v38+v48,question,strict,Q3,sysnav,9,33,AUC,33.33631774980194,,9
-hb1,v38+v48,question,strict,Q3,sysnav,9,33,Entry,170.52785714285713,,7
-hb1,v38+v48,question,strict,Q3,sysnav,9,33,First,43.333333333333336,,9
-hb1,v38+v48,question,strict,Q3,sysnav,9,33,Conditional,28.205128205128204,,6
-hb1,v38+v48,question,strict,Q3,sysnav,9,33,planar_coverage,48.804895358816935,,9
-hb1,v38+v48,question,strict,Q3,sysnav,9,33,planar_auc,33.33631774980194,,9
-hb1,v38+v48,question,strict,Q3,sysnav,9,33,height_coverage,57.84562949759028,,9
-hb1,v38+v48,question,strict,Q3,sysnav,9,33,height_auc,40.67399404433772,,9
-hb1,v38+v48,question,strict,Q3,frontier,9,33,SR,2.2222222222222223,,9
-hb1,v38+v48,question,strict,Q3,frontier,9,33,SPT,1.9303703703703705,,9
-hb1,v38+v48,question,strict,Q3,frontier,9,33,AT,78.8,,1
-hb1,v38+v48,question,strict,Q3,frontier,9,33,OFC,36.73074190394452,,9
-hb1,v38+v48,question,strict,Q3,frontier,9,33,OFC_T,46.551379811183736,,9
-hb1,v38+v48,question,strict,Q3,frontier,9,33,AUC,29.637189279230213,,9
-hb1,v38+v48,question,strict,Q3,frontier,9,33,Entry,160.47414285714285,,7
-hb1,v38+v48,question,strict,Q3,frontier,9,33,First,42.22222222222222,,9
-hb1,v38+v48,question,strict,Q3,frontier,9,33,Conditional,5.2631578947368425,,5
-hb1,v38+v48,question,strict,Q3,frontier,9,33,planar_coverage,46.551379811183736,,9
-hb1,v38+v48,question,strict,Q3,frontier,9,33,planar_auc,29.637189279230213,,9
-hb1,v38+v48,question,strict,Q3,frontier,9,33,height_coverage,51.9217501815541,,9
-hb1,v38+v48,question,strict,Q3,frontier,9,33,height_auc,33.96104079823287,,9
-hb1,v38+v48,question,strict,Q3,room,9,33,SR,8.88888888888889,,9
-hb1,v38+v48,question,strict,Q3,room,9,33,SPT,5.497777777777778,,9
-hb1,v38+v48,question,strict,Q3,room,9,33,AT,228.9,,2
-hb1,v38+v48,question,strict,Q3,room,9,33,OFC,36.98696347225759,,9
-hb1,v38+v48,question,strict,Q3,room,9,33,OFC_T,47.81025120485905,,9
-hb1,v38+v48,question,strict,Q3,room,9,33,AUC,32.03539348715917,,9
-hb1,v38+v48,question,strict,Q3,room,9,33,Entry,151.98771428571428,,7
-hb1,v38+v48,question,strict,Q3,room,9,33,First,40.0,,9
-hb1,v38+v48,question,strict,Q3,room,9,33,Conditional,22.22222222222222,,6
-hb1,v38+v48,question,strict,Q3,room,9,33,planar_coverage,47.81025120485905,,9
-hb1,v38+v48,question,strict,Q3,room,9,33,planar_auc,32.03539348715917,,9
-hb1,v38+v48,question,strict,Q3,room,9,33,height_coverage,57.75743546576879,,9
-hb1,v38+v48,question,strict,Q3,room,9,33,height_auc,40.270437934904606,,9
-hb1,v38+v48,question,strict,Q3,hull,9,33,SR,5.555555555555555,,9
-hb1,v38+v48,question,strict,Q3,hull,9,33,SPT,4.350925925925925,,9
-hb1,v38+v48,question,strict,Q3,hull,9,33,AT,130.1,,1
-hb1,v38+v48,question,strict,Q3,hull,9,33,OFC,35.29675607616784,,9
-hb1,v38+v48,question,strict,Q3,hull,9,33,OFC_T,44.53226711560045,,9
-hb1,v38+v48,question,strict,Q3,hull,9,33,AUC,26.20760114805462,,9
-hb1,v38+v48,question,strict,Q3,hull,9,33,Entry,211.01042857142858,,7
-hb1,v38+v48,question,strict,Q3,hull,9,33,First,34.44444444444444,,9
-hb1,v38+v48,question,strict,Q3,hull,9,33,Conditional,16.129032258064516,,6
-hb1,v38+v48,question,strict,Q3,hull,9,33,planar_coverage,44.53226711560045,,9
-hb1,v38+v48,question,strict,Q3,hull,9,33,planar_auc,26.20760114805462,,9
-hb1,v38+v48,question,strict,Q3,hull,9,33,height_coverage,47.69725028058362,,9
-hb1,v38+v48,question,strict,Q3,hull,9,33,height_auc,28.72624536803217,,9
-hb1,v38+v48,question,strict,Q3,room_hull_R2,9,33,SR,12.222222222222221,,9
-hb1,v38+v48,question,strict,Q3,room_hull_R2,9,33,SPT,9.408333333333331,,9
-hb1,v38+v48,question,strict,Q3,room_hull_R2,9,33,AT,138.13636363636363,,2
-hb1,v38+v48,question,strict,Q3,room_hull_R2,9,33,OFC,33.59286655178345,,9
-hb1,v38+v48,question,strict,Q3,room_hull_R2,9,33,OFC_T,44.07256387403446,,9
-hb1,v38+v48,question,strict,Q3,room_hull_R2,9,33,AUC,32.93504650315794,,9
-hb1,v38+v48,question,strict,Q3,room_hull_R2,9,33,Entry,128.60314285714284,,7
-hb1,v38+v48,question,strict,Q3,room_hull_R2,9,33,First,42.22222222222222,,9
-hb1,v38+v48,question,strict,Q3,room_hull_R2,9,33,Conditional,28.94736842105263,,7
-hb1,v38+v48,question,strict,Q3,room_hull_R2,9,33,planar_coverage,44.07256387403446,,9
-hb1,v38+v48,question,strict,Q3,room_hull_R2,9,33,planar_auc,32.93504650315794,,9
-hb1,v38+v48,question,strict,Q3,room_hull_R2,9,33,height_coverage,55.44742358222751,,9
-hb1,v38+v48,question,strict,Q3,room_hull_R2,9,33,height_auc,42.112188027332145,,9
-hb1,v38+v48,question,strict,Q2+Q3 macro,sysnav,19,71,SR,52.63157894736842,,19
-hb1,v38+v48,question,strict,Q2+Q3 macro,sysnav,19,71,SPT,26.742631578947368,,19
-hb1,v38+v48,question,strict,Q2+Q3 macro,sysnav,19,71,AT,295.134,,12
-hb1,v38+v48,question,strict,Q2+Q3 macro,frontier,19,71,SR,46.8421052631579,,19
-hb1,v38+v48,question,strict,Q2+Q3 macro,frontier,19,71,SPT,22.82,,19
-hb1,v38+v48,question,strict,Q2+Q3 macro,frontier,19,71,AT,307.6988764044944,,11
-hb1,v38+v48,question,strict,Q2+Q3 macro,room,19,71,SR,41.578947368421055,,19
-hb1,v38+v48,question,strict,Q2+Q3 macro,room,19,71,SPT,23.748684210526314,,19
-hb1,v38+v48,question,strict,Q2+Q3 macro,room,19,71,AT,257.2974683544304,,10
-hb1,v38+v48,question,strict,Q2+Q3 macro,hull,19,71,SR,44.73684210526316,,19
-hb1,v38+v48,question,strict,Q2+Q3 macro,hull,19,71,SPT,23.912280701754387,,19
-hb1,v38+v48,question,strict,Q2+Q3 macro,hull,19,71,AT,279.29411764705884,,10
-hb1,v38+v48,question,strict,Q2+Q3 macro,room_hull_R2,19,71,SR,51.578947368421055,,19
-hb1,v38+v48,question,strict,Q2+Q3 macro,room_hull_R2,19,71,SPT,28.792982456140347,,19
-hb1,v38+v48,question,strict,Q2+Q3 macro,room_hull_R2,19,71,AT,265.0612244897959,,12
+hb1,v38+v48,question,strict,Q3,sysnav,10,35,SR,11.0,,10
+hb1,v38+v48,question,strict,Q3,sysnav,10,35,SPT,9.317833333333333,,10
+hb1,v38+v48,question,strict,Q3,sysnav,10,35,AT,91.75454545454545,,2
+hb1,v38+v48,question,strict,Q3,sysnav,10,35,OFC,35.32243442831678,,10
+hb1,v38+v48,question,strict,Q3,sysnav,10,35,OFC_T,44.20218360071301,,10
+hb1,v38+v48,question,strict,Q3,sysnav,10,35,AUC,30.260398937784707,,10
+hb1,v38+v48,question,strict,Q3,sysnav,10,35,Entry,164.44625,,8
+hb1,v38+v48,question,strict,Q3,sysnav,10,35,First,39.0,,10
+hb1,v38+v48,question,strict,Q3,sysnav,10,35,Conditional,28.205128205128204,,6
+hb1,v38+v48,question,strict,Q3,sysnav,10,35,planar_coverage,44.20218360071301,,10
+hb1,v38+v48,question,strict,Q3,sysnav,10,35,planar_auc,30.260398937784707,,10
+hb1,v38+v48,question,strict,Q3,sysnav,10,35,height_coverage,54.699955436720145,,10
+hb1,v38+v48,question,strict,Q3,sysnav,10,35,height_auc,38.78150667694098,,10
+hb1,v38+v48,question,strict,Q3,frontier,10,35,SR,2.0,,10
+hb1,v38+v48,question,strict,Q3,frontier,10,35,SPT,1.7373333333333334,,10
+hb1,v38+v48,question,strict,Q3,frontier,10,35,AT,78.8,,1
+hb1,v38+v48,question,strict,Q3,frontier,10,35,OFC,33.42803808392044,,10
+hb1,v38+v48,question,strict,Q3,frontier,10,35,OFC_T,42.451797385620914,,10
+hb1,v38+v48,question,strict,Q3,frontier,10,35,AUC,27.082470351307187,,10
+hb1,v38+v48,question,strict,Q3,frontier,10,35,Entry,157.14925,,8
+hb1,v38+v48,question,strict,Q3,frontier,10,35,First,38.0,,10
+hb1,v38+v48,question,strict,Q3,frontier,10,35,Conditional,5.2631578947368425,,5
+hb1,v38+v48,question,strict,Q3,frontier,10,35,planar_coverage,42.451797385620914,,10
+hb1,v38+v48,question,strict,Q3,frontier,10,35,planar_auc,27.082470351307187,,10
+hb1,v38+v48,question,strict,Q3,frontier,10,35,height_coverage,50.201797385620914,,10
+hb1,v38+v48,question,strict,Q3,frontier,10,35,height_auc,33.186047829520696,,10
+hb1,v38+v48,question,strict,Q3,room,10,35,SR,8.0,,10
+hb1,v38+v48,question,strict,Q3,room,10,35,SPT,4.948,,10
+hb1,v38+v48,question,strict,Q3,room,10,35,AT,228.9,,2
+hb1,v38+v48,question,strict,Q3,room,10,35,OFC,35.0747594997595,,10
+hb1,v38+v48,question,strict,Q3,room,10,35,OFC_T,44.973670528817586,,10
+hb1,v38+v48,question,strict,Q3,room,10,35,AUC,30.105145805109924,,10
+hb1,v38+v48,question,strict,Q3,room,10,35,Entry,178.1555,,8
+hb1,v38+v48,question,strict,Q3,room,10,35,First,36.0,,10
+hb1,v38+v48,question,strict,Q3,room,10,35,Conditional,22.22222222222222,,6
+hb1,v38+v48,question,strict,Q3,room,10,35,planar_coverage,44.973670528817586,,10
+hb1,v38+v48,question,strict,Q3,room,10,35,planar_auc,30.105145805109924,,10
+hb1,v38+v48,question,strict,Q3,room,10,35,height_coverage,55.73169191919192,,10
+hb1,v38+v48,question,strict,Q3,room,10,35,height_auc,38.871442752525255,,10
+hb1,v38+v48,question,strict,Q3,hull,10,35,SR,5.0,,10
+hb1,v38+v48,question,strict,Q3,hull,10,35,SPT,3.915833333333333,,10
+hb1,v38+v48,question,strict,Q3,hull,10,35,AT,130.1,,1
+hb1,v38+v48,question,strict,Q3,hull,10,35,OFC,32.747472625413806,,10
+hb1,v38+v48,question,strict,Q3,hull,10,35,OFC_T,41.54962863933453,,10
+hb1,v38+v48,question,strict,Q3,hull,10,35,AUC,24.645255248935435,,10
+hb1,v38+v48,question,strict,Q3,hull,10,35,Entry,204.992875,,8
+hb1,v38+v48,question,strict,Q3,hull,10,35,First,31.0,,10
+hb1,v38+v48,question,strict,Q3,hull,10,35,Conditional,16.129032258064516,,6
+hb1,v38+v48,question,strict,Q3,hull,10,35,planar_coverage,41.54962863933453,,10
+hb1,v38+v48,question,strict,Q3,hull,10,35,planar_auc,24.645255248935435,,10
+hb1,v38+v48,question,strict,Q3,hull,10,35,height_coverage,46.77556446821153,,10
+hb1,v38+v48,question,strict,Q3,hull,10,35,height_auc,28.637263396588434,,10
+hb1,v38+v48,question,strict,Q3,room_hull_R2,10,35,SR,11.0,,10
+hb1,v38+v48,question,strict,Q3,room_hull_R2,10,35,SPT,8.467499999999998,,10
+hb1,v38+v48,question,strict,Q3,room_hull_R2,10,35,AT,138.13636363636363,,2
+hb1,v38+v48,question,strict,Q3,room_hull_R2,10,35,OFC,31.072359853032122,,10
+hb1,v38+v48,question,strict,Q3,room_hull_R2,10,35,OFC_T,40.923477421271535,,10
+hb1,v38+v48,question,strict,Q3,room_hull_R2,10,35,AUC,30.652250458506632,,10
+hb1,v38+v48,question,strict,Q3,room_hull_R2,10,35,Entry,125.788375,,8
+hb1,v38+v48,question,strict,Q3,room_hull_R2,10,35,First,38.0,,10
+hb1,v38+v48,question,strict,Q3,room_hull_R2,10,35,Conditional,28.94736842105263,,7
+hb1,v38+v48,question,strict,Q3,room_hull_R2,10,35,planar_coverage,40.923477421271535,,10
+hb1,v38+v48,question,strict,Q3,room_hull_R2,10,35,planar_auc,30.652250458506632,,10
+hb1,v38+v48,question,strict,Q3,room_hull_R2,10,35,height_coverage,53.93862893642306,,10
+hb1,v38+v48,question,strict,Q3,room_hull_R2,10,35,height_auc,41.18174958952268,,10
+hb1,v38+v48,question,strict,Q2+Q3 macro,sysnav,20,73,SR,50.0,,20
+hb1,v38+v48,question,strict,Q2+Q3 macro,sysnav,20,73,SPT,25.4055,,20
+hb1,v38+v48,question,strict,Q2+Q3 macro,sysnav,20,73,AT,295.134,,12
+hb1,v38+v48,question,strict,Q2+Q3 macro,frontier,20,73,SR,44.5,,20
+hb1,v38+v48,question,strict,Q2+Q3 macro,frontier,20,73,SPT,21.679,,20
+hb1,v38+v48,question,strict,Q2+Q3 macro,frontier,20,73,AT,307.6988764044944,,11
+hb1,v38+v48,question,strict,Q2+Q3 macro,room,20,73,SR,39.5,,20
+hb1,v38+v48,question,strict,Q2+Q3 macro,room,20,73,SPT,22.561249999999998,,20
+hb1,v38+v48,question,strict,Q2+Q3 macro,room,20,73,AT,257.2974683544304,,10
+hb1,v38+v48,question,strict,Q2+Q3 macro,hull,20,73,SR,42.5,,20
+hb1,v38+v48,question,strict,Q2+Q3 macro,hull,20,73,SPT,22.71666666666667,,20
+hb1,v38+v48,question,strict,Q2+Q3 macro,hull,20,73,AT,279.29411764705884,,10
+hb1,v38+v48,question,strict,Q2+Q3 macro,room_hull_R2,20,73,SR,49.0,,20
+hb1,v38+v48,question,strict,Q2+Q3 macro,room_hull_R2,20,73,SPT,27.35333333333333,,20
+hb1,v38+v48,question,strict,Q2+Q3 macro,room_hull_R2,20,73,AT,265.0612244897959,,12
 hb2,v39+v49,question,near,Q1,sysnav,10,37,Acc,91.0,,10
 hb2,v39+v49,question,near,Q1,sysnav,10,37,MAE,0.13,,10
 hb2,v39+v49,question,near,Q1,sysnav,10,37,VR,100.0,,10
@@ -3119,61 +3119,61 @@ base,v38+v39,question,strict,Q2+Q3 macro,hull,23,115,AT,267.0813953488372,,14
 base,v38+v39,question,strict,Q2+Q3 macro,room_hull_R2,23,115,SR,50.43478260869565,,23
 base,v38+v39,question,strict,Q2+Q3 macro,room_hull_R2,23,115,SPT,26.669710144927535,,23
 base,v38+v39,question,strict,Q2+Q3 macro,room_hull_R2,23,115,AT,282.72241379310344,,16
-added,v48+v49,question,near,Q1,sysnav,8,16,Acc,100.0,,8
-added,v48+v49,question,near,Q1,sysnav,8,16,MAE,0.0,,8
-added,v48+v49,question,near,Q1,sysnav,8,16,VR,100.0,,8
-added,v48+v49,question,near,Q1,sysnav,8,16,Time,252.34375,,8
-added,v48+v49,question,near,Q1,sysnav,8,16,OFC,23.402665043290042,,8
-added,v48+v49,question,near,Q1,sysnav,8,16,OFC_T,22.834483225108226,,8
-added,v48+v49,question,near,Q1,sysnav,8,16,AUC,17.323453637136673,,8
-added,v48+v49,question,near,Q1,sysnav,8,16,planar_coverage,22.834483225108226,,8
-added,v48+v49,question,near,Q1,sysnav,8,16,planar_auc,17.323453637136673,,8
-added,v48+v49,question,near,Q1,sysnav,8,16,height_coverage,31.16781655844156,,8
-added,v48+v49,question,near,Q1,sysnav,8,16,height_auc,19.28686066661513,,8
-added,v48+v49,question,near,Q1,frontier,8,16,Acc,100.0,,8
-added,v48+v49,question,near,Q1,frontier,8,16,MAE,0.0,,8
-added,v48+v49,question,near,Q1,frontier,8,16,VR,100.0,,8
-added,v48+v49,question,near,Q1,frontier,8,16,Time,222.1875,,8
-added,v48+v49,question,near,Q1,frontier,8,16,OFC,26.1228354978355,,8
-added,v48+v49,question,near,Q1,frontier,8,16,OFC_T,26.1228354978355,,8
-added,v48+v49,question,near,Q1,frontier,8,16,AUC,20.72395511234797,,8
-added,v48+v49,question,near,Q1,frontier,8,16,planar_coverage,26.1228354978355,,8
-added,v48+v49,question,near,Q1,frontier,8,16,planar_auc,20.72395511234797,,8
-added,v48+v49,question,near,Q1,frontier,8,16,height_coverage,40.08387445887446,,8
-added,v48+v49,question,near,Q1,frontier,8,16,height_auc,27.555423495155637,,8
-added,v48+v49,question,near,Q1,room,8,16,Acc,100.0,,8
-added,v48+v49,question,near,Q1,room,8,16,MAE,0.0,,8
-added,v48+v49,question,near,Q1,room,8,16,VR,100.0,,8
-added,v48+v49,question,near,Q1,room,8,16,Time,279.58125,,8
-added,v48+v49,question,near,Q1,room,8,16,OFC,28.488906926406926,,8
-added,v48+v49,question,near,Q1,room,8,16,OFC_T,28.488906926406926,,8
-added,v48+v49,question,near,Q1,room,8,16,AUC,21.94811224489796,,8
-added,v48+v49,question,near,Q1,room,8,16,planar_coverage,28.488906926406926,,8
-added,v48+v49,question,near,Q1,room,8,16,planar_auc,21.94811224489796,,8
-added,v48+v49,question,near,Q1,room,8,16,height_coverage,36.22700216450217,,8
-added,v48+v49,question,near,Q1,room,8,16,height_auc,26.273692344361987,,8
-added,v48+v49,question,near,Q1,hull,8,16,Acc,100.0,,8
-added,v48+v49,question,near,Q1,hull,8,16,MAE,0.0,,8
-added,v48+v49,question,near,Q1,hull,8,16,VR,100.0,,8
-added,v48+v49,question,near,Q1,hull,8,16,Time,207.32500000000002,,8
-added,v48+v49,question,near,Q1,hull,8,16,OFC,29.299242424242426,,8
-added,v48+v49,question,near,Q1,hull,8,16,OFC_T,29.299242424242426,,8
-added,v48+v49,question,near,Q1,hull,8,16,AUC,22.164426567975674,,8
-added,v48+v49,question,near,Q1,hull,8,16,planar_coverage,29.299242424242426,,8
-added,v48+v49,question,near,Q1,hull,8,16,planar_auc,22.164426567975674,,8
-added,v48+v49,question,near,Q1,hull,8,16,height_coverage,38.62012987012987,,8
-added,v48+v49,question,near,Q1,hull,8,16,height_auc,26.305885158987838,,8
-added,v48+v49,question,near,Q1,room_hull_R2,8,16,Acc,100.0,,8
-added,v48+v49,question,near,Q1,room_hull_R2,8,16,MAE,0.0,,8
-added,v48+v49,question,near,Q1,room_hull_R2,8,16,VR,100.0,,8
-added,v48+v49,question,near,Q1,room_hull_R2,8,16,Time,230.43125,,8
-added,v48+v49,question,near,Q1,room_hull_R2,8,16,OFC,36.980519480519476,,8
-added,v48+v49,question,near,Q1,room_hull_R2,8,16,OFC_T,36.68290043290043,,8
-added,v48+v49,question,near,Q1,room_hull_R2,8,16,AUC,27.035534297052155,,8
-added,v48+v49,question,near,Q1,room_hull_R2,8,16,planar_coverage,36.68290043290043,,8
-added,v48+v49,question,near,Q1,room_hull_R2,8,16,planar_auc,27.035534297052155,,8
-added,v48+v49,question,near,Q1,room_hull_R2,8,16,height_coverage,51.92911255411256,,8
-added,v48+v49,question,near,Q1,room_hull_R2,8,16,height_auc,37.73210845701917,,8
+added,v48+v49,question,near,Q1,sysnav,10,20,Acc,95.0,,10
+added,v48+v49,question,near,Q1,sysnav,10,20,MAE,0.05,,10
+added,v48+v49,question,near,Q1,sysnav,10,20,VR,100.0,,10
+added,v48+v49,question,near,Q1,sysnav,10,20,Time,286.36,,10
+added,v48+v49,question,near,Q1,sysnav,10,20,OFC,18.722132034632033,,10
+added,v48+v49,question,near,Q1,sysnav,10,20,OFC_T,18.26758658008658,,10
+added,v48+v49,question,near,Q1,sysnav,10,20,AUC,13.858762909709338,,10
+added,v48+v49,question,near,Q1,sysnav,10,20,planar_coverage,18.26758658008658,,10
+added,v48+v49,question,near,Q1,sysnav,10,20,planar_auc,13.858762909709338,,10
+added,v48+v49,question,near,Q1,sysnav,10,20,height_coverage,27.434253246753247,,10
+added,v48+v49,question,near,Q1,sysnav,10,20,height_auc,15.782345676149248,,10
+added,v48+v49,question,near,Q1,frontier,10,20,Acc,100.0,,10
+added,v48+v49,question,near,Q1,frontier,10,20,MAE,0.0,,10
+added,v48+v49,question,near,Q1,frontier,10,20,VR,100.0,,10
+added,v48+v49,question,near,Q1,frontier,10,20,Time,231.23499999999999,,10
+added,v48+v49,question,near,Q1,frontier,10,20,OFC,21.486503692386044,,10
+added,v48+v49,question,near,Q1,frontier,10,20,OFC_T,21.486503692386044,,10
+added,v48+v49,question,near,Q1,frontier,10,20,AUC,16.776292941418994,,10
+added,v48+v49,question,near,Q1,frontier,10,20,planar_coverage,21.486503692386044,,10
+added,v48+v49,question,near,Q1,frontier,10,20,planar_auc,16.776292941418994,,10
+added,v48+v49,question,near,Q1,frontier,10,20,height_coverage,37.65533486121721,,10
+added,v48+v49,question,near,Q1,frontier,10,20,height_auc,24.77059463179211,,10
+added,v48+v49,question,near,Q1,room,10,20,Acc,100.0,,10
+added,v48+v49,question,near,Q1,room,10,20,MAE,0.0,,10
+added,v48+v49,question,near,Q1,room,10,20,VR,100.0,,10
+added,v48+v49,question,near,Q1,room,10,20,Time,297.765,,10
+added,v48+v49,question,near,Q1,room,10,20,OFC,25.438184364654955,,10
+added,v48+v49,question,near,Q1,room,10,20,OFC_T,25.438184364654955,,10
+added,v48+v49,question,near,Q1,room,10,20,AUC,18.497817527010803,,10
+added,v48+v49,question,near,Q1,room,10,20,planar_coverage,25.438184364654955,,10
+added,v48+v49,question,near,Q1,room,10,20,planar_auc,18.497817527010803,,10
+added,v48+v49,question,near,Q1,room,10,20,height_coverage,36.922778202189974,,10
+added,v48+v49,question,near,Q1,room,10,20,height_auc,26.24946391283786,,10
+added,v48+v49,question,near,Q1,hull,10,20,Acc,100.0,,10
+added,v48+v49,question,near,Q1,hull,10,20,MAE,0.0,,10
+added,v48+v49,question,near,Q1,hull,10,20,VR,100.0,,10
+added,v48+v49,question,near,Q1,hull,10,20,Time,221.99,,10
+added,v48+v49,question,near,Q1,hull,10,20,OFC,26.380570409982177,,10
+added,v48+v49,question,near,Q1,hull,10,20,OFC_T,26.380570409982177,,10
+added,v48+v49,question,near,Q1,hull,10,20,AUC,19.424902598918358,,10
+added,v48+v49,question,near,Q1,hull,10,20,planar_coverage,26.380570409982177,,10
+added,v48+v49,question,near,Q1,hull,10,20,planar_auc,19.424902598918358,,10
+added,v48+v49,question,near,Q1,hull,10,20,height_coverage,39.13139801375095,,10
+added,v48+v49,question,near,Q1,hull,10,20,height_auc,25.277100750906424,,10
+added,v48+v49,question,near,Q1,room_hull_R2,10,20,Acc,100.0,,10
+added,v48+v49,question,near,Q1,room_hull_R2,10,20,MAE,0.0,,10
+added,v48+v49,question,near,Q1,room_hull_R2,10,20,VR,100.0,,10
+added,v48+v49,question,near,Q1,room_hull_R2,10,20,Time,234.35,,10
+added,v48+v49,question,near,Q1,room_hull_R2,10,20,OFC,29.58441558441558,,10
+added,v48+v49,question,near,Q1,room_hull_R2,10,20,OFC_T,29.346320346320347,,10
+added,v48+v49,question,near,Q1,room_hull_R2,10,20,AUC,21.628427437641726,,10
+added,v48+v49,question,near,Q1,room_hull_R2,10,20,planar_coverage,29.346320346320347,,10
+added,v48+v49,question,near,Q1,room_hull_R2,10,20,planar_auc,21.628427437641726,,10
+added,v48+v49,question,near,Q1,room_hull_R2,10,20,height_coverage,47.37662337662338,,10
+added,v48+v49,question,near,Q1,room_hull_R2,10,20,height_auc,34.440587559266135,,10
 added,v48+v49,question,near,Q2,sysnav,8,16,SR,87.5,,8
 added,v48+v49,question,near,Q2,sysnav,8,16,SPT,44.54375,,8
 added,v48+v49,question,near,Q2,sysnav,8,16,AT,294.5571428571429,,8
@@ -3234,141 +3234,141 @@ added,v48+v49,question,near,Q2,room_hull_R2,8,16,planar_coverage,33.053698752228
 added,v48+v49,question,near,Q2,room_hull_R2,8,16,planar_auc,29.290235124352773,,8
 added,v48+v49,question,near,Q2,room_hull_R2,8,16,height_coverage,40.084948752228165,,8
 added,v48+v49,question,near,Q2,room_hull_R2,8,16,height_auc,34.4567715826861,,8
-added,v48+v49,question,near,Q3,sysnav,8,16,SR,93.75,,8
-added,v48+v49,question,near,Q3,sysnav,8,16,SPT,70.846875,,8
-added,v48+v49,question,near,Q3,sysnav,8,16,AT,146.58,,8
-added,v48+v49,question,near,Q3,sysnav,8,16,OFC,32.56905642015936,,8
-added,v48+v49,question,near,Q3,sysnav,8,16,OFC_T,36.634236882398646,,8
-added,v48+v49,question,near,Q3,sysnav,8,16,AUC,31.451860409538718,,8
-added,v48+v49,question,near,Q3,sysnav,8,16,Entry,55.957499999999996,,2
-added,v48+v49,question,near,Q3,sysnav,8,16,First,100.0,,8
-added,v48+v49,question,near,Q3,sysnav,8,16,Conditional,93.75,,8
-added,v48+v49,question,near,Q3,sysnav,8,16,planar_coverage,36.634236882398646,,8
-added,v48+v49,question,near,Q3,sysnav,8,16,planar_auc,31.451860409538718,,8
-added,v48+v49,question,near,Q3,sysnav,8,16,height_coverage,49.93006278851867,,8
-added,v48+v49,question,near,Q3,sysnav,8,16,height_auc,42.91226422204225,,8
-added,v48+v49,question,near,Q3,frontier,8,16,SR,87.5,,8
-added,v48+v49,question,near,Q3,frontier,8,16,SPT,69.69687499999999,,8
-added,v48+v49,question,near,Q3,frontier,8,16,AT,122.07857142857142,,8
-added,v48+v49,question,near,Q3,frontier,8,16,OFC,28.700008801111743,,8
-added,v48+v49,question,near,Q3,frontier,8,16,OFC_T,34.6201357874152,,8
-added,v48+v49,question,near,Q3,frontier,8,16,AUC,30.21907041461568,,8
-added,v48+v49,question,near,Q3,frontier,8,16,Entry,48.9675,,2
-added,v48+v49,question,near,Q3,frontier,8,16,First,87.5,,8
-added,v48+v49,question,near,Q3,frontier,8,16,Conditional,100.0,,8
-added,v48+v49,question,near,Q3,frontier,8,16,planar_coverage,34.6201357874152,,8
-added,v48+v49,question,near,Q3,frontier,8,16,planar_auc,30.21907041461568,,8
-added,v48+v49,question,near,Q3,frontier,8,16,height_coverage,43.14759790862732,,8
-added,v48+v49,question,near,Q3,frontier,8,16,height_auc,38.16643744185587,,8
-added,v48+v49,question,near,Q3,room,8,16,SR,87.5,,8
-added,v48+v49,question,near,Q3,room,8,16,SPT,71.334375,,8
-added,v48+v49,question,near,Q3,room,8,16,AT,110.85,,8
-added,v48+v49,question,near,Q3,room,8,16,OFC,27.680402726358608,,8
-added,v48+v49,question,near,Q3,room,8,16,OFC_T,32.174195290004114,,8
-added,v48+v49,question,near,Q3,room,8,16,AUC,28.60299641153203,,8
-added,v48+v49,question,near,Q3,room,8,16,Entry,56.655,,2
-added,v48+v49,question,near,Q3,room,8,16,First,93.75,,8
-added,v48+v49,question,near,Q3,room,8,16,Conditional,93.33333333333333,,8
-added,v48+v49,question,near,Q3,room,8,16,planar_coverage,32.174195290004114,,8
-added,v48+v49,question,near,Q3,room,8,16,planar_auc,28.60299641153203,,8
-added,v48+v49,question,near,Q3,room,8,16,height_coverage,44.831227799977796,,8
-added,v48+v49,question,near,Q3,room,8,16,height_auc,40.463258108066704,,8
-added,v48+v49,question,near,Q3,hull,8,16,SR,68.75,,8
-added,v48+v49,question,near,Q3,hull,8,16,SPT,58.52291666666667,,8
-added,v48+v49,question,near,Q3,hull,8,16,AT,89.25454545454545,,7
-added,v48+v49,question,near,Q3,hull,8,16,OFC,25.71272171455995,,8
-added,v48+v49,question,near,Q3,hull,8,16,OFC_T,31.165553196803195,,8
-added,v48+v49,question,near,Q3,hull,8,16,AUC,27.449676995313716,,8
-added,v48+v49,question,near,Q3,hull,8,16,Entry,55.8575,,2
-added,v48+v49,question,near,Q3,hull,8,16,First,87.5,,8
-added,v48+v49,question,near,Q3,hull,8,16,Conditional,78.57142857142857,,8
-added,v48+v49,question,near,Q3,hull,8,16,planar_coverage,31.165553196803195,,8
-added,v48+v49,question,near,Q3,hull,8,16,planar_auc,27.449676995313716,,8
-added,v48+v49,question,near,Q3,hull,8,16,height_coverage,39.19788544788545,,8
-added,v48+v49,question,near,Q3,hull,8,16,height_auc,35.1615165121337,,8
-added,v48+v49,question,near,Q3,room_hull_R2,8,16,SR,93.75,,8
-added,v48+v49,question,near,Q3,room_hull_R2,8,16,SPT,79.37083333333334,,8
-added,v48+v49,question,near,Q3,room_hull_R2,8,16,AT,92.02666666666667,,8
-added,v48+v49,question,near,Q3,room_hull_R2,8,16,OFC,27.018010244113185,,8
-added,v48+v49,question,near,Q3,room_hull_R2,8,16,OFC_T,32.78030894758836,,8
-added,v48+v49,question,near,Q3,room_hull_R2,8,16,AUC,29.17688758821686,,8
-added,v48+v49,question,near,Q3,room_hull_R2,8,16,Entry,60.510000000000005,,2
-added,v48+v49,question,near,Q3,room_hull_R2,8,16,First,93.75,,8
-added,v48+v49,question,near,Q3,room_hull_R2,8,16,Conditional,100.0,,8
-added,v48+v49,question,near,Q3,room_hull_R2,8,16,planar_coverage,32.78030894758836,,8
-added,v48+v49,question,near,Q3,room_hull_R2,8,16,planar_auc,29.17688758821686,,8
-added,v48+v49,question,near,Q3,room_hull_R2,8,16,height_coverage,47.60827611930553,,8
-added,v48+v49,question,near,Q3,room_hull_R2,8,16,height_auc,42.430464833666804,,8
-added,v48+v49,question,near,Q2+Q3 macro,sysnav,16,32,SR,90.625,,16
-added,v48+v49,question,near,Q2+Q3 macro,sysnav,16,32,SPT,57.6953125,,16
-added,v48+v49,question,near,Q2+Q3 macro,sysnav,16,32,AT,218.01724137931035,,16
-added,v48+v49,question,near,Q2+Q3 macro,frontier,16,32,SR,90.625,,16
-added,v48+v49,question,near,Q2+Q3 macro,frontier,16,32,SPT,57.39895833333333,,16
-added,v48+v49,question,near,Q2+Q3 macro,frontier,16,32,AT,219.97931034482758,,16
-added,v48+v49,question,near,Q2+Q3 macro,room,16,32,SR,75.0,,16
-added,v48+v49,question,near,Q2+Q3 macro,room,16,32,SPT,54.775,,16
-added,v48+v49,question,near,Q2+Q3 macro,room,16,32,AT,161.8,,14
-added,v48+v49,question,near,Q2+Q3 macro,hull,16,32,SR,84.375,,16
-added,v48+v49,question,near,Q2+Q3 macro,hull,16,32,SPT,54.98854166666666,,16
-added,v48+v49,question,near,Q2+Q3 macro,hull,16,32,AT,208.97037037037038,,15
-added,v48+v49,question,near,Q2+Q3 macro,room_hull_R2,16,32,SR,87.5,,16
-added,v48+v49,question,near,Q2+Q3 macro,room_hull_R2,16,32,SPT,61.16875,,16
-added,v48+v49,question,near,Q2+Q3 macro,room_hull_R2,16,32,AT,180.55714285714285,,15
-added,v48+v49,question,strict,Q1,sysnav,8,16,Acc,100.0,,8
-added,v48+v49,question,strict,Q1,sysnav,8,16,MAE,0.0,,8
-added,v48+v49,question,strict,Q1,sysnav,8,16,VR,100.0,,8
-added,v48+v49,question,strict,Q1,sysnav,8,16,Time,252.34375,,8
-added,v48+v49,question,strict,Q1,sysnav,8,16,OFC,23.402665043290042,,8
-added,v48+v49,question,strict,Q1,sysnav,8,16,OFC_T,22.834483225108226,,8
-added,v48+v49,question,strict,Q1,sysnav,8,16,AUC,17.323453637136673,,8
-added,v48+v49,question,strict,Q1,sysnav,8,16,planar_coverage,22.834483225108226,,8
-added,v48+v49,question,strict,Q1,sysnav,8,16,planar_auc,17.323453637136673,,8
-added,v48+v49,question,strict,Q1,sysnav,8,16,height_coverage,31.16781655844156,,8
-added,v48+v49,question,strict,Q1,sysnav,8,16,height_auc,19.28686066661513,,8
-added,v48+v49,question,strict,Q1,frontier,8,16,Acc,100.0,,8
-added,v48+v49,question,strict,Q1,frontier,8,16,MAE,0.0,,8
-added,v48+v49,question,strict,Q1,frontier,8,16,VR,100.0,,8
-added,v48+v49,question,strict,Q1,frontier,8,16,Time,222.1875,,8
-added,v48+v49,question,strict,Q1,frontier,8,16,OFC,26.1228354978355,,8
-added,v48+v49,question,strict,Q1,frontier,8,16,OFC_T,26.1228354978355,,8
-added,v48+v49,question,strict,Q1,frontier,8,16,AUC,20.72395511234797,,8
-added,v48+v49,question,strict,Q1,frontier,8,16,planar_coverage,26.1228354978355,,8
-added,v48+v49,question,strict,Q1,frontier,8,16,planar_auc,20.72395511234797,,8
-added,v48+v49,question,strict,Q1,frontier,8,16,height_coverage,40.08387445887446,,8
-added,v48+v49,question,strict,Q1,frontier,8,16,height_auc,27.555423495155637,,8
-added,v48+v49,question,strict,Q1,room,8,16,Acc,100.0,,8
-added,v48+v49,question,strict,Q1,room,8,16,MAE,0.0,,8
-added,v48+v49,question,strict,Q1,room,8,16,VR,100.0,,8
-added,v48+v49,question,strict,Q1,room,8,16,Time,279.58125,,8
-added,v48+v49,question,strict,Q1,room,8,16,OFC,28.488906926406926,,8
-added,v48+v49,question,strict,Q1,room,8,16,OFC_T,28.488906926406926,,8
-added,v48+v49,question,strict,Q1,room,8,16,AUC,21.94811224489796,,8
-added,v48+v49,question,strict,Q1,room,8,16,planar_coverage,28.488906926406926,,8
-added,v48+v49,question,strict,Q1,room,8,16,planar_auc,21.94811224489796,,8
-added,v48+v49,question,strict,Q1,room,8,16,height_coverage,36.22700216450217,,8
-added,v48+v49,question,strict,Q1,room,8,16,height_auc,26.273692344361987,,8
-added,v48+v49,question,strict,Q1,hull,8,16,Acc,100.0,,8
-added,v48+v49,question,strict,Q1,hull,8,16,MAE,0.0,,8
-added,v48+v49,question,strict,Q1,hull,8,16,VR,100.0,,8
-added,v48+v49,question,strict,Q1,hull,8,16,Time,207.32500000000002,,8
-added,v48+v49,question,strict,Q1,hull,8,16,OFC,29.299242424242426,,8
-added,v48+v49,question,strict,Q1,hull,8,16,OFC_T,29.299242424242426,,8
-added,v48+v49,question,strict,Q1,hull,8,16,AUC,22.164426567975674,,8
-added,v48+v49,question,strict,Q1,hull,8,16,planar_coverage,29.299242424242426,,8
-added,v48+v49,question,strict,Q1,hull,8,16,planar_auc,22.164426567975674,,8
-added,v48+v49,question,strict,Q1,hull,8,16,height_coverage,38.62012987012987,,8
-added,v48+v49,question,strict,Q1,hull,8,16,height_auc,26.305885158987838,,8
-added,v48+v49,question,strict,Q1,room_hull_R2,8,16,Acc,100.0,,8
-added,v48+v49,question,strict,Q1,room_hull_R2,8,16,MAE,0.0,,8
-added,v48+v49,question,strict,Q1,room_hull_R2,8,16,VR,100.0,,8
-added,v48+v49,question,strict,Q1,room_hull_R2,8,16,Time,230.43125,,8
-added,v48+v49,question,strict,Q1,room_hull_R2,8,16,OFC,36.980519480519476,,8
-added,v48+v49,question,strict,Q1,room_hull_R2,8,16,OFC_T,36.68290043290043,,8
-added,v48+v49,question,strict,Q1,room_hull_R2,8,16,AUC,27.035534297052155,,8
-added,v48+v49,question,strict,Q1,room_hull_R2,8,16,planar_coverage,36.68290043290043,,8
-added,v48+v49,question,strict,Q1,room_hull_R2,8,16,planar_auc,27.035534297052155,,8
-added,v48+v49,question,strict,Q1,room_hull_R2,8,16,height_coverage,51.92911255411256,,8
-added,v48+v49,question,strict,Q1,room_hull_R2,8,16,height_auc,37.73210845701917,,8
+added,v48+v49,question,near,Q3,sysnav,9,18,SR,88.88888888888889,,9
+added,v48+v49,question,near,Q3,sysnav,9,18,SPT,67.60092592592592,,9
+added,v48+v49,question,near,Q3,sysnav,9,18,AT,143.69375,,9
+added,v48+v49,question,near,Q3,sysnav,9,18,OFC,29.156033690347417,,9
+added,v48+v49,question,near,Q3,sysnav,9,18,OFC_T,32.872408092996324,,9
+added,v48+v49,question,near,Q3,sysnav,9,18,AUC,28.24355698954882,,9
+added,v48+v49,question,near,Q3,sysnav,9,18,Entry,77.92999999999999,,3
+added,v48+v49,question,near,Q3,sysnav,9,18,First,100.0,,9
+added,v48+v49,question,near,Q3,sysnav,9,18,Conditional,88.88888888888889,,9
+added,v48+v49,question,near,Q3,sysnav,9,18,planar_coverage,32.872408092996324,,9
+added,v48+v49,question,near,Q3,sysnav,9,18,planar_auc,28.24355698954882,,9
+added,v48+v49,question,near,Q3,sysnav,9,18,height_coverage,47.31437679967092,,9
+added,v48+v49,question,near,Q3,sysnav,9,18,height_auc,40.56080379407871,,9
+added,v48+v49,question,near,Q3,frontier,9,18,SR,83.33333333333333,,9
+added,v48+v49,question,near,Q3,frontier,9,18,SPT,66.52407407407408,,9
+added,v48+v49,question,near,Q3,frontier,9,18,AT,121.02666666666667,,9
+added,v48+v49,question,near,Q3,frontier,9,18,OFC,25.922641568066403,,9
+added,v48+v49,question,near,Q3,frontier,9,18,OFC_T,31.39073798387524,,9
+added,v48+v49,question,near,Q3,frontier,9,18,AUC,27.31584036854727,,9
+added,v48+v49,question,near,Q3,frontier,9,18,Entry,77.27,,3
+added,v48+v49,question,near,Q3,frontier,9,18,First,88.88888888888889,,9
+added,v48+v49,question,near,Q3,frontier,9,18,Conditional,93.75,,9
+added,v48+v49,question,near,Q3,frontier,9,18,planar_coverage,31.39073798387524,,9
+added,v48+v49,question,near,Q3,frontier,9,18,planar_auc,27.31584036854727,,9
+added,v48+v49,question,near,Q3,frontier,9,18,height_coverage,42.211445054582306,,9
+added,v48+v49,question,near,Q3,frontier,9,18,height_auc,36.838067849550896,,9
+added,v48+v49,question,near,Q3,room,9,18,SR,83.33333333333333,,9
+added,v48+v49,question,near,Q3,room,9,18,SPT,67.1351851851852,,9
+added,v48+v49,question,near,Q3,room,9,18,AT,116.62666666666667,,9
+added,v48+v49,question,near,Q3,room,9,18,OFC,26.58979395090506,,9
+added,v48+v49,question,near,Q3,room,9,18,OFC_T,30.759778529386374,,9
+added,v48+v49,question,near,Q3,room,9,18,AUC,26.839654217658097,,9
+added,v48+v49,question,near,Q3,room,9,18,Entry,158.21333333333334,,3
+added,v48+v49,question,near,Q3,room,9,18,First,88.88888888888889,,9
+added,v48+v49,question,near,Q3,room,9,18,Conditional,93.75,,9
+added,v48+v49,question,near,Q3,room,9,18,planar_coverage,30.759778529386374,,9
+added,v48+v49,question,near,Q3,room,9,18,planar_auc,26.839654217658097,,9
+added,v48+v49,question,near,Q3,room,9,18,height_coverage,44.016646933313595,,9
+added,v48+v49,question,near,Q3,room,9,18,height_auc,38.887394552849415,,9
+added,v48+v49,question,near,Q3,hull,9,18,SR,72.22222222222223,,9
+added,v48+v49,question,near,Q3,hull,9,18,SPT,59.224074074074075,,9
+added,v48+v49,question,near,Q3,hull,9,18,AT,107.98461538461538,,8
+added,v48+v49,question,near,Q3,hull,9,18,OFC,23.94507725390078,,9
+added,v48+v49,question,near,Q3,hull,9,18,OFC_T,29.336700880818526,,9
+added,v48+v49,question,near,Q3,hull,9,18,AUC,25.575728679930275,,9
+added,v48+v49,question,near,Q3,hull,9,18,Entry,91.52833333333332,,3
+added,v48+v49,question,near,Q3,hull,9,18,First,88.88888888888889,,9
+added,v48+v49,question,near,Q3,hull,9,18,Conditional,81.25,,9
+added,v48+v49,question,near,Q3,hull,9,18,planar_coverage,29.336700880818526,,9
+added,v48+v49,question,near,Q3,hull,9,18,planar_auc,25.575728679930275,,9
+added,v48+v49,question,near,Q3,hull,9,18,height_coverage,39.11816397110515,,9
+added,v48+v49,question,near,Q3,hull,9,18,height_auc,34.3476175278516,,9
+added,v48+v49,question,near,Q3,room_hull_R2,9,18,SR,88.88888888888889,,9
+added,v48+v49,question,near,Q3,room_hull_R2,9,18,SPT,74.38796296296296,,9
+added,v48+v49,question,near,Q3,room_hull_R2,9,18,AT,97.88125,,9
+added,v48+v49,question,near,Q3,room_hull_R2,9,18,OFC,24.947986835241736,,9
+added,v48+v49,question,near,Q3,room_hull_R2,9,18,OFC_T,30.536018991901344,,9
+added,v48+v49,question,near,Q3,room_hull_R2,9,18,AUC,27.05802075137553,,9
+added,v48+v49,question,near,Q3,room_hull_R2,9,18,Entry,75.70166666666667,,3
+added,v48+v49,question,near,Q3,room_hull_R2,9,18,First,94.44444444444444,,9
+added,v48+v49,question,near,Q3,room_hull_R2,9,18,Conditional,94.11764705882354,,9
+added,v48+v49,question,near,Q3,room_hull_R2,9,18,planar_coverage,30.536018991901344,,9
+added,v48+v49,question,near,Q3,room_hull_R2,9,18,planar_auc,27.05802075137553,,9
+added,v48+v49,question,near,Q3,room_hull_R2,9,18,height_coverage,46.80285400873636,,9
+added,v48+v49,question,near,Q3,room_hull_R2,9,18,height_auc,41.3612802576191,,9
+added,v48+v49,question,near,Q2+Q3 macro,sysnav,17,34,SR,88.23529411764706,,17
+added,v48+v49,question,near,Q2+Q3 macro,sysnav,17,34,SPT,56.75049019607843,,17
+added,v48+v49,question,near,Q2+Q3 macro,sysnav,17,34,AT,214.09666666666666,,17
+added,v48+v49,question,near,Q2+Q3 macro,frontier,17,34,SR,88.23529411764706,,17
+added,v48+v49,question,near,Q2+Q3 macro,frontier,17,34,SPT,56.442647058823525,,17
+added,v48+v49,question,near,Q2+Q3 macro,frontier,17,34,AT,216.19,,17
+added,v48+v49,question,near,Q2+Q3 macro,room,17,34,SR,73.52941176470588,,17
+added,v48+v49,question,near,Q2+Q3 macro,room,17,34,SPT,53.52598039215687,,17
+added,v48+v49,question,near,Q2+Q3 macro,room,17,34,AT,163.228,,15
+added,v48+v49,question,near,Q2+Q3 macro,hull,17,34,SR,85.29411764705883,,17
+added,v48+v49,question,near,Q2+Q3 macro,hull,17,34,SPT,55.567647058823525,,17
+added,v48+v49,question,near,Q2+Q3 macro,hull,17,34,AT,209.1103448275862,,16
+added,v48+v49,question,near,Q2+Q3 macro,room_hull_R2,17,34,SR,85.29411764705883,,17
+added,v48+v49,question,near,Q2+Q3 macro,room_hull_R2,17,34,SPT,59.601470588235294,,17
+added,v48+v49,question,near,Q2+Q3 macro,room_hull_R2,17,34,AT,180.7344827586207,,16
+added,v48+v49,question,strict,Q1,sysnav,10,20,Acc,95.0,,10
+added,v48+v49,question,strict,Q1,sysnav,10,20,MAE,0.05,,10
+added,v48+v49,question,strict,Q1,sysnav,10,20,VR,100.0,,10
+added,v48+v49,question,strict,Q1,sysnav,10,20,Time,286.36,,10
+added,v48+v49,question,strict,Q1,sysnav,10,20,OFC,18.722132034632033,,10
+added,v48+v49,question,strict,Q1,sysnav,10,20,OFC_T,18.26758658008658,,10
+added,v48+v49,question,strict,Q1,sysnav,10,20,AUC,13.858762909709338,,10
+added,v48+v49,question,strict,Q1,sysnav,10,20,planar_coverage,18.26758658008658,,10
+added,v48+v49,question,strict,Q1,sysnav,10,20,planar_auc,13.858762909709338,,10
+added,v48+v49,question,strict,Q1,sysnav,10,20,height_coverage,27.434253246753247,,10
+added,v48+v49,question,strict,Q1,sysnav,10,20,height_auc,15.782345676149248,,10
+added,v48+v49,question,strict,Q1,frontier,10,20,Acc,100.0,,10
+added,v48+v49,question,strict,Q1,frontier,10,20,MAE,0.0,,10
+added,v48+v49,question,strict,Q1,frontier,10,20,VR,100.0,,10
+added,v48+v49,question,strict,Q1,frontier,10,20,Time,231.23499999999999,,10
+added,v48+v49,question,strict,Q1,frontier,10,20,OFC,21.486503692386044,,10
+added,v48+v49,question,strict,Q1,frontier,10,20,OFC_T,21.486503692386044,,10
+added,v48+v49,question,strict,Q1,frontier,10,20,AUC,16.776292941418994,,10
+added,v48+v49,question,strict,Q1,frontier,10,20,planar_coverage,21.486503692386044,,10
+added,v48+v49,question,strict,Q1,frontier,10,20,planar_auc,16.776292941418994,,10
+added,v48+v49,question,strict,Q1,frontier,10,20,height_coverage,37.65533486121721,,10
+added,v48+v49,question,strict,Q1,frontier,10,20,height_auc,24.77059463179211,,10
+added,v48+v49,question,strict,Q1,room,10,20,Acc,100.0,,10
+added,v48+v49,question,strict,Q1,room,10,20,MAE,0.0,,10
+added,v48+v49,question,strict,Q1,room,10,20,VR,100.0,,10
+added,v48+v49,question,strict,Q1,room,10,20,Time,297.765,,10
+added,v48+v49,question,strict,Q1,room,10,20,OFC,25.438184364654955,,10
+added,v48+v49,question,strict,Q1,room,10,20,OFC_T,25.438184364654955,,10
+added,v48+v49,question,strict,Q1,room,10,20,AUC,18.497817527010803,,10
+added,v48+v49,question,strict,Q1,room,10,20,planar_coverage,25.438184364654955,,10
+added,v48+v49,question,strict,Q1,room,10,20,planar_auc,18.497817527010803,,10
+added,v48+v49,question,strict,Q1,room,10,20,height_coverage,36.922778202189974,,10
+added,v48+v49,question,strict,Q1,room,10,20,height_auc,26.24946391283786,,10
+added,v48+v49,question,strict,Q1,hull,10,20,Acc,100.0,,10
+added,v48+v49,question,strict,Q1,hull,10,20,MAE,0.0,,10
+added,v48+v49,question,strict,Q1,hull,10,20,VR,100.0,,10
+added,v48+v49,question,strict,Q1,hull,10,20,Time,221.99,,10
+added,v48+v49,question,strict,Q1,hull,10,20,OFC,26.380570409982177,,10
+added,v48+v49,question,strict,Q1,hull,10,20,OFC_T,26.380570409982177,,10
+added,v48+v49,question,strict,Q1,hull,10,20,AUC,19.424902598918358,,10
+added,v48+v49,question,strict,Q1,hull,10,20,planar_coverage,26.380570409982177,,10
+added,v48+v49,question,strict,Q1,hull,10,20,planar_auc,19.424902598918358,,10
+added,v48+v49,question,strict,Q1,hull,10,20,height_coverage,39.13139801375095,,10
+added,v48+v49,question,strict,Q1,hull,10,20,height_auc,25.277100750906424,,10
+added,v48+v49,question,strict,Q1,room_hull_R2,10,20,Acc,100.0,,10
+added,v48+v49,question,strict,Q1,room_hull_R2,10,20,MAE,0.0,,10
+added,v48+v49,question,strict,Q1,room_hull_R2,10,20,VR,100.0,,10
+added,v48+v49,question,strict,Q1,room_hull_R2,10,20,Time,234.35,,10
+added,v48+v49,question,strict,Q1,room_hull_R2,10,20,OFC,29.58441558441558,,10
+added,v48+v49,question,strict,Q1,room_hull_R2,10,20,OFC_T,29.346320346320347,,10
+added,v48+v49,question,strict,Q1,room_hull_R2,10,20,AUC,21.628427437641726,,10
+added,v48+v49,question,strict,Q1,room_hull_R2,10,20,planar_coverage,29.346320346320347,,10
+added,v48+v49,question,strict,Q1,room_hull_R2,10,20,planar_auc,21.628427437641726,,10
+added,v48+v49,question,strict,Q1,room_hull_R2,10,20,height_coverage,47.37662337662338,,10
+added,v48+v49,question,strict,Q1,room_hull_R2,10,20,height_auc,34.440587559266135,,10
 added,v48+v49,question,strict,Q2,sysnav,8,16,SR,87.5,,8
 added,v48+v49,question,strict,Q2,sysnav,8,16,SPT,44.54375,,8
 added,v48+v49,question,strict,Q2,sysnav,8,16,AT,294.5571428571429,,8
@@ -3429,83 +3429,83 @@ added,v48+v49,question,strict,Q2,room_hull_R2,8,16,planar_coverage,33.0536987522
 added,v48+v49,question,strict,Q2,room_hull_R2,8,16,planar_auc,29.290235124352773,,8
 added,v48+v49,question,strict,Q2,room_hull_R2,8,16,height_coverage,40.084948752228165,,8
 added,v48+v49,question,strict,Q2,room_hull_R2,8,16,height_auc,34.4567715826861,,8
-added,v48+v49,question,strict,Q3,sysnav,8,16,SR,6.25,,8
-added,v48+v49,question,strict,Q3,sysnav,8,16,SPT,5.390625,,8
-added,v48+v49,question,strict,Q3,sysnav,8,16,AT,82.5,,1
-added,v48+v49,question,strict,Q3,sysnav,8,16,OFC,32.56905642015936,,8
-added,v48+v49,question,strict,Q3,sysnav,8,16,OFC_T,36.634236882398646,,8
-added,v48+v49,question,strict,Q3,sysnav,8,16,AUC,31.451860409538718,,8
-added,v48+v49,question,strict,Q3,sysnav,8,16,Entry,55.957499999999996,,2
-added,v48+v49,question,strict,Q3,sysnav,8,16,First,68.75,,8
-added,v48+v49,question,strict,Q3,sysnav,8,16,Conditional,9.090909090909092,,7
-added,v48+v49,question,strict,Q3,sysnav,8,16,planar_coverage,36.634236882398646,,8
-added,v48+v49,question,strict,Q3,sysnav,8,16,planar_auc,31.451860409538718,,8
-added,v48+v49,question,strict,Q3,sysnav,8,16,height_coverage,49.93006278851867,,8
-added,v48+v49,question,strict,Q3,sysnav,8,16,height_auc,42.91226422204225,,8
-added,v48+v49,question,strict,Q3,frontier,8,16,SR,0.0,,8
-added,v48+v49,question,strict,Q3,frontier,8,16,SPT,0.0,,8
-added,v48+v49,question,strict,Q3,frontier,8,16,AT,,,0
-added,v48+v49,question,strict,Q3,frontier,8,16,OFC,28.700008801111743,,8
-added,v48+v49,question,strict,Q3,frontier,8,16,OFC_T,34.6201357874152,,8
-added,v48+v49,question,strict,Q3,frontier,8,16,AUC,30.21907041461568,,8
-added,v48+v49,question,strict,Q3,frontier,8,16,Entry,48.9675,,2
-added,v48+v49,question,strict,Q3,frontier,8,16,First,50.0,,8
-added,v48+v49,question,strict,Q3,frontier,8,16,Conditional,0.0,,5
-added,v48+v49,question,strict,Q3,frontier,8,16,planar_coverage,34.6201357874152,,8
-added,v48+v49,question,strict,Q3,frontier,8,16,planar_auc,30.21907041461568,,8
-added,v48+v49,question,strict,Q3,frontier,8,16,height_coverage,43.14759790862732,,8
-added,v48+v49,question,strict,Q3,frontier,8,16,height_auc,38.16643744185587,,8
-added,v48+v49,question,strict,Q3,room,8,16,SR,6.25,,8
-added,v48+v49,question,strict,Q3,room,8,16,SPT,5.423958333333333,,8
-added,v48+v49,question,strict,Q3,room,8,16,AT,79.3,,1
-added,v48+v49,question,strict,Q3,room,8,16,OFC,27.680402726358608,,8
-added,v48+v49,question,strict,Q3,room,8,16,OFC_T,32.174195290004114,,8
-added,v48+v49,question,strict,Q3,room,8,16,AUC,28.60299641153203,,8
-added,v48+v49,question,strict,Q3,room,8,16,Entry,56.655,,2
-added,v48+v49,question,strict,Q3,room,8,16,First,62.5,,8
-added,v48+v49,question,strict,Q3,room,8,16,Conditional,10.0,,7
-added,v48+v49,question,strict,Q3,room,8,16,planar_coverage,32.174195290004114,,8
-added,v48+v49,question,strict,Q3,room,8,16,planar_auc,28.60299641153203,,8
-added,v48+v49,question,strict,Q3,room,8,16,height_coverage,44.831227799977796,,8
-added,v48+v49,question,strict,Q3,room,8,16,height_auc,40.463258108066704,,8
-added,v48+v49,question,strict,Q3,hull,8,16,SR,6.25,,8
-added,v48+v49,question,strict,Q3,hull,8,16,SPT,4.894791666666666,,8
-added,v48+v49,question,strict,Q3,hull,8,16,AT,130.1,,1
-added,v48+v49,question,strict,Q3,hull,8,16,OFC,25.71272171455995,,8
-added,v48+v49,question,strict,Q3,hull,8,16,OFC_T,31.165553196803195,,8
-added,v48+v49,question,strict,Q3,hull,8,16,AUC,27.449676995313716,,8
-added,v48+v49,question,strict,Q3,hull,8,16,Entry,55.8575,,2
-added,v48+v49,question,strict,Q3,hull,8,16,First,56.25,,8
-added,v48+v49,question,strict,Q3,hull,8,16,Conditional,11.11111111111111,,7
-added,v48+v49,question,strict,Q3,hull,8,16,planar_coverage,31.165553196803195,,8
-added,v48+v49,question,strict,Q3,hull,8,16,planar_auc,27.449676995313716,,8
-added,v48+v49,question,strict,Q3,hull,8,16,height_coverage,39.19788544788545,,8
-added,v48+v49,question,strict,Q3,hull,8,16,height_auc,35.1615165121337,,8
-added,v48+v49,question,strict,Q3,room_hull_R2,8,16,SR,18.75,,8
-added,v48+v49,question,strict,Q3,room_hull_R2,8,16,SPT,16.11875,,8
-added,v48+v49,question,strict,Q3,room_hull_R2,8,16,AT,84.2,,2
-added,v48+v49,question,strict,Q3,room_hull_R2,8,16,OFC,27.018010244113185,,8
-added,v48+v49,question,strict,Q3,room_hull_R2,8,16,OFC_T,32.78030894758836,,8
-added,v48+v49,question,strict,Q3,room_hull_R2,8,16,AUC,29.17688758821686,,8
-added,v48+v49,question,strict,Q3,room_hull_R2,8,16,Entry,60.510000000000005,,2
-added,v48+v49,question,strict,Q3,room_hull_R2,8,16,First,62.5,,8
-added,v48+v49,question,strict,Q3,room_hull_R2,8,16,Conditional,30.0,,7
-added,v48+v49,question,strict,Q3,room_hull_R2,8,16,planar_coverage,32.78030894758836,,8
-added,v48+v49,question,strict,Q3,room_hull_R2,8,16,planar_auc,29.17688758821686,,8
-added,v48+v49,question,strict,Q3,room_hull_R2,8,16,height_coverage,47.60827611930553,,8
-added,v48+v49,question,strict,Q3,room_hull_R2,8,16,height_auc,42.430464833666804,,8
-added,v48+v49,question,strict,Q2+Q3 macro,sysnav,16,32,SR,46.875,,16
-added,v48+v49,question,strict,Q2+Q3 macro,sysnav,16,32,SPT,24.9671875,,16
-added,v48+v49,question,strict,Q2+Q3 macro,sysnav,16,32,AT,280.42,,9
-added,v48+v49,question,strict,Q2+Q3 macro,frontier,16,32,SR,46.875,,16
-added,v48+v49,question,strict,Q2+Q3 macro,frontier,16,32,SPT,22.550520833333334,,16
-added,v48+v49,question,strict,Q2+Q3 macro,frontier,16,32,AT,311.35333333333335,,8
-added,v48+v49,question,strict,Q2+Q3 macro,room,16,32,SR,28.125,,16
-added,v48+v49,question,strict,Q2+Q3 macro,room,16,32,SPT,18.4515625,,16
-added,v48+v49,question,strict,Q2+Q3 macro,room,16,32,AT,206.36666666666667,,6
-added,v48+v49,question,strict,Q2+Q3 macro,hull,16,32,SR,53.125,,16
-added,v48+v49,question,strict,Q2+Q3 macro,hull,16,32,SPT,28.174479166666668,,16
-added,v48+v49,question,strict,Q2+Q3 macro,hull,16,32,AT,281.79411764705884,,9
-added,v48+v49,question,strict,Q2+Q3 macro,room_hull_R2,16,32,SR,50.0,,16
-added,v48+v49,question,strict,Q2+Q3 macro,room_hull_R2,16,32,SPT,29.542708333333334,,16
-added,v48+v49,question,strict,Q2+Q3 macro,room_hull_R2,16,32,AT,245.4875,,9
+added,v48+v49,question,strict,Q3,sysnav,9,18,SR,5.555555555555555,,9
+added,v48+v49,question,strict,Q3,sysnav,9,18,SPT,4.791666666666667,,9
+added,v48+v49,question,strict,Q3,sysnav,9,18,AT,82.5,,1
+added,v48+v49,question,strict,Q3,sysnav,9,18,OFC,29.156033690347417,,9
+added,v48+v49,question,strict,Q3,sysnav,9,18,OFC_T,32.872408092996324,,9
+added,v48+v49,question,strict,Q3,sysnav,9,18,AUC,28.24355698954882,,9
+added,v48+v49,question,strict,Q3,sysnav,9,18,Entry,77.92999999999999,,3
+added,v48+v49,question,strict,Q3,sysnav,9,18,First,61.111111111111114,,9
+added,v48+v49,question,strict,Q3,sysnav,9,18,Conditional,9.090909090909092,,7
+added,v48+v49,question,strict,Q3,sysnav,9,18,planar_coverage,32.872408092996324,,9
+added,v48+v49,question,strict,Q3,sysnav,9,18,planar_auc,28.24355698954882,,9
+added,v48+v49,question,strict,Q3,sysnav,9,18,height_coverage,47.31437679967092,,9
+added,v48+v49,question,strict,Q3,sysnav,9,18,height_auc,40.56080379407871,,9
+added,v48+v49,question,strict,Q3,frontier,9,18,SR,0.0,,9
+added,v48+v49,question,strict,Q3,frontier,9,18,SPT,0.0,,9
+added,v48+v49,question,strict,Q3,frontier,9,18,AT,,,0
+added,v48+v49,question,strict,Q3,frontier,9,18,OFC,25.922641568066403,,9
+added,v48+v49,question,strict,Q3,frontier,9,18,OFC_T,31.39073798387524,,9
+added,v48+v49,question,strict,Q3,frontier,9,18,AUC,27.31584036854727,,9
+added,v48+v49,question,strict,Q3,frontier,9,18,Entry,77.27,,3
+added,v48+v49,question,strict,Q3,frontier,9,18,First,44.44444444444444,,9
+added,v48+v49,question,strict,Q3,frontier,9,18,Conditional,0.0,,5
+added,v48+v49,question,strict,Q3,frontier,9,18,planar_coverage,31.39073798387524,,9
+added,v48+v49,question,strict,Q3,frontier,9,18,planar_auc,27.31584036854727,,9
+added,v48+v49,question,strict,Q3,frontier,9,18,height_coverage,42.211445054582306,,9
+added,v48+v49,question,strict,Q3,frontier,9,18,height_auc,36.838067849550896,,9
+added,v48+v49,question,strict,Q3,room,9,18,SR,5.555555555555555,,9
+added,v48+v49,question,strict,Q3,room,9,18,SPT,4.821296296296296,,9
+added,v48+v49,question,strict,Q3,room,9,18,AT,79.3,,1
+added,v48+v49,question,strict,Q3,room,9,18,OFC,26.58979395090506,,9
+added,v48+v49,question,strict,Q3,room,9,18,OFC_T,30.759778529386374,,9
+added,v48+v49,question,strict,Q3,room,9,18,AUC,26.839654217658097,,9
+added,v48+v49,question,strict,Q3,room,9,18,Entry,158.21333333333334,,3
+added,v48+v49,question,strict,Q3,room,9,18,First,55.55555555555556,,9
+added,v48+v49,question,strict,Q3,room,9,18,Conditional,10.0,,7
+added,v48+v49,question,strict,Q3,room,9,18,planar_coverage,30.759778529386374,,9
+added,v48+v49,question,strict,Q3,room,9,18,planar_auc,26.839654217658097,,9
+added,v48+v49,question,strict,Q3,room,9,18,height_coverage,44.016646933313595,,9
+added,v48+v49,question,strict,Q3,room,9,18,height_auc,38.887394552849415,,9
+added,v48+v49,question,strict,Q3,hull,9,18,SR,5.555555555555555,,9
+added,v48+v49,question,strict,Q3,hull,9,18,SPT,4.350925925925925,,9
+added,v48+v49,question,strict,Q3,hull,9,18,AT,130.1,,1
+added,v48+v49,question,strict,Q3,hull,9,18,OFC,23.94507725390078,,9
+added,v48+v49,question,strict,Q3,hull,9,18,OFC_T,29.336700880818526,,9
+added,v48+v49,question,strict,Q3,hull,9,18,AUC,25.575728679930275,,9
+added,v48+v49,question,strict,Q3,hull,9,18,Entry,91.52833333333332,,3
+added,v48+v49,question,strict,Q3,hull,9,18,First,50.0,,9
+added,v48+v49,question,strict,Q3,hull,9,18,Conditional,11.11111111111111,,7
+added,v48+v49,question,strict,Q3,hull,9,18,planar_coverage,29.336700880818526,,9
+added,v48+v49,question,strict,Q3,hull,9,18,planar_auc,25.575728679930275,,9
+added,v48+v49,question,strict,Q3,hull,9,18,height_coverage,39.11816397110515,,9
+added,v48+v49,question,strict,Q3,hull,9,18,height_auc,34.3476175278516,,9
+added,v48+v49,question,strict,Q3,room_hull_R2,9,18,SR,16.666666666666668,,9
+added,v48+v49,question,strict,Q3,room_hull_R2,9,18,SPT,14.327777777777776,,9
+added,v48+v49,question,strict,Q3,room_hull_R2,9,18,AT,84.2,,2
+added,v48+v49,question,strict,Q3,room_hull_R2,9,18,OFC,24.947986835241736,,9
+added,v48+v49,question,strict,Q3,room_hull_R2,9,18,OFC_T,30.536018991901344,,9
+added,v48+v49,question,strict,Q3,room_hull_R2,9,18,AUC,27.05802075137553,,9
+added,v48+v49,question,strict,Q3,room_hull_R2,9,18,Entry,75.70166666666667,,3
+added,v48+v49,question,strict,Q3,room_hull_R2,9,18,First,55.55555555555556,,9
+added,v48+v49,question,strict,Q3,room_hull_R2,9,18,Conditional,30.0,,7
+added,v48+v49,question,strict,Q3,room_hull_R2,9,18,planar_coverage,30.536018991901344,,9
+added,v48+v49,question,strict,Q3,room_hull_R2,9,18,planar_auc,27.05802075137553,,9
+added,v48+v49,question,strict,Q3,room_hull_R2,9,18,height_coverage,46.80285400873636,,9
+added,v48+v49,question,strict,Q3,room_hull_R2,9,18,height_auc,41.3612802576191,,9
+added,v48+v49,question,strict,Q2+Q3 macro,sysnav,17,34,SR,44.11764705882353,,17
+added,v48+v49,question,strict,Q2+Q3 macro,sysnav,17,34,SPT,23.498529411764707,,17
+added,v48+v49,question,strict,Q2+Q3 macro,sysnav,17,34,AT,280.42,,9
+added,v48+v49,question,strict,Q2+Q3 macro,frontier,17,34,SR,44.11764705882353,,17
+added,v48+v49,question,strict,Q2+Q3 macro,frontier,17,34,SPT,21.224019607843136,,17
+added,v48+v49,question,strict,Q2+Q3 macro,frontier,17,34,AT,311.35333333333335,,8
+added,v48+v49,question,strict,Q2+Q3 macro,room,17,34,SR,26.470588235294116,,17
+added,v48+v49,question,strict,Q2+Q3 macro,room,17,34,SPT,17.366176470588236,,17
+added,v48+v49,question,strict,Q2+Q3 macro,room,17,34,AT,206.36666666666667,,6
+added,v48+v49,question,strict,Q2+Q3 macro,hull,17,34,SR,50.0,,17
+added,v48+v49,question,strict,Q2+Q3 macro,hull,17,34,SPT,26.5171568627451,,17
+added,v48+v49,question,strict,Q2+Q3 macro,hull,17,34,AT,281.79411764705884,,9
+added,v48+v49,question,strict,Q2+Q3 macro,room_hull_R2,17,34,SR,47.05882352941177,,17
+added,v48+v49,question,strict,Q2+Q3 macro,room_hull_R2,17,34,SPT,27.804901960784314,,17
+added,v48+v49,question,strict,Q2+Q3 macro,room_hull_R2,17,34,AT,245.4875,,9

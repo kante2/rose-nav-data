@@ -56,3 +56,6 @@ v49-q3-55,v49,home_building_2,Q3,"First go to a pillow on the sofa in the living
 v49-q3-56,v49,home_building_2,Q3,"First go to the coffee table in the living room, then go to the sink in the bathroom.",10,10
 v49-q3-57,v49,home_building_2,Q3,"First go to the lamp on the side table in the living room, then go to the sink in the bathroom.",10,10
 v49-q3-58,v49,home_building_2,Q3,"First go to the sofa in the living room, then go to the toilet in the bathroom.",10,10
+v48-q1-59,v48,home_building_1,Q1,How many sinks are in the bathroom?,10,10
+v48-q1-60,v48,home_building_1,Q1,How many potted plants are in the bedroom with the wall-mounted air conditioner?,10,10
+v48-q3-61,v48,home_building_1,Q3,"First go to the sink in the bathroom, then go to a potted plant in either bedroom.",10,10
