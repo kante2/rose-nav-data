@@ -116,7 +116,8 @@ h3{font-size:17px;letter-spacing:-.5px;font-weight:670}
 .barLabel span:first-child{flex:0 0 78px;white-space:nowrap}
 .barLabel .track{height:7px;background:#eff1f6;flex:1;border-radius:5px;overflow:hidden}
 .barLabel i{display:block;border-radius:5px;height:100%;width:var(--value);background:#a6abc5}
-.barLabel b{font-weight:550;text-align:right;min-width:32px}
+.barLabel b{display:grid;grid-template-columns:6ch 7ch;column-gap:3px;align-items:baseline;font-weight:550;text-align:right;font-variant-numeric:tabular-nums}
+.barLabel small{font-size:.95em;font-weight:450;color:#596381}
 .barLabel.ours{color:var(--wine);font-weight:700}
 .barLabel.ours i{background:var(--accent)}.barLabel.ours b{font-weight:720}
 .fine{font-size:12.5px;color:var(--muted);line-height:1.65}
@@ -129,6 +130,7 @@ h3{font-size:17px;letter-spacing:-.5px;font-weight:670}
 #metrics td[data-key^="height_"]{background:#f5f7fd}
 #metrics tr.ours td[data-key^="height_"]{background:#ffeaf0}
 #metrics :is(td,th){padding:12px clamp(9px,.85vw,15px)}
+#metrics td small{display:block;margin-top:2px;color:#596381;font-size:12px}
 #curveControl{font-size:12px;min-height:30px;margin-right:auto}
 #curveControl select{padding-block:5px}
 .tableHead{margin:28px 0 12px}

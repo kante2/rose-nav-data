@@ -46,6 +46,7 @@ const howMany = view => tasks.reduce((n,q) => n + view.counts[q][0], 0);
 const mode = () => $('criterion').value;
 const key = () => $('scope').value;
 const weight = () => db.sets[key()].length === 1 ? 'seed' : 'question';
+const spreadLabel = () => weight() === 'seed' ? '시드 간 표준편차' : '질의 간 표준편차';
 const current = () => db.views[key()][weight()];
 function scores(q) {
   const rows = current().modes[mode()][q];
@@ -72,7 +73,8 @@ let db, questions, selectedRun, selectedPolicy = rose, stat = 'main', task = 'Q2
 // Use the original report's aggregates and its eligible groups. The cards
 // never average across policies, buildings or seeds in the browser.
 function chart(q, metric, title) {
-  const vals = scores(q).map(r => r.stats[metric]?.[0]);
+  const stats = scores(q).map(r => r.stats[metric] || [null, null, 0]);
+  const vals = stats.map(s => s[0]);
   const digits = precision(metric);
   const ours = db.policies.indexOf(rose), value = vals[ours], baseline = vals[db.policies.indexOf('sysnav')];
   const seconds = lower(metric);
@@ -86,9 +88,12 @@ function chart(q, metric, title) {
   }
   const order = [ours, ...db.policies.map((_,i) => i).filter(i => i !== ours)];
   const bars = order.map(i => {
+    const [,sd,n] = stats[i];
+    const unit = weight() === 'seed' ? '시드' : '질의';
     const bar = Math.min(100, Math.max(0, (vals[i] || 0) * 100 / max));
     return '<div class="barLabel' + (i === ours ? ' ours' : '') + '"><span>' + names[db.policies[i]] +
-      '</span><span class="track"><i style="--value:' + bar + '%"></i></span><b>' + fmt(vals[i],digits) + '</b></div>';
+      '</span><span class="track"><i style="--value:' + bar + '%"></i></span><b title="유효 ' + unit + ' ' + n + '개">' +
+      fmt(vals[i],digits) + (sd == null ? '' : '<small>±' + fmt(sd,digits) + '</small>') + '</b></div>';
   }).join('');
   const unit = q === 'Q3' && metric === 'SR' ? '최종 SR' : metric === 'Entry' ? 'Time' : (label[metric] || metric);
   return '<article class="card chartCard"><div class="badgeLine"><span class="tag">' + q + '</span><h3>' + title +
@@ -110,7 +115,7 @@ function charts() {
     original:'기존 R의 GT를 사용합니다. ID가 없는 문항은 제외합니다.'}[sight];
   press('sight', sight);
   $('cohort').textContent = 'ROSE-Nav R2 기준 · 질의 ' + total + '개 · ' + v.n.toLocaleString('ko-KR') +
-    '회 · ' + (weight() === 'seed' ? '시드 평균' : '공통 시행, 질의 동일 가중');
+    '회 · ' + (weight() === 'question' ? '공통 시행, 질의 동일 가중 · ' : '') + '평균 ± ' + spreadLabel();
   $('charts').innerHTML = metrics.map((k,i) => stat === 'steps' ?
     chart('Q3', k, steps[i]) : chart(tasks[i], k, titles[tasks[i]])).join('');
   const notes = {
@@ -157,18 +162,20 @@ function metrics() {
             (sd == null ? '' : '<small> ±' + fmt(sd,digits) + '</small>') + '</td>';
         }).join('') + '</tr>';
     }).join('') + '</tbody></table>';
-  $('legend').textContent = '녹색은 지표별 최고 성능 · 시간은 초, MAE는 개수, 나머지는 %' +
-    (weight() === 'seed' ? ' · 평균 ± 시드 표준편차' : ' · 공통 조건 외 ' + current().omitted + '회 제외');
+  $('legend').textContent = '평균 ± ' + spreadLabel() + ' · 비율 % ± %p · 시간 초 · MAE 개수 · 녹색은 지표별 최고 성능' +
+    (current().omitted ? ' · 공통 조건 외 ' + current().omitted + '회 제외' : '');
   press('task', task);
 }
 
 function exportResults() {
-  const rows = [['version','weighting','criterion','task','policy','questions','runs','metric','mean','seed_sd','valid_groups']];
+  const rows = [['version','weighting','criterion','task','policy','questions','runs','metric','mean','seed_sd','valid_groups','question_sd']];
   for (const q of Object.keys(columns)) {
     const group = q === 'micro' ? (weight() === 'seed' ? 'Q2+Q3 micro' : 'Q2+Q3 macro') : q;
     scores(q).forEach((row,i) => {
       for (const k of metricKeys(q,true)) {
-        rows.push([db.sets[key()].join('+'),weight(),mode(),group,db.policies[i],row.q,row.n,csvNames[k] || k,...(row.stats[k] || [null,null,0])]);
+        const [mean,sd,n] = row.stats[k] || [null,null,0];
+        rows.push([db.sets[key()].join('+'),weight(),mode(),group,db.policies[i],row.q,row.n,csvNames[k] || k,
+          mean,weight() === 'seed' ? sd : null,n,weight() === 'question' ? sd : null]);
       }
     });
   }
@@ -424,6 +431,7 @@ async function init() {
   const tags = Object.keys(db.tags).filter(t => questions.some(q => q.tag === t)).sort();
   const params = new URLSearchParams(location.search);
   if (['main','coverage','auc','time','steps'].includes(params.get('stat'))) stat = params.get('stat');
+  if ([...tasks,'micro'].includes(params.get('task'))) task = params.get('task');
   if (stat === 'steps') task = 'Q3';
   if (['height','planar','original'].includes(params.get('sight'))) sight = params.get('sight');
   $('curveMode').value = sight;

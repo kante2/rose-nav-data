@@ -14,7 +14,7 @@ ROSE-Nav와 네 가지 비교 정책을 두 실내 시뮬레이션 환경에서 
 | --- | --- | --- |
 | [questions.csv](https://kante2.github.io/rose-nav-data/data/questions.csv) | 환경과 과제별 질의 60개 | question_id, tag, scene, task, query, trials, common_trials |
 | [trials.csv](https://kante2.github.io/rose-nav-data/data/trials.csv) | 채점된 시행 1,090회 | id, question_id, policy, seed, common, 과제별 결과 |
-| [metrics.csv](https://kante2.github.io/rose-nav-data/data/metrics.csv) | 9개 집계 범위와 2개 성공 기준의 지표 3,510행 | scope, weighting, criterion, task, policy, metric, mean, seed_sd, valid_groups |
+| [metrics.csv](https://kante2.github.io/rose-nav-data/data/metrics.csv) | 9개 집계 범위와 2개 성공 기준의 지표 3,510행 | scope, weighting, criterion, task, policy, metric, mean, seed_sd, valid_groups, question_sd |
 
 세 파일은 UTF-8 CSV입니다. questions와 trials는 question_id로 결합합니다. 버전이나 환경이 다르면 동일 문장도 별도 질의로 셉니다. 서로 다른 영어 문장은 59개입니다. 빈 값은 해당 사항이 없거나 계산에 필요한 정보가 없는 경우입니다. 0은 유효한 값입니다.
 
@@ -44,6 +44,17 @@ ROSE-Nav와 네 가지 비교 정책을 두 실내 시뮬레이션 환경에서 
 - **Q2 질의 선정**에서 두 환경 모두 기존 질의 6개와 신규 질의 4개를 사용했습니다. 결과 확인 후 v39의 커피 테이블 위 주전자 질의 1개를 모든 정책과 시드에서 제외했습니다. 이 질의는 25회 모두 성공했고 평균 완료 시간은 18.78초로 홈빌딩 2의 Q2 중 가장 짧았습니다. 기존 재생 링크를 보존하기 위해 제외한 질의의 ID `v39-q2-24`는 재사용하지 않습니다.
 - 개별 버전은 시드별 평균과 표본 표준편차를 제공합니다. 통합 범위는 다섯 정책 모두에서 채점된 환경·과제·질의·시드 조합만 사용합니다. trials.csv에서 common이 True인 행을 고르면 됩니다. 질의마다 같은 가중치를 주고, 조건부 지표는 분자와 분모에 같은 시행 가중치를 적용합니다. 총 15회는 개별 버전에서만 집계했습니다.
 - 이 자료는 두 개발 환경에서 수행한 자체 연구 결과입니다. 다른 환경과 공식 대회 평가로 일반화할 때는 추가 검증이 필요합니다.
+
+## 평균과 표준편차
+
+통합 표는 **평균 ± 질의 간 표준편차**를 표시합니다. 같은 환경과 과제의 한 질의에 대해 공통 시드의 결과를 모아 지표값 하나를 구합니다. 각 질의의 지표값을 한 번씩 사용해 표본 표준편차를 계산합니다. 개별 버전은 시드별 지표값의 표본 표준편차를 표시합니다.
+
+| 집계 방식 | CSV의 weighting | 표준편차 열 | valid_groups |
+| --- | --- | --- | --- |
+| 통합 기본값 | question | question_sd | 유효한 질의 수 |
+| 개별 버전 기본값 | seed | seed_sd | 유효한 시드 수 |
+
+해당 지표의 평균을 표시할 수 있고 유효한 값이 두 개 이상일 때만 표준편차를 제공합니다. 비율의 단위는 평균이 %, 표준편차가 %p입니다. 시간은 초, MAE는 개수입니다. AT, MAE, 조건부 SR은 조건을 충족한 시행을 기준으로 기존 평균을 유지합니다. 이 지표들의 질의 간 표준편차는 각 질의에서 구한 유효한 조건부 지표값의 산포를 나타냅니다.
 
 ## 시행별 열과 평가 기준
 
