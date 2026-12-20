@@ -439,7 +439,15 @@ async function init() {
   charts(); metrics(); search(); wire();
   const selected = db.runs.find(r => r.id && r.id === params.get('trial'));
   if (selected) openQuestion(questions.find(q => q.runs.includes(selected)).id, selected);
-  else queries();
+  else {
+    if (params.has('trial')) {
+      // Old replay links may refer to a trial retired from the published dataset.
+      $('failure').textContent = '요청한 시행은 현재 데이터셋에 없습니다. 지도에는 기본 예시 경로가 표시됩니다.';
+      $('failure').hidden = false;
+      $('home').prepend($('failure'));
+    }
+    queries();
+  }
   if (['#data','#buildings','#results','#replay','#queries'].includes(location.hash)) {
     $(location.hash.slice(1)).scrollIntoView({behavior:'instant'});
   }

@@ -12,13 +12,13 @@
 <meta property="og:site_name" content="ROSE-Nav Data">
 <meta property="og:locale" content="ko_KR">
 <meta property="og:title" content="ROSE-Nav Data · 실내 언어 탐사 평가 데이터셋">
-<meta property="og:description" content="두 홈빌딩의 평가 질의 58개와 다섯 정책의 채점 결과 1,085회를 담았습니다. 수량 추정, 물체 찾기, 순차 이동 과제의 CSV와 주행 경로를 제공합니다.">
+<meta property="og:description" content="두 홈빌딩의 평가 질의 57개와 다섯 정책의 채점 결과 1,060회를 담았습니다. 수량 추정, 물체 찾기, 순차 이동 과제의 CSV와 주행 경로를 제공합니다.">
 <meta property="og:url" content="https://kante2.github.io/rose-nav-data/">
 <meta property="og:image" content="https://kante2.github.io/rose-nav-data/preview.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="ROSE-Nav Data 실내 지도와 주행 경로">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Dataset","@id":"https://kante2.github.io/rose-nav-data/#dataset","url":"https://kante2.github.io/rose-nav-data/","name":"ROSE-Nav Data · 실내 언어 탐사 평가 데이터셋","alternateName":"ROSE-Nav Data — Indoor Vision-Language Navigation Evaluation Dataset","description":"두 홈빌딩의 평가 질의 58개와 다섯 정책의 채점 결과 1,085회를 담았습니다. 수량 추정, 물체 찾기, 순차 이동 과제의 CSV와 주행 경로를 제공합니다.","dateModified":"2026-12-20","inLanguage":["ko","en"],"keywords":["ROSE-Nav","vision-language navigation","indoor navigation","object finding","numerical reasoning","instruction following"],"creator":{"@type":"Person","name":"kante2","url":"https://github.com/kante2"},"measurementTechnique":"두 시뮬레이션 환경에서 시드와 질의별로 탐사 정책을 비교한 오프라인 평가","variableMeasured":["Accuracy","Success Rate","LocAcc@0.5m","OFC(T)","AUC_OFC","SPL","Height-aware OFC(T)","Height-aware AUC_OFC"],"isAccessibleForFree":true,"distribution":[{"@type":"DataDownload","name":"평가 질의","encodingFormat":"text/csv","contentSize":"5851 bytes","contentUrl":"https://kante2.github.io/rose-nav-data/data/questions.csv"},{"@type":"DataDownload","name":"시행별 결과","encodingFormat":"text/csv","contentSize":"204940 bytes","contentUrl":"https://kante2.github.io/rose-nav-data/data/trials.csv"},{"@type":"DataDownload","name":"정책별 지표","encodingFormat":"text/csv","contentSize":"264796 bytes","contentUrl":"https://kante2.github.io/rose-nav-data/data/metrics.csv"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Dataset","@id":"https://kante2.github.io/rose-nav-data/#dataset","url":"https://kante2.github.io/rose-nav-data/","name":"ROSE-Nav Data · 실내 언어 탐사 평가 데이터셋","alternateName":"ROSE-Nav Data — Indoor Vision-Language Navigation Evaluation Dataset","description":"두 홈빌딩의 평가 질의 57개와 다섯 정책의 채점 결과 1,060회를 담았습니다. 수량 추정, 물체 찾기, 순차 이동 과제의 CSV와 주행 경로를 제공합니다.","dateModified":"2026-12-20","inLanguage":["ko","en"],"keywords":["ROSE-Nav","vision-language navigation","indoor navigation","object finding","numerical reasoning","instruction following"],"creator":{"@type":"Person","name":"kante2","url":"https://github.com/kante2"},"measurementTechnique":"두 시뮬레이션 환경에서 시드와 질의별로 탐사 정책을 비교한 오프라인 평가","variableMeasured":["Accuracy","Success Rate","LocAcc@0.5m","OFC(T)","AUC_OFC","SPL","Height-aware OFC(T)","Height-aware AUC_OFC"],"isAccessibleForFree":true,"distribution":[{"@type":"DataDownload","name":"평가 질의","encodingFormat":"text/csv","contentSize":"5774 bytes","contentUrl":"https://kante2.github.io/rose-nav-data/data/questions.csv"},{"@type":"DataDownload","name":"시행별 결과","encodingFormat":"text/csv","contentSize":"200953 bytes","contentUrl":"https://kante2.github.io/rose-nav-data/data/trials.csv"},{"@type":"DataDownload","name":"정책별 지표","encodingFormat":"text/csv","contentSize":"264020 bytes","contentUrl":"https://kante2.github.io/rose-nav-data/data/metrics.csv"}]}</script>
 <link rel="icon" type="image/svg+xml" href="./logo.svg">
 <link rel="stylesheet" href="./style.css">
 <script type="module" src="./app.js"></script>
@@ -69,8 +69,8 @@
         <h1>ROSE-Nav <span>Data</span></h1>
         <p class="lead">두 홈빌딩에서 수집한 실내 탐사 평가 데이터셋<br>언어 지시별 주행 경로와 정책별 성능을 비교하세요.</p>
         <div class="totals" aria-label="전체 공통 평가 기준">
-          <div><b id="totalQuestions">58</b><span>평가 질의</span></div>
-          <div><b id="totalRuns">1,070</b><span>공통 시행</span></div>
+          <div><b id="totalQuestions">57</b><span>평가 질의</span></div>
+          <div><b id="totalRuns">1,045</b><span>공통 시행</span></div>
           <div><b id="totalMethods">5</b><span>비교 정책</span></div>
         </div>
         <div class="primaryLinks">
@@ -154,6 +154,7 @@
       <div id="breakdown" class="tableWrap"></div>
       <p>같은 문장도 환경이 다르면 별도 질의로 셉니다. 개별 버전은 시드 평균을 사용하고, 통합 비교는 다섯 정책이 모두 평가된 환경·질의·시드 조합만 골라 질의별 가중치를 동일하게 적용합니다.</p>
       <p>기존 질의는 시드 0~4, 신규 질의는 시드 3·4로 평가했습니다. 신규 질의는 ROSE-Nav 예비 실험으로 선별했으므로 기존 질의와 구분해 해석하세요. 실험은 CMU VLN Challenge 2026의 두 시뮬레이션 환경에서 진행했습니다.</p>
+      <p>Q2는 두 환경 모두 기존 6개와 신규 4개로 구성했습니다. 결과 확인 후 v39의 Q2에서 평균 완료 시간이 가장 짧았던 질의 1개를 다섯 정책의 모든 시드에서 제외했습니다.</p>
     </details>
   </section>
   <section class="wrap block" id="results">
