@@ -238,7 +238,7 @@ footer{margin-top:20px}footer p{margin-bottom:7px}
 <details id="definitions"><summary>계산 기준과 지표 정의</summary>
 <div class="definitions pad">
 <div><b>기존 지표와 집계</b>버전별 기본값은 기존 평가표의 시드별 평균과 표본 표준편차다. 유효한 시드가 하나면 평균만 표시한다. 다섯 정책의 공통 조건을 고르면 같은 환경·질의·시드가 모두 있는 시행만 남긴 뒤 질의마다 같은 가중치를 준다. 조건부 지표는 분자와 분모 양쪽에 동일한 시행 가중치를 적용한다.</div>
-<div><b>Acc · MAE<sub>v</sub> · VR · Time</b>수량 정답률, 유효 응답의 평균 절대오차, 유효 응답률, 평균 응답 시간이다. 오답도 시간에 포함하고 미응답·무효 응답은 600초를 부여한다.</div>
+<div><b>Acc · MAE<sub>v</sub> · Time</b>수량 정답률, 유효 응답의 평균 절대오차, 평균 응답 시간이다. 오답도 시간에 포함하고 미응답·무효 응답은 600초를 부여한다.</div>
 <div><b>SR · SPT · AT · SPL</b>SR은 기존 채점 결과의 600초 이내 성공률이다. SPT는 성공할 때 남은 제한 시간의 비율, AT는 성공한 시행의 평균 완료 시간이다. SPL은 Q2 최단 거리와 이동 거리의 비율로 성공에 가중치를 준다. 최단 거리가 없는 시드는 SPL 계산에서 제외한다. 질의별 동일 가중에서는 전체 최단 거리가 있어야 SPL을 표시한다.</div>
 <div><b>근접과 엄격</b>근접은 기존 정답과 2m 이내 근접 판정을 포함한다. 엄격은 기존 정답만 센다. Q3는 단계별 1m가 엄격 기준이다. 성공 기준을 변경하면 SR, SPT, AT, SPL, 단계 통과율과 조건부 SR이 바뀐다.</div>
 <div><b>기존 OFC · OFC(T)</b>기존 OFC는 저장된 전체 경로와 모든 정답 후보를 쓴다. OFC(T)는 Q1·Q2의 탐사 구간만 최대 420초, Q3의 두 단계를 합해 최대 600초까지 쓴다. 여러 정답 중 하나만 요구하면 각 검사 방식에서 단계별로 AUC가 가장 큰 후보를 두 지표에 함께 쓴다. 동률이면 OFC(T)가 높은 후보, 그다음 ID가 작은 후보를 고른다. 실제 제출 물체와 다를 수 있다.</div>
@@ -271,9 +271,9 @@ const columns={
  Q3:['SR','SPT','AT','OFC','OFC_T','AUC','Entry','First','Conditional'],
  micro:['SR','SPT','AT']
 };
-const captions={Acc:'Acc',MAE:'MAE<sub>v</sub>',VR:'VR',Time:'Time (s)',SR:'SR',AT:'AT (s)',SPT:'SPT',SPL:'SPL',
+const captions={Acc:'Acc',MAE:'MAE<sub>v</sub>',Time:'Time (s)',SR:'SR',AT:'AT (s)',SPT:'SPT',SPL:'SPL',
  OFC:'기존 OFC',OFC_T:'OFC(T)',AUC:'AUC<sub>OFC</sub>',LocAcc:'LocAcc@0.5m',Entry:'방 진입 (s)',First:'1단계 SR',Conditional:'조건부 SR'};
-const explanations={Acc:'정확히 일치한 수량 응답의 비율',MAE:'유효 응답의 평균 절대오차',VR:'유효 응답률',Time:'평균 응답 시간',
+const explanations={Acc:'정확히 일치한 수량 응답의 비율',MAE:'유효 응답의 평균 절대오차',Time:'평균 응답 시간',
  SR:'제한 시간 내 성공률',SPT:'남은 시간에 비례해 성공에 점수 부여',AT:'성공 시 평균 완료 시간',SPL:'최단 경로 대비 이동 효율을 반영한 성공률',
  OFC:'기존 평가표의 전체 경로와 전체 GT 후보 기준',OFC_T:'정의 문서의 과제별 구간과 허용 후보 기준',
  AUC:'시간에 따른 OFC(T) 곡선의 정규화 면적',LocAcc:'최초 제출한 3차원 위치가 정답 중심에서 0.5m 이내인 비율',
@@ -289,9 +289,11 @@ if(withHeight){
  Object.assign(csvNames,{planar_coverage:'OFC(T)_2D_matched_GT',planar_auc:'AUC_OFC_2D_matched_GT',height_coverage:'OFC(T)_height_50mm',height_auc:'AUC_OFC_height_50mm'});
 }
 function keysFor(task,exportAll=false){
- if(!withHeight||task==='micro')return columns[task];
+ // Keep VR in the CSV even though the comparison table omits it.
+ const keys=exportAll?columns[task]:columns[task].filter(k=>k!=='VR');
+ if(!withHeight||task==='micro')return keys;
  const pairs=exportAll?['original','planar','height']:[baseline(),'height'];
- return columns[task].flatMap(k=>k==='OFC_T'?pairs.flatMap(pairKeys):k==='AUC'?[]:[k]);
+ return keys.flatMap(k=>k==='OFC_T'?pairs.flatMap(pairKeys):k==='AUC'?[]:[k]);
 }
 function metricClass(k){
  if(k.startsWith('height_'))return 'height';

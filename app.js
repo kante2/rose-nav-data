@@ -53,8 +53,10 @@ function scores(q) {
   return rows.map((r,i) => ({...r, ...extra[i], stats:{...r.stats,...extra[i].stats}}));
 }
 function metricKeys(q, exportAll = false) {
+  // Keep VR in the CSV even though the comparison table omits it.
+  const keys = exportAll ? columns[q] : columns[q].filter(k => k !== 'VR');
   const pairs = exportAll ? ['original','planar','height'] : [sight === 'original' ? 'original' : 'planar','height'];
-  return columns[q].flatMap(k => k === 'OFC_T' ? pairs.flatMap(v => observation[v]) : k === 'AUC' ? [] : [k]);
+  return keys.flatMap(k => k === 'OFC_T' ? pairs.flatMap(v => observation[v]) : k === 'AUC' ? [] : [k]);
 }
 function observed(row) {
   const variant = $('curveMode').value;
