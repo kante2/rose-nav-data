@@ -21,10 +21,11 @@ const scopes = {all:'전체 환경', hb1:'홈빌딩 1 · v38 + v48', hb2:'홈빌
   v48:'v48 · 홈빌딩 1', v49:'v49 · 홈빌딩 2'};
 const titles = {Q1:'수량 추정', Q2:'물체 찾기', Q3:'순차 이동'};
 const tasks = Object.keys(titles);
+const stageKeys = ['Entry','First','Conditional'];
 const columns = {
   Q1:['Acc','MAE','VR','Time','OFC','OFC_T','AUC'],
   Q2:['SR','SPT','AT','OFC','OFC_T','AUC','LocAcc','SPL'],
-  Q3:['SR','SPT','AT','OFC','OFC_T','AUC','Entry','First','Conditional'],
+  Q3:['SR','SPT','AT','OFC','OFC_T','AUC',...stageKeys],
   micro:['SR','SPT','AT'],
 };
 const csvNames = {MAE:'MAE_v',Time:'Time (s)',AT:'AT (s)',OFC:'OFC_original',OFC_T:'OFC(T)',AUC:'AUC_OFC',
@@ -35,7 +36,7 @@ const label = {MAE:'MAE<sub>v</sub>',Time:'Time (s)',AT:'AT (s)',OFC:'기존 OFC
   planar_coverage:'2D OFC(T)',planar_auc:'2D AUC',height_coverage:'높이 OFC(T)',height_auc:'높이 AUC',
   LocAcc:'LocAcc@0.5m',Entry:'방 진입 (s)',First:'1단계 SR',Conditional:'조건부 SR'};
 const groups = {main:['Acc','SR','SR'],
-  time:['Time','AT','AT'],steps:['Entry','First','Conditional']};
+  time:['Time','AT','AT'],steps:stageKeys};
 const observation = {height:['height_coverage','height_auc'],planar:['planar_coverage','planar_auc'],original:['OFC_T','AUC']};
 const precision = k => k === 'MAE' || Object.values(observation).flat().includes(k) ? 2 : 1;
 const steps = ['첫 목표 방 진입', '1단계 성공', '조건부 성공'];
@@ -53,8 +54,8 @@ function scores(q) {
   return rows.map((r,i) => ({...r, ...extra[i], stats:{...r.stats,...extra[i].stats}}));
 }
 function metricKeys(q, exportAll = false) {
-  // Keep VR in the CSV even though the comparison table omits it.
-  const keys = exportAll ? columns[q] : columns[q].filter(k => k !== 'VR');
+  // The stage charts and full CSV retain the auxiliary Q3 metrics.
+  const keys = exportAll ? columns[q] : columns[q].filter(k => k !== 'VR' && !stageKeys.includes(k));
   const pairs = exportAll ? ['original','planar','height'] : [sight === 'original' ? 'original' : 'planar','height'];
   return keys.flatMap(k => k === 'OFC_T' ? pairs.flatMap(v => observation[v]) : k === 'AUC' ? [] : [k]);
 }
@@ -89,7 +90,7 @@ function chart(q, metric, title) {
     return '<div class="barLabel' + (i === ours ? ' ours' : '') + '"><span>' + names[db.policies[i]] +
       '</span><span class="track"><i style="--value:' + bar + '%"></i></span><b>' + fmt(vals[i],digits) + '</b></div>';
   }).join('');
-  const unit = metric === 'Entry' ? 'Time' : (label[metric] || metric);
+  const unit = q === 'Q3' && metric === 'SR' ? '최종 SR' : metric === 'Entry' ? 'Time' : (label[metric] || metric);
   return '<article class="card chartCard"><div class="badgeLine"><span class="tag">' + q + '</span><h3>' + title +
     '</h3><span class="unit">' + unit + arrow(metric) + '</span></div><div class="big"><strong>' + fmt(value,digits) +
     '<small>' + (value == null ? '' : seconds ? '초' : '%') + '</small></strong>' + comparison + '</div>' + bars + '</article>';
@@ -113,11 +114,11 @@ function charts() {
   $('charts').innerHTML = metrics.map((k,i) => stat === 'steps' ?
     chart('Q3', k, steps[i]) : chart(tasks[i], k, titles[tasks[i]])).join('');
   const notes = {
-    main:'Q1은 수량 정답률, Q2와 Q3는 ' + (mode() === 'near' ? '근접' : '엄격') + ' 성공률을 표시합니다.',
+    main:'Q1은 수량 정답률, Q2는 물체 찾기 성공률, Q3는 두 목표에 순서대로 도달한 최종 성공률입니다.',
     coverage:'OFC(T)는 제한 시간 안에 관측 기회가 있었던 목표 물체의 외곽점 비율입니다. ' + eligible + '/' + total + '개 질의에 외곽점이 있습니다.',
     auc:'관측 범위가 일찍 넓어질수록 AUC가 커집니다. 외곽점이 있는 ' + eligible + '개 질의만 반영했습니다.',
     time:'Q1은 미응답을 600초로 포함한 평균 응답 시간, Q2와 Q3는 성공한 시행의 평균 완료 시간입니다.',
-    steps:'방 밖에서 시작한 ' + v.counts.Q3[3] + '개 질의로 진입 시간을 측정합니다. 조건부 성공률은 1단계 통과 후 최종 성공한 비율입니다.'
+    steps:'첫 목표 방 밖에서 출발한 ' + v.counts.Q3[3] + '개 질의로 진입 시간을 측정합니다. 1단계 성공률은 첫 목표에 도달한 비율이고, 조건부 성공률은 그중 두 번째 목표까지 도달한 비율입니다.'
   };
   $('formula').textContent = notes[stat] + ' 증감은 SysNav 대비 차이입니다.' +
     (weight() === 'seed' && db.views[key()].question.omitted ? ' 정책별 시행 수가 다릅니다.' : '');
@@ -132,7 +133,8 @@ function metrics() {
     const values = rows.map(r => r.stats[k]?.[0]).filter(Number.isFinite);
     return lower(k) ? Math.min(...values) : Math.max(...values);
   });
-  const head = ['정책','질의','시행',...cols.map(k => (observation.original.includes(k) ? '원본 ' : '') + (label[k] || k) + arrow(k))];
+  const head = ['정책','질의','시행',...cols.map(k => (observation.original.includes(k) ? '원본 ' : '') +
+    (task === 'Q3' && k === 'SR' ? '최종 SR' : label[k] || k) + arrow(k))];
   const missing = rows.reduce((n,row) => n + (row.planar ?? row.covered) - row.covered, 0);
   $('tableNote').hidden = task === 'micro';
   $('tableNote').textContent = (sight === 'original' ? '기존 R의 2D 값' : '동일 GT의 2D 값') +
@@ -422,6 +424,7 @@ async function init() {
   const tags = Object.keys(db.tags).filter(t => questions.some(q => q.tag === t)).sort();
   const params = new URLSearchParams(location.search);
   if (['main','coverage','auc','time','steps'].includes(params.get('stat'))) stat = params.get('stat');
+  if (stat === 'steps') task = 'Q3';
   if (['height','planar','original'].includes(params.get('sight'))) sight = params.get('sight');
   $('curveMode').value = sight;
   const scope = params.get('scope') || 'all';

@@ -172,7 +172,7 @@
         <button data-stat="coverage" aria-pressed="false">OFC(T)</button>
         <button data-stat="auc" aria-pressed="false">AUC<sub>OFC</sub></button>
         <button data-stat="time" aria-pressed="false">소요 시간</button>
-        <button data-stat="steps" aria-pressed="false">Q3 단계별</button>
+        <button data-stat="steps" aria-pressed="false">Q3 단계별 분석</button>
       </div>
       <button class="textBtn" id="guideBtn"><svg><use href="#guideIcon"/></svg>지표 설명</button>
     </div>
@@ -244,7 +244,7 @@
     <dt>높이를 반영한 관측 기회</dt><dd>2D 방식은 높이 0.35~0.80m의 점을 평면에 투영합니다. 높이 반영 방식은 카메라 높이 0.85m부터 정답 물체의 중심 높이까지 시선을 그립니다. 중간 5cm 격자에 시선 높이와 ±5cm 이내인 점이나 구조 벽이 있으면 차단합니다. 카메라의 수직 시야각은 별도로 검사하지 않습니다. 두 지표는 저장된 경로에서 물체를 볼 기회를 추정하며 실제 영상 속 검출 여부나 보인 면적을 확인하지 않습니다.</dd>
     <dt>2D 비교 기준</dt><dd>동일 GT는 높이 반영 방식과 같은 정답 물체를 사용합니다. HB2 소파의 빨간 베개에 GT 85, 213을 보완했습니다. 기존 R의 2D 점수에서는 ID가 빠진 이 질의를 제외합니다. 전체 경로의 기존 OFC와 성공률은 그대로 유지합니다.</dd>
     <dt>LocAcc@0.5m</dt><dd>Q2에서 600초 안에 처음 제출한 3차원 위치가 정답으로 인정되는 물체의 중심에서 0.5m 이내인 비율입니다. 미응답은 실패로 봅니다.</dd>
-    <dt>단계별 지표</dt><dd>방 진입 시간은 첫 목표 방 밖에서 출발한 질의만 사용하고 미진입은 600초로 처리합니다. 조건부 성공률은 1단계를 통과한 뒤 2단계까지 성공한 비율입니다. 시간은 질의 파싱이 끝난 뒤부터 기록됩니다.</dd>
+    <dt>Q3 최종 SR과 단계별 분석</dt><dd>최종 SR은 두 목표에 순서대로 도달한 비율입니다. 단계별 분석에서는 첫 목표에 도달한 비율과 그중 두 번째 목표까지 도달한 비율을 확인할 수 있습니다. 첫 목표 방 밖에서 출발한 시행만 방 진입 시간을 측정하고 미진입은 600초로 처리합니다. 시간은 질의 파싱이 끝난 뒤부터 기록됩니다.</dd>
   </dl>
 </dialog>
 </body>

@@ -221,6 +221,11 @@ footer{margin-top:20px}footer p{margin-bottom:7px}
 <div class="legend"><span><i class="win"></i>열별 최고 성능</span><span>↑ 높을수록 좋음</span><span>↓ 낮을수록 좋음</span></div>
 </div>
 <div id="scores"></div>
+<details id="stages">
+<summary>Q3 단계별 분석</summary>
+<div id="stage-table"></div>
+<p class="hint" id="stage-note"></p>
+</details>
 <details id="aux"><summary>Q2 + Q3 합산 지표</summary><div id="micro"></div></details>
 <section id="inspect">
 <div class="heading"><h2>질의별 실행 비교</h2><span class="desc">같은 시드의 다섯 정책 비교 · 주행 경로와 관측 범위</span></div>
@@ -265,10 +270,11 @@ const tasks=['Q1','Q2','Q3'];
 const labels={Q1:'수량',Q2:'물체 찾기',Q3:'순차 이동',micro:'Q2 + Q3'};
 const english={Q1:'Numerical',Q2:'Object Finding',Q3:'Instruction Following'};
 const ranges={all:'전체',hb1:'홈빌딩 1',hb2:'홈빌딩 2',base:'기존',added:'신규',v38:'v38',v39:'v39',v48:'v48',v49:'v49'};
+const stageKeys=['Entry','First','Conditional'];
 const columns={
  Q1:['Acc','MAE','VR','Time','OFC','OFC_T','AUC'],
  Q2:['SR','SPT','AT','OFC','OFC_T','AUC','LocAcc','SPL'],
- Q3:['SR','SPT','AT','OFC','OFC_T','AUC','Entry','First','Conditional'],
+ Q3:['SR','SPT','AT','OFC','OFC_T','AUC',...stageKeys],
  micro:['SR','SPT','AT']
 };
 const captions={Acc:'Acc',MAE:'MAE<sub>v</sub>',Time:'Time (s)',SR:'SR',AT:'AT (s)',SPT:'SPT',SPL:'SPL',
@@ -289,8 +295,8 @@ if(withHeight){
  Object.assign(csvNames,{planar_coverage:'OFC(T)_2D_matched_GT',planar_auc:'AUC_OFC_2D_matched_GT',height_coverage:'OFC(T)_height_50mm',height_auc:'AUC_OFC_height_50mm'});
 }
 function keysFor(task,exportAll=false){
- // Keep VR in the CSV even though the comparison table omits it.
- const keys=exportAll?columns[task]:columns[task].filter(k=>k!=='VR');
+ // The stage table and full CSV retain the auxiliary Q3 metrics.
+ const keys=exportAll?columns[task]:columns[task].filter(k=>k!=='VR'&&!stageKeys.includes(k));
  if(!withHeight||task==='micro')return keys;
  const pairs=exportAll?['original','planar','height']:[baseline(),'height'];
  return keys.flatMap(k=>k==='OFC_T'?pairs.flatMap(pairKeys):k==='AUC'?[]:[k]);
@@ -313,9 +319,9 @@ const policy=i=>'<th scope="row">'+swatch(i)+names[i]+(i?'<span class="mcode">N'
 function link(path,title){return '<a href="'+clean(path)+'" target="_blank" rel="noopener">'+title+' ↗</a>';}
 let key,view,entries,questions,cache;
 const comparisonKeys=new Set(['OFC_T','AUC','planar_coverage','planar_auc','height_coverage','height_auc']);
-function groupedColumns(t){
+function groupedColumns(t,keys){
  const groups=[];
- for(const k of keysFor(t)){
+ for(const k of keys){
   let title='기본 성능',type='';
   if(comparisonKeys.has(k)){
    type=metricClass(k);
@@ -338,10 +344,11 @@ function sampleSize(task){
  const {q,n}=entries[task][0];
  return '질의 '+q+'개 · 정책당 '+n+'회';
 }
-function scoreTable(task){
+function scoreTable(task,stageAnalysis=false){
  const wide=task==='wide';
  const parts=wide?tasks:[task];
- const split=!wide&&task!=='micro';
+ const split=!wide&&task!=='micro'&&!stageAnalysis;
+ const displayKeys=t=>stageAnalysis?stageKeys:keysFor(t);
  const showCounts=t=>!split||!sameCounts(t);
  const method='<th scope="col" class="method" rowspan="'+(wide||split?2:1)+'">정책</th>';
  let top='',head='';
@@ -351,23 +358,24 @@ function scoreTable(task){
    if(split)top+='<th class="group" scope="colgroup" colspan="2">표본</th>';
    head+='<th scope="col" data-start="'+t+'" class="group-start">질의 수</th><th scope="col">시행</th>';
   }
-  for(const group of groupedColumns(t)){
+  for(const group of groupedColumns(t,displayKeys(t))){
    if(split)top+='<th class="group '+group.type+'" scope="colgroup" colspan="'+group.keys.length+'">'+group.title+'</th>';
    group.keys.forEach((k,i)=>{
-    const title=split&&withHeight&&comparisonKeys.has(k)?(k.endsWith('auc')||k==='AUC'?'AUC':'OFC(T)'):captions[k];
+    const title=t==='Q3'&&k==='SR'?'최종 SR':
+      split&&withHeight&&comparisonKeys.has(k)?(k.endsWith('auc')||k==='AUC'?'AUC':'OFC(T)'):captions[k];
     head+='<th scope="col" class="'+group.type+(i===0?' group-start':'')+'" title="'+explanations[k]+'">'+title+(lower.has(k)?' ↓':' ↑')+'</th>';
    });
   }
  }
- const title=wide?'과제별 전체 지표':labels[task]+' 정책별 성능';
- let html='<div class="scroll '+(wide?'wide':'')+'" tabindex="0" role="region" aria-label="'+title+'"><table data-task="'+task+'" class="'+(bySeed()?'sd':'')+'"><thead><tr>'+method+(top?top+'</tr><tr>':'')+head+'</tr></thead><tbody>';
- const cells=parts.map(t=>scoreCells(t,showCounts(t)));
+ const title=stageAnalysis?'Q3 단계별 분석':wide?'과제별 전체 지표':labels[task]+' 정책별 성능';
+ let html='<div class="scroll '+(wide?'wide':'')+'" tabindex="0" role="region" aria-label="'+title+'"><table data-task="'+(stageAnalysis?'stages':task)+'" class="'+(bySeed()?'sd':'')+'"><thead><tr>'+method+(top?top+'</tr><tr>':'')+head+'</tr></thead><tbody>';
+ const cells=parts.map(t=>scoreCells(t,showCounts(t),displayKeys(t)));
  names.forEach((_,i)=>{html+='<tr class="'+(i===4?'rose':'')+'">'+policy(i)+cells.map(arr=>arr[i]).join('')+'</tr>';});
  return html+'</tbody></table></div>';
 }
-function scoreCells(task,showCounts){
- const rows=entries[task],cols=keysFor(task);
- const starts=new Set(groupedColumns(task).map(group=>group.keys[0]));
+function scoreCells(task,showCounts,cols){
+ const rows=entries[task];
+ const starts=new Set(groupedColumns(task,cols).map(group=>group.keys[0]));
  const best={};
  for(const k of cols){
    const vals=rows.map(r=>r.stats[k]?.[0]).filter(v=>v!=null);
@@ -397,14 +405,14 @@ function panels(){
  if($('layout').value!=='wide')return tasks.map(panel).join('');
  const cov=tasks.map(t=>t+' '+coverageNote(t)).join('　·　');
  return '<section><div class="heading"><h2>전체 지표</h2></div>'+scoreTable('wide')+
-    '<div class="hint">좌우 스크롤 또는 상단 과제 버튼으로 이동　'+cov+'　·　방 진입 시간 '+view.counts.Q3[3]+'문항</div></section>';
+    '<div class="hint">좌우 스크롤 또는 상단 과제 버튼으로 이동　'+cov+'</div></section>';
 }
 function panel(task){
- const [n,,eligible,away]=view.counts[task];
+ const [n,,eligible]=view.counts[task];
  const notes=[coverageNote(task)];
  if(task==='Q1' && eligible<n && baseline()==='original')notes.push('물체 ID가 없는 문항은 기존 2D 집계에서 제외');
  if(task==='Q2')notes.push('SPL은 최단 경로가 있는 경우만 계산');
- if(task==='Q3')notes.push('방 진입 시간은 방 밖에서 출발한 '+away+'개 질의 기준');
+ if(task==='Q3')notes.push('최종 SR은 두 목표에 순서대로 도달한 비율');
  return '<section id="'+task+'"><div class="heading"><h2><span class="badge">'+task+'</span>'+labels[task]+'<span class="eng">'+english[task]+'</span></h2>'+
    '<span class="desc">'+sampleSize(task)+'<span class="divider">　|　</span><span class="subnote">'+notes.join('　·　')+'</span></span></div>'+scoreTable(task)+'</section>';
 }
@@ -461,6 +469,8 @@ function render(){
      (view.skip?'<span>채점 제외 '+view.skip+'회</span>':'')+(view.omitted?'<span>공통 조건 밖 '+view.omitted+'회</span>':'')+partial+
      (nseeds?'<span class="warning">기존 최대 5시드 · 신규 2시드</span>':'');
  $('scores').innerHTML=panels();
+ $('stage-table').innerHTML=scoreTable('Q3',true);
+ $('stage-note').textContent='첫 목표 방 밖에서 출발한 '+view.counts.Q3[3]+'개 질의로 진입 시간을 측정합니다. 1단계 SR은 첫 목표에 도달한 비율이고, 조건부 SR은 그중 두 번째 목표까지 도달한 비율입니다.';
  $('micro').innerHTML=scoreTable('micro')+'<div class="hint">'+(bySeed()?'각 시드에서 Q2와 Q3 시행을 모은 뒤 계산한 micro 집계':'Q2와 Q3의 각 질의에 동일한 가중치를 부여한 집계')+'</div>';
  $('sources').innerHTML=link('./#data','데이터 다운로드');
  fillQuestions();
