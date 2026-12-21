@@ -2,7 +2,7 @@
 
 **[English guide](./README.md) · [연구 소개](https://kante2.github.io/ROSE_Nav/) · [데이터셋 열기](https://kante2.github.io/rose-nav-data/?lang=ko) · [정책별 성능](https://kante2.github.io/rose-nav-data/?lang=ko#results) · [확장 평가표](https://kante2.github.io/rose-nav-data/evaluation.html?lang=ko)**
 
-ROSE-Nav와 네 가지 비교 정책을 두 실내 시뮬레이션 환경에서 평가했습니다. 연구 소개 페이지의 30개 질의 실험과 구분해 이 페이지는 60개 질의를 사용한 확장 실험을 다룹니다. 수량 추정(Q1), 물체 찾기(Q2), 순차 이동(Q3)에 사용한 영어 질의와 시행별 결과를 내려받을 수 있습니다. 웹페이지에서 같은 질의와 시드로 정책을 바꾸며 주행 경로와 시간별 관측 범위를 비교할 수 있습니다.
+ROSE-Nav와 네 가지 비교 정책을 두 실내 시뮬레이션 환경에서 평가했습니다. 두 환경에서 과제별로 10개씩 총 60개 질의를 평가했습니다. [데이터 버전 26e1f4c](https://github.com/kante2/rose-nav-data/tree/26e1f4cc080b1b39ba095c3cc35d3a5e5c17531f)에 질의별 동일 가중치, 근접 성공 기준, 높이를 반영한 관측 범위를 적용하면 [중간 원고의 표 1](https://kante2.github.io/ROSE_Nav/#results)과 같은 결과를 확인할 수 있습니다. 수량 추정(Q1), 물체 찾기(Q2), 순차 이동(Q3)에 사용한 영어 질의와 시행별 결과를 내려받을 수 있습니다. 웹페이지에서 같은 질의와 시드로 정책을 바꾸며 주행 경로와 시간별 관측 범위를 비교할 수 있습니다.
 
 *ROSE-Nav Data contains English navigation queries, scored trials, performance metrics and replay trajectories for five policies in two simulated homes. These are research experiments on two development environments from the [CMU VLN Challenge](https://www.ai-meets-autonomy.com/cmu-vln-challenge).*
 

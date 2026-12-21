@@ -2,7 +2,7 @@
 
 [Open dataset](https://kante2.github.io/rose-nav-data/?lang=en) · [Policy comparison](https://kante2.github.io/rose-nav-data/?lang=en#results) · [Full results](https://kante2.github.io/rose-nav-data/evaluation.html?lang=en) · [한국어 설명서](./README.ko.md) · [Project](https://kante2.github.io/ROSE_Nav/)
 
-Explore 60 indoor navigation queries across two simulated homes from the [CMU VLN Challenge](https://www.ai-meets-autonomy.com/cmu-vln-challenge). Compare five policies on counting objects (Q1), finding objects (Q2) and following two-step instructions (Q3). Replay routes for the same query and seed to see how each policy explored the scene. The project overview describes an earlier experiment with 30 queries.
+Explore 60 indoor navigation queries across two simulated homes from the [CMU VLN Challenge](https://www.ai-meets-autonomy.com/cmu-vln-challenge). Compare five policies on counting objects (Q1), finding objects (Q2) and following two-step instructions (Q3). Replay routes for the same query and seed to see how each policy explored the scene. The [interim paper’s results](https://kante2.github.io/ROSE_Nav/#results) compare the five policies in each home. To reproduce Table 1, use [revision 26e1f4c](https://github.com/kante2/rose-nav-data/tree/26e1f4cc080b1b39ba095c3cc35d3a5e5c17531f) with equal query weights, Near success and height-aware coverage.
 
 [![Recorded route and results for ROSE-Nav Data](preview.png)](https://kante2.github.io/rose-nav-data/?lang=en)
 
