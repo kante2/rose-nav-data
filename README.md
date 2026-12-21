@@ -16,6 +16,8 @@ Explore 60 indoor navigation queries across two simulated homes from the [CMU VL
 
 All three files are UTF-8 CSVs. Join queries and trials on `question_id`. The 60 queries contain 59 distinct English prompts because a prompt evaluated in two homes counts separately in each. Blank fields indicate missing or inapplicable values. Zero is a valid score. Switching the interface language preserves the original queries and data.
 
+For reproducible comparisons, record the [dataset commit](https://github.com/kante2/rose-nav-data/commits/main/) used for your download. Each [project revision](https://github.com/kante2/ROSE_Nav) pins its dataset commit in the `rose-nav-data` submodule. The project site can briefly show the previous release while it syncs.
+
 ## Evaluation set
 
 | Home | Versions | Q1 | Q2 | Q3 | Queries | Scored trials | Matched trials |
