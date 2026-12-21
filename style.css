@@ -45,7 +45,7 @@ h1 span{color:var(--accent)}
 .button.rose:hover{background:#ff819d}
 .button.secondary{border:1px solid #474854;gap:9px}
 .secondary svg{width:14px}
-.stage{align-self:stretch;position:relative;display:grid;grid-template-rows:40px 1fr 62px;padding:25px 0 22px;min-height:492px;isolation:isolate}
+.stage{min-width:0;grid-template-columns:minmax(0,1fr);align-self:stretch;position:relative;display:grid;grid-template-rows:40px 1fr 62px;padding:25px 0 22px;min-height:492px;isolation:isolate}
 .stage::before{content:"";position:absolute;inset:-12% -30% -8% -23%;z-index:-2;background:radial-gradient(ellipse closest-side,#272941 0%,#191a2c 66%,transparent 100%)}
 .stage::after{content:"";position:absolute;z-index:-1;inset:0 -30% 0 -24%;background-image:radial-gradient(circle,#a0a2bb28 .9px,transparent 1.2px);background-size:20px 20px;mask-image:radial-gradient(ellipse closest-side,#000 35%,transparent 100%)}
 .stageTop{gap:8px;position:relative;z-index:2}
@@ -61,7 +61,7 @@ h1 span{color:var(--accent)}
 #route{cursor:grab;touch-action:pan-y}#route:active{cursor:grabbing}
 .zoom{position:absolute;right:6%;top:42%;display:grid;gap:5px}
 #mapState{position:absolute;top:47%;left:50%;transform:translate(-50%,-50%);color:#b6bbd3;background:#1d1f34e6;padding:8px 16px;border-radius:8px;font-size:13px;pointer-events:none}
-.stageBottom{align-self:end;position:relative}
+.stageBottom{min-width:0;align-self:end;position:relative}
 .runMeta{gap:13px;font-size:12px;line-height:1.4;margin-bottom:10px}
 .runMeta b{display:flex;gap:8px;align-items:center}
 .runMeta b::before{content:"";display:block;width:8px;height:8px;border-radius:50%;background:var(--accent);box-shadow:0 0 8px #fe4c7760}
@@ -300,4 +300,68 @@ h1{font-size:clamp(42px,4.7vw,76px);white-space:nowrap;letter-spacing:-.065em}
 @media(max-width:380px){
   .brand{font-size:16px;gap:4px}.brand img{width:23px;height:23px}
   .actions{gap:3px}.lead{font-size:12.7px}nav.open{gap:11px}
+}
+
+.language{display:inline-flex;align-items:center;gap:2px;flex:none;background:#1d1e2d;border:1px solid #464959;border-radius:9px;padding:3px}
+.language button{display:flex;align-items:center;justify-content:center;border:0;min-height:28px;padding:0 10px;background:none;color:#c6c9d7;border-radius:6px;font-size:12px;font-weight:650;white-space:nowrap;line-height:1.2}
+.language button:hover{color:#fff;background:#34364a}
+.language button[aria-pressed=true]{color:#fff;background:#42455c;box-shadow:0 1px 3px #0002}
+.language button:focus-visible{outline:2px solid #ff96ae;outline-offset:1px}
+@media(max-width:700px){.language button{min-height:29px;padding:0 8px;font-size:11.5px}}
+
+/* Language control and longer labels on narrow screens. */
+.actions{gap:12px}
+html:lang(en) .lead{letter-spacing:-.018em}
+@media(min-width:761px) and (max-width:1050px){.stage:not(.expanded):not(:fullscreen) .viewport{margin-left:-5%}}
+html:lang(en) .badgeLine{flex-wrap:wrap;row-gap:5px}
+html:lang(en) .badgeLine h3{font-size:clamp(14px,1.2vw,17px)}
+html:lang(en) .badgeLine .unit{margin-left:auto}
+html:lang(en) #buildings thead th{white-space:normal}
+html:lang(en) .heroGrid .button{padding-inline:15px}
+html:lang(en) .file small{line-height:1.45}
+html:lang(en) #replay .method{grid-template-columns:1.35fr .9fr 1.22fr auto 16px}
+@media(min-width:761px) and (max-width:1050px){
+  .actions{gap:7px}nav{gap:18px}nav a{font-size:13px}.outline{padding-inline:9px;gap:5px}
+  .language button{padding-inline:7px}
+  html:lang(en) .heroGrid .button{padding-inline:9px;gap:5px;font-size:13px}
+  html:lang(en) #buildings thead th{padding-inline:9px}
+}
+@media(min-width:761px) and (max-width:875px){
+  #openR span{display:none}#openR{padding:8px}
+  .actions{gap:5px}nav{gap:14px}
+  html:lang(en) .totals div{padding-inline:11px}
+  html:lang(en) .totals span{font-size:11.5px}
+}
+@media(max-width:760px){
+  .actions{gap:7px}
+  html:lang(en) .tabs{gap:14px}
+  html:lang(en) .switchLine .textBtn{margin-left:auto}
+  html:lang(en) .sightBar .chic button{padding-inline:7px;font-size:11px}
+  html:lang(en) .heroGrid .button{font-size:13px;gap:6px}
+  html:lang(en) .totals div{padding-inline:15px}
+  html:lang(en) .curveCard .between{flex-wrap:wrap}
+  html:lang(en) #replay .method{grid-template-columns:1.25fr .9fr 1.18fr auto 13px}
+  html:lang(en) .footerBrand{font-size:14px}
+}
+@media(max-width:490px){
+  #openR span{display:none}#openR{padding:8px}
+  .actions{gap:5px}
+  .runMeta{flex-wrap:wrap;row-gap:3px}
+  html:lang(en) #buildings tbody th{white-space:normal}
+  html:lang(en) #replay .method{padding-inline:8px;gap:3px}
+  html:lang(en) .button{padding-inline:11px}
+  html:lang(en) .big{flex-wrap:wrap}
+}
+@media(max-width:375px){
+  .brand{font-size:15px}.brand img{width:20px;height:20px}
+  .stage{grid-template-rows:38px 1fr 78px}.runMeta span{font-size:11px}.runMeta{column-gap:6px}
+  .runMeta a{flex-shrink:0}.timebar{gap:7px}
+  .language button{padding:0 6px}
+  #openR{padding:7px}#menuButton{width:27px}
+  .actions{gap:4px}
+  html:lang(en) .heroGrid .button{padding-inline:10px}
+  html:lang(en) .totals div{padding-inline:11px}
+  html:lang(en) .tabs{gap:10px}
+  html:lang(en) .method svg{display:none}
+  html:lang(en) #replay .method{grid-template-columns:1.2fr .85fr 1.15fr auto}
 }

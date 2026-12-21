@@ -1,27 +1,29 @@
 <!DOCTYPE html>
-<html lang="ko">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#101119">
-<title>ROSE-Nav Data · 실내 언어 탐사 평가 데이터셋</title>
-<meta name="description" content="ROSE-Nav와 네 가지 비교 정책을 두 홈빌딩에서 평가한 데이터셋입니다. 수량 추정, 물체 찾기, 순차 이동 질의와 시행별 결과를 CSV로 받고 주행 경로를 재생할 수 있습니다.">
+<title data-ko="ROSE-Nav Data · 실내 언어 탐사 평가 데이터셋">ROSE-Nav Data · Indoor Vision-Language Navigation Dataset</title>
+<meta name="description" content="Explore indoor navigation in two simulated homes. Compare ROSE-Nav with four other policies, replay recorded routes and download queries, trial results and metrics." data-ko-content="ROSE-Nav와 네 가지 비교 정책을 두 홈빌딩에서 평가한 데이터셋입니다. 수량 추정, 물체 찾기, 순차 이동 질의와 시행별 결과를 CSV로 받고 주행 경로를 재생할 수 있습니다.">
 <link rel="canonical" href="https://kante2.github.io/rose-nav-data/">
 <meta name="twitter:card" content="summary_large_image">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="ROSE-Nav Data">
-<meta property="og:locale" content="ko_KR">
-<meta property="og:title" content="ROSE-Nav Data · 실내 언어 탐사 평가 데이터셋">
-<meta property="og:description" content="두 홈빌딩의 평가 질의 60개와 다섯 정책의 채점 결과 1,090회를 담았습니다. 수량 추정, 물체 찾기, 순차 이동 과제의 CSV와 주행 경로를 제공합니다.">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="ko_KR">
+<meta property="og:title" content="ROSE-Nav Data · Indoor Vision-Language Navigation Dataset">
+<meta property="og:description" content="Explore 60 queries and 1,090 scored trials from five navigation policies in two simulated homes. Download the data, compare results and replay routes.">
 <meta property="og:url" content="https://kante2.github.io/rose-nav-data/">
 <meta property="og:image" content="https://kante2.github.io/rose-nav-data/preview.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="ROSE-Nav Data 실내 지도와 주행 경로">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Dataset","@id":"https://kante2.github.io/rose-nav-data/#dataset","url":"https://kante2.github.io/rose-nav-data/","name":"ROSE-Nav Data · 실내 언어 탐사 평가 데이터셋","alternateName":"ROSE-Nav Data — Indoor Vision-Language Navigation Evaluation Dataset","description":"두 홈빌딩의 평가 질의 60개와 다섯 정책의 채점 결과 1,090회를 담았습니다. 수량 추정, 물체 찾기, 순차 이동 과제의 CSV와 주행 경로를 제공합니다.","dateModified":"2026-12-21","inLanguage":["ko","en"],"keywords":["ROSE-Nav","vision-language navigation","indoor navigation","object finding","numerical reasoning","instruction following"],"creator":{"@type":"Person","name":"kante2","url":"https://github.com/kante2"},"measurementTechnique":"두 시뮬레이션 환경에서 시드와 질의별로 탐사 정책을 비교한 오프라인 평가","variableMeasured":["Accuracy","Success Rate","LocAcc@0.5m","OFC(T)","AUC_OFC","SPL","Height-aware OFC(T)","Height-aware AUC_OFC"],"isAccessibleForFree":true,"distribution":[{"@type":"DataDownload","name":"평가 질의","encodingFormat":"text/csv","contentSize":"6096 bytes","contentUrl":"https://kante2.github.io/rose-nav-data/data/questions.csv"},{"@type":"DataDownload","name":"시행별 결과","encodingFormat":"text/csv","contentSize":"206480 bytes","contentUrl":"https://kante2.github.io/rose-nav-data/data/trials.csv"},{"@type":"DataDownload","name":"정책별 지표","encodingFormat":"text/csv","contentSize":"301125 bytes","contentUrl":"https://kante2.github.io/rose-nav-data/data/metrics.csv"}]}</script>
+<meta property="og:image:alt" content="ROSE-Nav Data with a recorded route through a simulated home">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Dataset","@id":"https://kante2.github.io/rose-nav-data/#dataset","url":"https://kante2.github.io/rose-nav-data/","name":"ROSE-Nav Data · Indoor Vision-Language Navigation Dataset","alternateName":"ROSE-Nav Data · 실내 언어 탐사 평가 데이터셋","description":"Explore 60 queries and 1,090 scored trials from five navigation policies in two simulated homes. Download the data, compare results and replay routes.","dateModified":"2026-12-21","inLanguage":["en","ko"],"keywords":["ROSE-Nav","vision-language navigation","indoor navigation","object finding","numerical reasoning","instruction following"],"creator":{"@type":"Person","name":"kante2","url":"https://github.com/kante2"},"measurementTechnique":"Offline evaluation by policy, query and seed in two simulated homes","variableMeasured":["Accuracy","Success Rate","LocAcc@0.5m","OFC(T)","AUC_OFC","SPL","Height-aware OFC(T)","Height-aware AUC_OFC"],"isAccessibleForFree":true,"distribution":[{"@type":"DataDownload","name":"Queries","encodingFormat":"text/csv","contentSize":"6096 bytes","contentUrl":"https://kante2.github.io/rose-nav-data/data/questions.csv"},{"@type":"DataDownload","name":"Trial results","encodingFormat":"text/csv","contentSize":"206480 bytes","contentUrl":"https://kante2.github.io/rose-nav-data/data/trials.csv"},{"@type":"DataDownload","name":"Policy metrics","encodingFormat":"text/csv","contentSize":"301125 bytes","contentUrl":"https://kante2.github.io/rose-nav-data/data/metrics.csv"}]}</script>
 <link rel="icon" type="image/svg+xml" href="./logo.svg">
-<link rel="stylesheet" href="./style.css">
-<script type="module" src="./app.js"></script>
+<link rel="stylesheet" href="./style.css?v=2">
+<script src="./language.js"></script>
+<script type="module" src="./app.js?v=2"></script>
 </head>
 <body>
 <svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" class="symbols"><defs>
@@ -48,16 +50,20 @@
 <header>
   <div class="wrap head">
     <a class="brand" href="#home"><img src="logo.svg" alt="" width="32" height="32">ROSE-Nav Data</a>
-    <nav id="nav" aria-label="페이지 이동">
-      <a href="#home" aria-current="location">개요</a>
-      <a href="#data">데이터</a>
-      <a href="#results">성능 비교</a>
-      <a href="#replay">주행 재생</a>
-      <a href="#queries">질의 탐색</a>
+    <nav id="nav" aria-label="Main navigation" data-ko-aria-label="페이지 이동">
+      <a href="#home" aria-current="location" data-ko="개요">Overview</a>
+      <a href="#data" data-ko="데이터">Data</a>
+      <a href="#results" data-ko="성능 비교">Results</a>
+      <a href="#replay" data-ko="주행 재생">Replay</a>
+      <a href="#queries" data-ko="질의 탐색">Queries</a>
     </nav>
     <div class="actions">
-      <a class="outline" id="openR" target="_blank" rel="noopener" href="./evaluation.html#all">확장 평가표<svg><use href="#external"/></svg></a>
-      <button id="menuButton" class="iconBtn" aria-controls="nav" aria-expanded="false" aria-label="메뉴 열기"><svg><use href="#menu"/></svg></button>
+      <div class="language" role="group" aria-label="Language" data-ko-aria-label="언어 선택">
+        <button type="button" data-lang="en" lang="en" aria-label="English" aria-pressed="true">EN</button>
+        <button type="button" data-lang="ko" lang="ko" aria-pressed="false">한국어</button>
+      </div>
+      <a class="outline" id="openR" aria-label="Full results" data-ko-aria-label="확장 평가표" target="_blank" rel="noopener" href="./evaluation.html#all" title="Full results" data-ko-title="확장 평가표"><span data-ko="확장 평가표">Full results</span><svg><use href="#external"/></svg></a>
+      <button id="menuButton" class="iconBtn" aria-controls="nav" aria-expanded="false" aria-label="Open menu" data-ko-aria-label="메뉴 열기"><svg><use href="#menu"/></svg></button>
     </div>
   </div>
 </header>
@@ -67,44 +73,44 @@
       <div class="intro">
         <div class="kicker"><i></i> VISION-LANGUAGE NAVIGATION</div>
         <h1>ROSE-Nav <span>Data</span></h1>
-        <p class="lead">두 홈빌딩에서 수집한 실내 탐사 평가 데이터셋<br>언어 지시별 주행 경로와 정책별 성능을 비교하세요.</p>
-        <div class="totals" aria-label="전체 공통 평가 기준">
-          <div><b id="totalQuestions">60</b><span>평가 질의</span></div>
-          <div><b id="totalRuns">1,075</b><span>공통 시행</span></div>
-          <div><b id="totalMethods">5</b><span>비교 정책</span></div>
+        <p class="lead"><span data-ko="두 홈빌딩에서 수집한 실내 탐사 평가 데이터셋">Explore routes through two simulated homes.</span><br><span data-ko="언어 지시별 주행 경로와 정책별 성능을 비교하세요.">Compare five policies on the same queries.</span></p>
+        <div class="totals" aria-label="Matched evaluation set" data-ko-aria-label="전체 공통 평가 기준">
+          <div><b id="totalQuestions">60</b><span data-ko="평가 질의">Queries</span></div>
+          <div><b id="totalRuns">1,075</b><span data-ko="공통 시행">Matched trials</span></div>
+          <div><b id="totalMethods">5</b><span data-ko="비교 정책">Policies</span></div>
         </div>
         <div class="primaryLinks">
-          <a class="button rose" href="#data"><svg><use href="#save"/></svg>데이터 받기</a>
-          <a class="button secondary" href="#results">성능 비교<svg><use href="#right"/></svg></a>
+          <a class="button rose" href="#data" data-ko="데이터 받기"><svg><use href="#save"/></svg>Get data</a>
+          <a class="button secondary" href="#results" data-ko="성능 비교">Compare results<svg><use href="#right"/></svg></a>
         </div>
       </div>
       <div id="stage" class="stage">
         <div class="stageTop">
-          <div class="maps" role="group" aria-label="주행 지도 선택">
+          <div class="maps" role="group" aria-label="Select a map" data-ko-aria-label="주행 지도 선택">
             <button data-house="1" aria-pressed="true">Home Building 1</button>
             <button data-house="2" aria-pressed="false">Home Building 2</button>
           </div>
           <div class="stageIcons">
-            <button class="iconBtn" id="resetCam" aria-label="시점 초기화" title="시점 초기화"><svg><use href="#reset"/></svg></button>
-            <button class="iconBtn" id="fullCam" aria-label="지도 전체 화면" title="전체 화면 전환"><svg><use href="#expand"/></svg></button>
+            <button class="iconBtn" id="resetCam" aria-label="Reset view" data-ko-aria-label="시점 초기화" title="Reset view" data-ko-title="시점 초기화"><svg><use href="#reset"/></svg></button>
+            <button class="iconBtn" id="fullCam" aria-label="Full-screen map" data-ko-aria-label="지도 전체 화면" title="Toggle full screen" data-ko-title="전체 화면 전환"><svg><use href="#expand"/></svg></button>
           </div>
         </div>
         <div class="viewport" id="viewport">
           <canvas id="cloud" aria-hidden="true"></canvas>
-          <canvas id="route" tabindex="0" role="img" aria-label="실내 지도와 기록된 주행 경로. 드래그 또는 방향키로 회전, 더하기와 빼기 키로 확대 및 축소"></canvas>
-          <div id="mapState" role="status">지도 불러오는 중</div>
+          <canvas id="route" tabindex="0" role="img" aria-label="Indoor map and recorded route. Drag or use the arrow keys to rotate. Press plus or minus to zoom." data-ko-aria-label="실내 지도와 기록된 주행 경로. 드래그 또는 방향키로 회전, 더하기와 빼기 키로 확대 및 축소"></canvas>
+          <div id="mapState" role="status" data-ko="지도 불러오는 중">Loading map</div>
           <div class="zoom">
-            <button class="iconBtn" id="zoomIn" aria-label="지도 확대" title="확대"><svg><use href="#plus"/></svg></button>
-            <button class="iconBtn" id="zoomOut" aria-label="지도 축소" title="축소"><svg><use href="#minus"/></svg></button>
+            <button class="iconBtn" id="zoomIn" aria-label="Zoom in on the map" data-ko-aria-label="지도 확대" title="Zoom in" data-ko-title="확대"><svg><use href="#plus"/></svg></button>
+            <button class="iconBtn" id="zoomOut" aria-label="Zoom out on the map" data-ko-aria-label="지도 축소" title="Zoom out" data-ko-title="축소"><svg><use href="#minus"/></svg></button>
           </div>
         </div>
         <div class="stageBottom">
-          <div class="runMeta"><b id="sceneLabel">ROSE-Nav R2</b><span id="sceneTag"></span><a href="#replay" id="editRun">실행 선택<svg><use href="#chev"/></svg></a></div>
+          <div class="runMeta"><b id="sceneLabel">ROSE-Nav R2</b><span id="sceneTag"></span><a href="#replay" id="editRun" data-ko="실행 선택">Select trial<svg><use href="#chev"/></svg></a></div>
           <div class="timebar">
-            <button class="iconBtn" id="playBtn" aria-label="경로 재생" title="경로 재생"><svg><use href="#play"/></svg></button>
-            <input type="range" id="progress" step="0.1" min="0" max="100" value="100" aria-label="재생 시각">
+            <button class="iconBtn" id="playBtn" aria-label="Play route" data-ko-aria-label="경로 재생" title="Play route" data-ko-title="경로 재생"><svg><use href="#play"/></svg></button>
+            <input type="range" id="progress" step="0.1" min="0" max="100" value="100" aria-label="Replay time" data-ko-aria-label="재생 시각">
             <span class="time"><b id="elapsed">00:00</b> / <span id="duration">00:00</span></span>
-            <button class="speed" id="speed" aria-label="배속 변경">8×</button>
+            <button class="speed" id="speed" aria-label="Change playback speed" data-ko-aria-label="배속 변경">8×</button>
           </div>
         </div>
       </div>
@@ -113,36 +119,36 @@
   <div id="failure" role="alert" hidden></div>
   <section class="wrap block" id="data">
     <div class="heading">
-      <h2>데이터 다운로드</h2>
-      <a href="https://github.com/kante2/rose-nav-data#readme" class="deep" target="_blank" rel="noopener">데이터 설명서<svg><use href="#external"/></svg></a>
+      <h2 data-ko="데이터 다운로드">Download data</h2>
+      <a href="https://github.com/kante2/rose-nav-data#readme" data-ko-href="https://github.com/kante2/rose-nav-data/blob/main/README.ko.md" class="deep" id="datasetGuide" target="_blank" rel="noopener" data-ko="데이터 설명서">Dataset guide<svg><use href="#external"/></svg></a>
     </div>
     <div class="files">
       <a class="file card" href="./data/questions.csv" download>
         <svg class="fileIcon"><use href="#file"/></svg>
-        <span><b>평가 질의</b><small id="questionFile">환경별 영어 질의 · CSV</small></span>
+        <span><b data-ko="평가 질의">Queries</b><small id="questionFile" data-ko="환경별 영어 질의 · CSV">English queries by home · CSV</small></span>
         <svg><use href="#save"/></svg>
       </a>
       <a class="file card" href="./data/trials.csv" download>
         <svg class="fileIcon"><use href="#rows"/></svg>
-        <span><b>시행별 결과</b><small id="trialFile">정책과 시드별 채점 결과 · CSV</small></span>
+        <span><b data-ko="시행별 결과">Trial results</b><small id="trialFile" data-ko="정책과 시드별 채점 결과 · CSV">Scores by policy and seed · CSV</small></span>
         <svg><use href="#save"/></svg>
       </a>
       <a class="file card" href="./data/metrics.csv" download>
         <svg class="fileIcon"><use href="#bars"/></svg>
-        <span><b>정책별 지표</b><small id="metricFile">근접과 엄격 기준 · CSV</small></span>
+        <span><b data-ko="정책별 지표">Policy metrics</b><small id="metricFile" data-ko="근접과 엄격 기준 · CSV">Near and strict criteria · CSV</small></span>
         <svg><use href="#save"/></svg>
       </a>
     </div>
     <div id="buildings">
-      <h3>홈빌딩별 질의 수</h3>
+      <h3 data-ko="홈빌딩별 질의 수">Queries by home</h3>
       <div class="tableWrap">
-        <table aria-label="홈빌딩별 과제별 질의 수">
+        <table aria-label="Query counts by home and task" data-ko-aria-label="홈빌딩별 과제별 질의 수">
           <thead><tr>
-            <th scope="col">환경 <span>· 버전</span></th>
-            <th scope="col">Q1 <span>수량 추정</span></th>
-            <th scope="col">Q2 <span>물체 찾기</span></th>
-            <th scope="col">Q3 <span>순차 이동</span></th>
-            <th scope="col">합계</th>
+            <th scope="col" data-ko="환경">Home <span data-ko="· 버전">· Versions</span></th>
+            <th scope="col">Q1 <span data-ko="수량 추정">Numerical</span></th>
+            <th scope="col">Q2 <span data-ko="물체 찾기">Object finding</span></th>
+            <th scope="col">Q3 <span data-ko="순차 이동">Instruction following</span></th>
+            <th scope="col" data-ko="합계">Total</th>
           </tr></thead>
           <tbody id="buildingRows"></tbody>
           <tfoot id="buildingTotal"></tfoot>
@@ -150,102 +156,102 @@
       </div>
     </div>
     <details class="dataInfo">
-      <summary><span id="dataSummary">데이터 구성과 집계 방식</span><svg><use href="#down"/></svg></summary>
+      <summary><span id="dataSummary" data-ko="데이터 구성과 집계 방식">Dataset and aggregation</span><svg><use href="#down"/></svg></summary>
       <div id="breakdown" class="tableWrap"></div>
-      <p>같은 문장도 환경이 다르면 별도 질의로 셉니다. 개별 버전은 시드 평균을 사용하고, 통합 비교는 다섯 정책이 모두 평가된 환경·질의·시드 조합만 골라 질의별 가중치를 동일하게 적용합니다.</p>
-      <p>기존 질의는 시드 0~4, 신규 질의는 시드 3·4로 평가했습니다. 신규 질의는 ROSE-Nav 예비 실험으로 선별했으므로 기존 질의와 구분해 해석하세요. 실험은 CMU VLN Challenge 2026의 두 시뮬레이션 환경에서 진행했습니다.</p>
-      <p>Q2는 두 환경 모두 기존 6개와 신규 4개로 구성했습니다. 결과 확인 후 v39의 Q2에서 평균 완료 시간이 가장 짧았던 질의 1개를 다섯 정책의 모든 시드에서 제외했습니다.</p>
+      <p data-ko="같은 문장도 환경이 다르면 별도 질의로 셉니다. 개별 버전은 시드 평균을 사용하고, 통합 비교는 다섯 정책이 모두 평가된 환경·질의·시드 조합만 골라 질의별 가중치를 동일하게 적용합니다.">We count identical instructions in different homes as separate queries. Each version reports means across seeds. Combined comparisons give each query equal weight and include only home, query and seed combinations scored for all five policies.</p>
+      <p data-ko="기존 질의는 시드 0~4, 신규 질의는 시드 3·4로 평가했습니다. 신규 질의는 ROSE-Nav 예비 실험으로 선별했으므로 기존 질의와 구분해 해석하세요. 실험은 CMU VLN Challenge 2026의 두 시뮬레이션 환경에서 진행했습니다.">We evaluated the original queries on seeds 0–4 and the added queries on seeds 3 and 4. We selected the added queries in pilot runs with ROSE-Nav, so interpret the two sets separately. Both homes are simulated environments from the CMU VLN Challenge 2026.</p>
+      <p data-ko="Q2는 두 환경 모두 기존 6개와 신규 4개로 구성했습니다. 결과 확인 후 v39의 Q2에서 평균 완료 시간이 가장 짧았던 질의 1개를 다섯 정책의 모든 시드에서 제외했습니다.">Each home has six original and four added Q2 queries. After reviewing results, we excluded the v39 Q2 query with the shortest mean completion time across all policies and seeds.</p>
     </details>
   </section>
   <section class="wrap block" id="results">
     <div class="heading">
-      <div><h2>정책별 성능</h2><p id="cohort" class="meta"></p></div>
+      <div><h2 data-ko="정책별 성능">Policy comparison</h2><p id="cohort" class="meta"></p></div>
       <div class="toolbar">
-        <label class="select"><select id="scope" aria-label="평가 범위"></select><svg><use href="#down"/></svg></label>
-        <label class="select"><select id="criterion" aria-label="성공 기준"><option value="near">근접 SR</option><option value="strict">엄격 SR</option></select><svg><use href="#down"/></svg></label>
-        <button type="button" class="soft" id="export" title="현재 범위의 전체 지표 CSV 다운로드"><svg><use href="#save"/></svg>CSV</button>
+        <label class="select"><select id="scope" aria-label="Scope" data-ko-aria-label="평가 범위"></select><svg><use href="#down"/></svg></label>
+        <label class="select"><select id="criterion" aria-label="Success criterion" data-ko-aria-label="성공 기준"><option value="near" data-ko="근접 SR">Near SR</option><option value="strict" data-ko="엄격 SR">Strict SR</option></select><svg><use href="#down"/></svg></label>
+        <button type="button" class="soft" id="export" title="Download all metrics for this selection as CSV" data-ko-title="현재 범위의 전체 지표 CSV 다운로드"><svg><use href="#save"/></svg>CSV</button>
       </div>
     </div>
     <div class="switchLine">
-      <div class="tabs" role="group" aria-label="지표 선택">
-        <button data-stat="main" aria-pressed="true">과제 성공률</button>
+      <div class="tabs" role="group" aria-label="Select a metric" data-ko-aria-label="지표 선택">
+        <button data-stat="main" aria-pressed="true" data-ko="과제 성공률">Task success</button>
         <button data-stat="coverage" aria-pressed="false">OFC(T)</button>
         <button data-stat="auc" aria-pressed="false">AUC<sub>OFC</sub></button>
-        <button data-stat="time" aria-pressed="false">소요 시간</button>
-        <button data-stat="steps" aria-pressed="false">Q3 단계별 분석</button>
+        <button data-stat="time" aria-pressed="false" data-ko="소요 시간">Time</button>
+        <button data-stat="steps" aria-pressed="false" data-ko="Q3 단계별 분석">Q3 stages</button>
       </div>
-      <button class="textBtn" id="guideBtn"><svg><use href="#guideIcon"/></svg>지표 설명</button>
+      <button class="textBtn" id="guideBtn" data-ko="지표 설명"><svg><use href="#guideIcon"/></svg>Metric guide</button>
     </div>
     <div class="between sightBar" id="sightBar" hidden>
-      <div class="chic" role="group" aria-label="그래프의 관측 기준">
-        <button data-sight="height" aria-pressed="true">높이 반영</button>
-        <button data-sight="planar" aria-pressed="false">2D · 동일 GT</button>
-        <button data-sight="original" aria-pressed="false">2D · 기존 R</button>
+      <div class="chic" role="group" aria-label="Visibility model for the charts" data-ko-aria-label="그래프의 관측 기준">
+        <button data-sight="height" aria-pressed="true" data-ko="높이 반영">Height-aware</button>
+        <button data-sight="planar" aria-pressed="false" data-ko="2D · 동일 GT">2D · Matched GT</button>
+        <button data-sight="original" aria-pressed="false" data-ko="2D · 기존 R">2D · Original GT</button>
       </div>
       <span id="sightNote" class="fine"></span>
     </div>
     <div class="chartGrid" id="charts"></div>
     <p class="fine" id="formula"></p>
-    <div class="tableHead"><h3>세부 평가 지표</h3><div id="taskTabs" class="chic">
+    <div class="tableHead"><h3 data-ko="세부 평가 지표">Detailed metrics</h3><div id="taskTabs" class="chic">
       <button data-task="Q1" aria-pressed="false">Q1</button>
       <button data-task="Q2" aria-pressed="true">Q2</button>
       <button data-task="Q3" aria-pressed="false">Q3</button>
       <button data-task="micro" aria-pressed="false">Q2 + Q3</button></div></div>
     <p class="fine" id="tableNote"></p>
-    <div class="tableWrap" id="metrics" tabindex="0" aria-label="정책별 세부 평가 지표"></div>
-    <div class="under"><span class="fine" id="legend"></span><a class="deep" id="report" href="./evaluation.html#all" target="_blank" rel="noopener">확장 평가표 열기<svg><use href="#external"/></svg></a></div>
+    <div class="tableWrap" id="metrics" tabindex="0" aria-label="Detailed metrics by policy" data-ko-aria-label="정책별 세부 평가 지표"></div>
+    <div class="under"><span class="fine" id="legend"></span><a class="deep" id="report" href="./evaluation.html#all" target="_blank" rel="noopener" data-ko="확장 평가표 열기">Open full results<svg><use href="#external"/></svg></a></div>
   </section>
   <section id="replay" class="band"><div class="wrap block">
-    <div class="heading"><div><h2>주행 재생</h2><p class="meta">같은 질의와 시드에서 정책별 경로와 관측 시점을 확인할 수 있어요.</p></div>
+    <div class="heading"><div><h2 data-ko="주행 재생">Replay</h2><p class="meta" data-ko="같은 질의와 시드에서 정책별 경로와 관측 시점을 확인할 수 있어요.">Compare routes and observation times across policies for the same query and seed.</p></div>
     <div class="toolbar">
-      <label class="select"><select id="version" aria-label="재생 버전"></select><svg><use href="#down"/></svg></label>
-      <label class="select"><select id="runTask" aria-label="재생 과제"><option>Q1</option><option>Q2</option><option selected>Q3</option></select><svg><use href="#down"/></svg></label>
-      <label class="select"><select id="seed" aria-label="재생 시드"></select><svg><use href="#down"/></svg></label>
+      <label class="select"><select id="version" aria-label="Replay version" data-ko-aria-label="재생 버전"></select><svg><use href="#down"/></svg></label>
+      <label class="select"><select id="runTask" aria-label="Replay task" data-ko-aria-label="재생 과제"><option>Q1</option><option>Q2</option><option selected>Q3</option></select><svg><use href="#down"/></svg></label>
+      <label class="select"><select id="seed" aria-label="Replay seed" data-ko-aria-label="재생 시드"></select><svg><use href="#down"/></svg></label>
     </div></div>
-    <label class="select questionSelect"><span lang="en" id="queryText" aria-hidden="true"></span><select id="runQuery" aria-label="재생 질의"></select><svg><use href="#down"/></svg></label>
+    <label class="select questionSelect"><span lang="en" id="queryText" aria-hidden="true"></span><select id="runQuery" lang="en" aria-label="Replay query" data-ko-aria-label="재생 질의"></select><svg><use href="#down"/></svg></label>
     <div class="replayGrid">
-      <div class="policyTable"><div id="policies" aria-label="재생 정책"></div><p class="fine" id="runDetails" aria-live="polite"></p></div>
+      <div class="policyTable"><div id="policies" aria-label="Replay policy" data-ko-aria-label="재생 정책"></div><p class="fine" id="runDetails" aria-live="polite"></p></div>
       <div class="card curveCard">
-        <div class="between"><h3>시간별 OFC</h3>
-          <label class="select" id="curveControl"><select id="curveMode" aria-label="시간별 OFC의 관측 기준">
-            <option value="height">높이 반영</option>
-            <option value="planar">2D · 동일 GT</option>
-            <option value="original">2D · 기존 R</option>
+        <div class="between"><h3 data-ko="시간별 OFC">OFC over time</h3>
+          <label class="select" id="curveControl"><select id="curveMode" aria-label="Visibility model for OFC over time" data-ko-aria-label="시간별 OFC의 관측 기준">
+            <option value="height" data-ko="높이 반영">Height-aware</option>
+            <option value="planar" data-ko="2D · 동일 GT">2D · Matched GT</option>
+            <option value="original" data-ko="2D · 기존 R">2D · Original GT</option>
           </select><svg><use href="#down"/></svg></label>
           <span class="pill" id="runBadge"></span></div>
         <div id="curve"></div>
-        <div class="between detailFoot"><span class="fine" id="coverageNote"></span><a id="rawRun" class="deep" target="_blank" rel="noopener">경로 CSV<svg><use href="#save"/></svg></a></div>
+        <div class="between detailFoot"><span class="fine" id="coverageNote"></span><a id="rawRun" class="deep" target="_blank" rel="noopener" data-ko="경로 CSV">Route CSV<svg><use href="#save"/></svg></a></div>
       </div>
     </div>
-    <div class="under"><p class="fine">지도에서 드래그하면 시점이 바뀝니다. 흰 점은 출발 위치, 분홍 점은 재생 시점의 위치입니다. 재생 시간은 경로 기록 기준입니다.</p>
-    <a class="button dark" id="showRoute" href="#home"><svg><use href="#play"/></svg>선택 경로 재생</a></div>
+    <div class="under"><p class="fine" data-ko="지도에서 드래그하면 시점이 바뀝니다. 흰 점은 출발 위치, 분홍 점은 재생 시점의 위치입니다. 재생 시간은 경로 기록 기준입니다.">Drag to rotate the map. The white dot marks the start and the pink dot tracks the robot. Replay time follows the recorded route.</p>
+    <a class="button dark" id="showRoute" href="#home" data-ko="선택 경로 재생"><svg><use href="#play"/></svg>Play selected route</a></div>
   </div></section>
   <section id="queries" class="wrap block">
     <div class="heading">
-      <div><h2>질의 탐색 <span class="number" id="found"></span></h2><p id="searchNote" class="meta"></p></div>
+      <div><h2 data-ko="질의 탐색">Queries <span class="number" id="found"></span></h2><p id="searchNote" class="meta"></p></div>
       <div class="toolbar">
-        <label class="search"><svg><use href="#search"/></svg><input id="filter" type="search" placeholder="질의 또는 물체 검색" aria-label="영문 질의 또는 물체 검색"></label>
-        <label class="select"><select id="findTag" aria-label="검색할 버전"></select><svg><use href="#down"/></svg></label>
-        <label class="select"><select id="findTask" aria-label="검색할 과제"><option value="all">전체 과제</option><option>Q1</option><option>Q2</option><option>Q3</option></select><svg><use href="#down"/></svg></label>
+        <label class="search"><svg><use href="#search"/></svg><input id="filter" type="search" placeholder="Search queries or objects" data-ko-placeholder="질의 또는 물체 검색" aria-label="Search English queries or object names" data-ko-aria-label="영문 질의 또는 물체 검색"></label>
+        <label class="select"><select id="findTag" aria-label="Filter by version" data-ko-aria-label="검색할 버전"></select><svg><use href="#down"/></svg></label>
+        <label class="select"><select id="findTask" aria-label="Filter by task" data-ko-aria-label="검색할 과제"><option value="all" data-ko="전체 과제">All tasks</option><option>Q1</option><option>Q2</option><option>Q3</option></select><svg><use href="#down"/></svg></label>
       </div>
     </div>
     <div id="queryTable" class="tableWrap"></div>
     <div class="pages" id="pages"></div>
   </section>
 </main>
-<footer><div class="wrap between"><div><a class="footerBrand" href="https://kante2.github.io/ROSE_Nav/">ROSE-Nav 연구 소개 ↗</a><a href="https://github.com/kante2/rose-nav-data" target="_blank" rel="noopener">GitHub 저장소 ↗</a></div><a href="#home">맨 위로 ↑</a></div></footer>
+<footer><div class="wrap between"><div><a class="footerBrand" href="https://kante2.github.io/ROSE_Nav/" data-ko="ROSE-Nav 연구 소개 ↗">ROSE-Nav project ↗</a><a href="https://github.com/kante2/rose-nav-data" target="_blank" rel="noopener" data-ko="GitHub 저장소 ↗">Data on GitHub ↗</a></div><a href="#home" data-ko="맨 위로 ↑">Back to top ↑</a></div></footer>
 <dialog id="guide">
-  <div class="between"><h2>평가 기준</h2><button class="iconBtn" aria-label="지표 설명 닫기" id="close"><svg><use href="#closeIcon"/></svg></button></div>
+  <div class="between"><h2 data-ko="평가 기준">Metric guide</h2><button class="iconBtn" aria-label="Close metric guide" data-ko-aria-label="지표 설명 닫기" id="close"><svg><use href="#closeIcon"/></svg></button></div>
   <dl>
-    <dt>집계 방식</dt><dd>개별 버전은 R의 시드 평균과 표본 표준편차를 사용합니다. 통합 범위에서는 다섯 정책의 공통 환경·질의·시드만 포함하며 질의별로 동일하게 가중합니다. 기존 질의는 최대 5시드, ROSE-Nav 예비 실험으로 선별한 신규 질의는 별도 시드 3·4로 평가했습니다.</dd>
-    <dt>표준편차(SD)</dt><dd>± 뒤의 값은 통합 범위에서는 질의별 점수, 개별 버전에서는 시드별 점수의 표본 표준편차입니다. 해당 지표의 유효한 값이 두 개 이상일 때 표시합니다. 비율의 표준편차는 %p, 시간은 초, MAE는 개수입니다. AT, MAE와 조건부 SR의 평균은 해당 조건을 충족한 시행을 반영하고, 질의 간 표준편차는 유효한 질의마다 한 번씩 반영합니다.</dd>
-    <dt>Q1 수량</dt><dd>Acc는 개수가 일치한 비율이고, MAE는 유효 응답의 평균 절대 오차입니다. Time은 미응답과 무효 응답을 600초로 처리한 평균 응답 시간입니다.</dd>
-    <dt>Q2 물체 찾기 · Q3 순차 이동</dt><dd>SR은 600초 안에 성공한 비율입니다. 근접 기준은 2m 이내의 근접 성공을 포함합니다. SPT는 남은 시간 비율을 반영한 성공률, AT는 성공 시 평균 완료 시간입니다. Q2 SPL은 경로 효율을 반영한 성공률입니다.</dd>
-    <dt>기존 OFC · OFC(T) · AUC<sub>OFC</sub></dt><dd>기존 OFC는 전체 경로와 모든 정답 후보를 씁니다. OFC(T)는 거리 0.5~3m와 외곽 법선 기준 60° 이내에서 시선 검사를 통과한 외곽점의 비율입니다. AUC는 누적 관측 범위 곡선 아래 면적을 제한 시간으로 나눈 값입니다. Q1·Q2는 탐사 구간 최대 420초, Q3는 두 단계 합산 600초를 씁니다. 여러 후보 중 하나를 허용하면 방식별로 각 단계에서 AUC가 가장 큰 후보를 두 지표에 적용합니다. 동률이면 OFC(T)가 큰 후보, 그다음 GT ID가 작은 후보를 택합니다.</dd>
-    <dt>높이를 반영한 관측 기회</dt><dd>2D 방식은 높이 0.35~0.80m의 점을 평면에 투영합니다. 높이 반영 방식은 카메라 높이 0.85m부터 정답 물체의 중심 높이까지 시선을 그립니다. 중간 5cm 격자에 시선 높이와 ±5cm 이내인 점이나 구조 벽이 있으면 차단합니다. 카메라의 수직 시야각은 별도로 검사하지 않습니다. 두 지표는 저장된 경로에서 물체를 볼 기회를 추정하며 실제 영상 속 검출 여부나 보인 면적을 확인하지 않습니다.</dd>
-    <dt>2D 비교 기준</dt><dd>동일 GT는 높이 반영 방식과 같은 정답 물체를 사용합니다. HB2 소파의 빨간 베개에 GT 85, 213을 보완했습니다. 기존 R의 2D 점수에서는 ID가 빠진 이 질의를 제외합니다. 전체 경로의 기존 OFC와 성공률은 그대로 유지합니다.</dd>
-    <dt>LocAcc@0.5m</dt><dd>Q2에서 600초 안에 처음 제출한 3차원 위치가 정답으로 인정되는 물체의 중심에서 0.5m 이내인 비율입니다. 미응답은 실패로 봅니다.</dd>
-    <dt>Q3 최종 SR과 단계별 분석</dt><dd>최종 SR은 두 목표에 순서대로 도달한 비율입니다. 단계별 분석에서는 첫 목표에 도달한 비율과 그중 두 번째 목표까지 도달한 비율을 확인할 수 있습니다. 첫 목표 방 밖에서 출발한 시행만 방 진입 시간을 측정하고 미진입은 600초로 처리합니다. 시간은 질의 파싱이 끝난 뒤부터 기록됩니다.</dd>
+    <dt data-ko="집계 방식">Aggregation</dt><dd data-ko="개별 버전은 R의 시드 평균과 표본 표준편차를 사용합니다. 통합 범위에서는 다섯 정책의 공통 환경·질의·시드만 포함하며 질의별로 동일하게 가중합니다. 기존 질의는 최대 5시드, ROSE-Nav 예비 실험으로 선별한 신규 질의는 별도 시드 3·4로 평가했습니다.">For a single version we report the mean and sample SD across seeds. Combined results give each query equal weight and use only the home, query and seed combinations shared by all five policies. Original queries use up to five seeds. We screened the added queries with ROSE-Nav and evaluated them on seeds 3 and 4.</dd>
+    <dt data-ko="표준편차(SD)">Standard deviation (SD)</dt><dd data-ko="± 뒤의 값은 통합 범위에서는 질의별 점수, 개별 버전에서는 시드별 점수의 표본 표준편차입니다. 해당 지표의 유효한 값이 두 개 이상일 때 표시합니다. 비율의 표준편차는 %p, 시간은 초, MAE는 개수입니다. AT, MAE와 조건부 SR의 평균은 해당 조건을 충족한 시행을 반영하고, 질의 간 표준편차는 유효한 질의마다 한 번씩 반영합니다.">The value after ± is the sample SD across queries for combined results and across seeds for individual versions. It requires at least two valid values. We report SD in percentage points for rates, seconds for time and objects for MAE. AT, MAE and conditional SR use eligible trials for their means. Each query with a valid value contributes once to the SD across queries.</dd>
+    <dt data-ko="Q1 수량">Q1 Numerical</dt><dd data-ko="Acc는 개수가 일치한 비율이고, MAE는 유효 응답의 평균 절대 오차입니다. Time은 미응답과 무효 응답을 600초로 처리한 평균 응답 시간입니다.">Accuracy (Acc) is the fraction of exact counts. MAE is the mean absolute error of valid answers. Mean response time assigns 600 s to missing or invalid answers.</dd>
+    <dt data-ko="Q2 물체 찾기 · Q3 순차 이동">Q2 Object finding · Q3 Instruction following</dt><dd data-ko="SR은 600초 안에 성공한 비율입니다. 근접 기준은 2m 이내의 근접 성공을 포함합니다. SPT는 남은 시간 비율을 반영한 성공률, AT는 성공 시 평균 완료 시간입니다. Q2 SPL은 경로 효율을 반영한 성공률입니다.">Success rate (SR) counts successes within 600 s. Near SR includes successes within 2 m. SPT weights success by the fraction of time left. AT is mean completion time on successful trials. Q2 SPL weights success by path efficiency.</dd>
+    <dt data-ko="기존 OFC · OFC(T) · AUC">Original OFC · OFC(T) · AUC<sub>OFC</sub></dt><dd data-ko="기존 OFC는 전체 경로와 모든 정답 후보를 씁니다. OFC(T)는 거리 0.5~3m와 외곽 법선 기준 60° 이내에서 시선 검사를 통과한 외곽점의 비율입니다. AUC는 누적 관측 범위 곡선 아래 면적을 제한 시간으로 나눈 값입니다. Q1·Q2는 탐사 구간 최대 420초, Q3는 두 단계 합산 600초를 씁니다. 여러 후보 중 하나를 허용하면 방식별로 각 단계에서 AUC가 가장 큰 후보를 두 지표에 적용합니다. 동률이면 OFC(T)가 큰 후보, 그다음 GT ID가 작은 후보를 택합니다.">Original OFC uses the full route and all acceptable objects. OFC(T) measures the fraction of footprint points with a clear line of sight from 0.5–3 m and within 60° of the outward normal. AUC is the area under the cumulative coverage curve divided by the time budget. Q1 and Q2 use up to 420 s of exploration. Q3 uses 600 s across both stages. If any one of several objects qualifies, each visibility model uses the object with the largest AUC per stage for both metrics. Ties favor higher OFC(T), then the smaller ground-truth ID.</dd>
+    <dt data-ko="높이를 반영한 관측 기회">Height-aware visibility</dt><dd data-ko="2D 방식은 높이 0.35~0.80m의 점을 평면에 투영합니다. 높이 반영 방식은 카메라 높이 0.85m부터 정답 물체의 중심 높이까지 시선을 그립니다. 중간 5cm 격자에 시선 높이와 ±5cm 이내인 점이나 구조 벽이 있으면 차단합니다. 카메라의 수직 시야각은 별도로 검사하지 않습니다. 두 지표는 저장된 경로에서 물체를 볼 기회를 추정하며 실제 영상 속 검출 여부나 보인 면적을 확인하지 않습니다.">The 2D model projects points at heights of 0.35–0.80 m onto the floor plane. The height-aware model traces a ray from the camera at 0.85 m to a footprint point at the object’s center height. An intervening 5 cm cell blocks the ray if it contains a structural wall or a point within ±5 cm of the ray height. Both models estimate viewing opportunities along the route. They do not check vertical field of view, visible image area or actual detections.</dd>
+    <dt data-ko="2D 비교 기준">2D baseline</dt><dd data-ko="동일 GT는 높이 반영 방식과 같은 정답 물체를 사용합니다. HB2 소파의 빨간 베개에 GT 85, 213을 보완했습니다. 기존 R의 2D 점수에서는 ID가 빠진 이 질의를 제외합니다. 전체 경로의 기존 OFC와 성공률은 그대로 유지합니다.">Matched ground truth (GT) uses the same object IDs for both models, including IDs 85 and 213 for the red pillows on the HB2 sofa. The original 2D evaluation omitted this query because the IDs were missing. Original full-route OFC and task success are unchanged.</dd>
+    <dt>LocAcc@0.5m</dt><dd data-ko="Q2에서 600초 안에 처음 제출한 3차원 위치가 정답으로 인정되는 물체의 중심에서 0.5m 이내인 비율입니다. 미응답은 실패로 봅니다.">The fraction of Q2 trials where the first 3D position submitted within 600 s is within 0.5 m of an acceptable object center. Missing submissions count as failures.</dd>
+    <dt data-ko="Q3 최종 SR과 단계별 분석">Q3 final SR and stage breakdown</dt><dd data-ko="최종 SR은 두 목표에 순서대로 도달한 비율입니다. 단계별 분석에서는 첫 목표에 도달한 비율과 그중 두 번째 목표까지 도달한 비율을 확인할 수 있습니다. 첫 목표 방 밖에서 출발한 시행만 방 진입 시간을 측정하고 미진입은 600초로 처리합니다. 시간은 질의 파싱이 끝난 뒤부터 기록됩니다.">Final SR requires reaching both goals in order. The stage breakdown reports the fraction reaching the first goal, then the fraction of those trials reaching the second. Room entry time covers trials starting outside the first target room. A missed entry counts as 600 s. Timing starts after query parsing.</dd>
   </dl>
 </dialog>
 </body>

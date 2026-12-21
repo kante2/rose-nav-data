@@ -1,6 +1,7 @@
-import { Scene } from './scene.js';
-import { report as rReport, loadData, loadPath, loadError } from './source.js';
+import { Scene } from './scene.js?v=2';
+import { report as rReport, loadData, loadPath, loadError } from './source.js?v=2';
 
+const {t, link: languageLink} = RoseLanguage;
 const $ = id => document.getElementById(id);
 const all = selector => [...document.querySelectorAll(selector)];
 const fmt = (n, digits = 1) => Number.isFinite(n) ? n.toFixed(digits) : '—';
@@ -16,11 +17,14 @@ function options(id, pairs, preferred = $(id).value) {
 
 const names = {sysnav:'SysNav', frontier:'Frontier', room:'Room', hull:'Hull', room_hull_R2:'ROSE-Nav R2'};
 const rose = 'room_hull_R2';
-const scopes = {all:'전체 환경', hb1:'홈빌딩 1 · v38 + v48', hb2:'홈빌딩 2 · v39 + v49',
-  base:'기존 · v38 + v39', added:'신규 · v48 + v49', v38:'v38 · 홈빌딩 1', v39:'v39 · 홈빌딩 2',
-  v48:'v48 · 홈빌딩 1', v49:'v49 · 홈빌딩 2'};
-const titles = {Q1:'수량 추정', Q2:'물체 찾기', Q3:'순차 이동'};
-const tasks = Object.keys(titles);
+function scopeLabels() {
+  const hb = t('Home Building', '홈빌딩');
+  return {all:t('All homes', '전체 환경'), hb1:hb+' 1 · v38 + v48', hb2:hb+' 2 · v39 + v49',
+    base:t('Original','기존')+' · v38 + v39', added:t('Added','신규')+' · v48 + v49',
+    v38:'v38 · '+hb+' 1', v39:'v39 · '+hb+' 2', v48:'v48 · '+hb+' 1', v49:'v49 · '+hb+' 2'};
+}
+const taskTitles = () => [t('Numerical','수량 추정'), t('Object finding','물체 찾기'), t('Instruction following','순차 이동')];
+const tasks = ['Q1', 'Q2', 'Q3'];
 const stageKeys = ['Entry','First','Conditional'];
 const columns = {
   Q1:['Acc','MAE','VR','Time','OFC','OFC_T','AUC'],
@@ -32,21 +36,23 @@ const csvNames = {MAE:'MAE_v',Time:'Time (s)',AT:'AT (s)',OFC:'OFC_original',OFC
   planar_coverage:'OFC(T)_2D_matched_GT',planar_auc:'AUC_OFC_2D_matched_GT',
   height_coverage:'OFC(T)_height_50mm',height_auc:'AUC_OFC_height_50mm',
   LocAcc:'LocAcc@0.5m',Entry:'Room time (s)',First:'Step 1 SR',Conditional:'Conditional SR'};
-const label = {MAE:'MAE<sub>v</sub>',Time:'Time (s)',AT:'AT (s)',OFC:'기존 OFC',OFC_T:'OFC(T)',AUC:'AUC<sub>OFC</sub>',
-  planar_coverage:'2D OFC(T)',planar_auc:'2D AUC',height_coverage:'높이 OFC(T)',height_auc:'높이 AUC',
-  LocAcc:'LocAcc@0.5m',Entry:'방 진입 (s)',First:'1단계 SR',Conditional:'조건부 SR'};
+const metricLabels = () => ({MAE:'MAE<sub>v</sub>',Time:'Time (s)',AT:'AT (s)',OFC:t('Original OFC','기존 OFC'),OFC_T:'OFC(T)',AUC:'AUC<sub>OFC</sub>',
+  planar_coverage:'2D OFC(T)',planar_auc:'2D AUC',height_coverage:t('Height-aware OFC(T)','높이 OFC(T)'),height_auc:t('Height-aware AUC','높이 AUC'),
+  LocAcc:'LocAcc@0.5m',Entry:t('Room entry (s)','방 진입 (s)'),First:t('Stage 1 SR','1단계 SR'),Conditional:t('Conditional SR','조건부 SR')});
 const groups = {main:['Acc','SR','SR'],
   time:['Time','AT','AT'],steps:stageKeys};
 const observation = {height:['height_coverage','height_auc'],planar:['planar_coverage','planar_auc'],original:['OFC_T','AUC']};
 const precision = k => k === 'MAE' || Object.values(observation).flat().includes(k) ? 2 : 1;
-const steps = ['첫 목표 방 진입', '1단계 성공', '조건부 성공'];
+const stepTitles = () => [t('Room entry','첫 목표 방 진입'), t('Stage 1 success','1단계 성공'), t('Conditional success','조건부 성공')];
 const lower = k => ['Time','AT','Entry','MAE'].includes(k);
 const arrow = k => lower(k) ? ' ↓' : ' ↑';
 const howMany = view => tasks.reduce((n,q) => n + view.counts[q][0], 0);
 const mode = () => $('criterion').value;
 const key = () => $('scope').value;
 const weight = () => db.sets[key()].length === 1 ? 'seed' : 'question';
-const spreadLabel = () => weight() === 'seed' ? '시드 간 표준편차' : '질의 간 표준편차';
+const spreadLabel = () => weight() === 'seed' ? t('SD across seeds','시드 간 표준편차') : t('SD across queries','질의 간 표준편차');
+const countLabel = n => weight() === 'seed' ? t('Valid seeds · '+n, '유효 시드 '+n+'개') : t('Valid queries · '+n,'유효 질의 '+n+'개');
+const srMode = () => mode() === 'near' ? t('Near SR','근접 SR') : t('Strict SR','엄격 SR');
 const current = () => db.views[key()][weight()];
 function scores(q) {
   const rows = current().modes[mode()][q];
@@ -84,21 +90,20 @@ function chart(q, metric, title) {
     const diff = +(value - baseline).toFixed(digits);
     const bad = seconds ? diff > 0 : diff < 0;
     comparison = '<span class="delta' + (bad ? ' loss' : '') + '">' + (diff > 0 ? '+' : '') +
-      fmt(diff,digits) + (seconds ? '초' : '%p') + '</span><span class="compare">SysNav 대비</span>';
+      fmt(diff,digits) + (seconds ? t(' s','초') : t(' pp','%p')) + '</span><span class="compare">' + t('vs. SysNav','SysNav 대비') + '</span>';
   }
   const order = [ours, ...db.policies.map((_,i) => i).filter(i => i !== ours)];
   const bars = order.map(i => {
     const [,sd,n] = stats[i];
-    const unit = weight() === 'seed' ? '시드' : '질의';
     const bar = Math.min(100, Math.max(0, (vals[i] || 0) * 100 / max));
     return '<div class="barLabel' + (i === ours ? ' ours' : '') + '"><span>' + names[db.policies[i]] +
-      '</span><span class="track"><i style="--value:' + bar + '%"></i></span><b title="유효 ' + unit + ' ' + n + '개">' +
+      '</span><span class="track"><i style="--value:' + bar + '%"></i></span><b title="' + countLabel(n) + '">' +
       fmt(vals[i],digits) + (sd == null ? '' : '<small>±' + fmt(sd,digits) + '</small>') + '</b></div>';
   }).join('');
-  const unit = q === 'Q3' && metric === 'SR' ? '최종 SR' : metric === 'Entry' ? 'Time' : (label[metric] || metric);
+  const unit = q === 'Q3' && metric === 'SR' ? t('Final SR','최종 SR') : metric === 'Entry' ? 'Time' : (metricLabels()[metric] || metric);
   return '<article class="card chartCard"><div class="badgeLine"><span class="tag">' + q + '</span><h3>' + title +
     '</h3><span class="unit">' + unit + arrow(metric) + '</span></div><div class="big"><strong>' + fmt(value,digits) +
-    '<small>' + (value == null ? '' : seconds ? '초' : '%') + '</small></strong>' + comparison + '</div>' + bars + '</article>';
+    '<small>' + (value == null ? '' : seconds ? t('s','초') : '%') + '</small></strong>' + comparison + '</div>' + bars + '</article>';
 }
 
 function charts() {
@@ -110,25 +115,35 @@ function charts() {
     && r[coverageKey] != null).map(r => JSON.stringify([r.scene,r.task,r.query]))).size;
   const metrics = visibility ? tasks.map(() => observation[sight][stat === 'auc' ? 1 : 0]) : groups[stat];
   $('sightBar').hidden = !visibility;
-  $('sightNote').textContent = {height:'카메라 0.85m · 물체 중심 높이 · 차단 허용폭 ±5cm',
-    planar:'높이 반영 방식과 동일한 정답 물체로 비교합니다.',
-    original:'기존 R의 GT를 사용합니다. ID가 없는 문항은 제외합니다.'}[sight];
+  $('sightNote').textContent = {
+    height:t('Camera at 0.85 m · Object center height · ±5 cm tolerance','카메라 0.85m · 물체 중심 높이 · 차단 허용폭 ±5cm'),
+    planar:t('Uses the same ground-truth objects as the height-aware model.','높이 반영 방식과 동일한 정답 물체로 비교합니다.'),
+    original:t('Uses the original ground truth and skips queries with missing object IDs.','기존 R의 GT를 사용합니다. ID가 없는 문항은 제외합니다.')
+  }[sight];
   press('sight', sight);
-  $('cohort').textContent = 'ROSE-Nav R2 기준 · 질의 ' + total + '개 · ' + v.n.toLocaleString('ko-KR') +
-    '회 · ' + (weight() === 'question' ? '공통 시행, 질의 동일 가중 · ' : '') + '평균 ± ' + spreadLabel();
-  $('charts').innerHTML = metrics.map((k,i) => stat === 'steps' ?
-    chart('Q3', k, steps[i]) : chart(tasks[i], k, titles[tasks[i]])).join('');
+  const n = v.n.toLocaleString('en-US');
+  const matched = weight() === 'question';
+  $('cohort').textContent = 'ROSE-Nav R2 · ' +
+    t(total+' queries · '+n+(matched ? ' matched trials · Equal query weights' : ' trials')+' · Mean ± ',
+      '질의 '+total+'개 · '+n+'회 · '+(matched ? '공통 시행, 질의 동일 가중 · ' : '')+'평균 ± ') + spreadLabel();
+  const titles = stat === 'steps' ? stepTitles() : taskTitles();
+  $('charts').innerHTML = metrics.map((k,i) => chart(stat === 'steps' ? 'Q3' : tasks[i], k, titles[i])).join('');
   const notes = {
-    main:'Q1은 수량 정답률, Q2는 물체 찾기 성공률, Q3는 두 목표에 순서대로 도달한 최종 성공률입니다.',
-    coverage:'OFC(T)는 제한 시간 안에 관측 기회가 있었던 목표 물체의 외곽점 비율입니다. ' + eligible + '/' + total + '개 질의에 외곽점이 있습니다.',
-    auc:'관측 범위가 일찍 넓어질수록 AUC가 커집니다. 외곽점이 있는 ' + eligible + '개 질의만 반영했습니다.',
-    time:'Q1은 미응답을 600초로 포함한 평균 응답 시간, Q2와 Q3는 성공한 시행의 평균 완료 시간입니다.',
-    steps:'첫 목표 방 밖에서 출발한 ' + v.counts.Q3[3] + '개 질의로 진입 시간을 측정합니다. 1단계 성공률은 첫 목표에 도달한 비율이고, 조건부 성공률은 그중 두 번째 목표까지 도달한 비율입니다.'
+    main:t('Q1 measures exact count accuracy. Q2 measures object finding success. Q3 requires reaching both goals in order.',
+      'Q1은 수량 정답률, Q2는 물체 찾기 성공률, Q3는 두 목표에 순서대로 도달한 최종 성공률입니다.'),
+    coverage:t(`OFC(T) measures the share of target footprint points visible within the time budget. Coverage is available for ${eligible} of ${total} queries.`,
+      `OFC(T)는 제한 시간 안에 관측 기회가 있었던 목표 물체의 외곽점 비율입니다. ${eligible}/${total}개 질의에 외곽점이 있습니다.`),
+    auc:t(`Earlier coverage increases AUC. The calculation includes ${eligible} queries with footprint data.`,
+      `관측 범위가 일찍 넓어질수록 AUC가 커집니다. 외곽점이 있는 ${eligible}개 질의만 반영했습니다.`),
+    time:t('Q1 averages response time and assigns 600 s to missing or invalid answers. Q2 and Q3 average completion time over successful trials.',
+      'Q1은 미응답을 600초로 포함한 평균 응답 시간, Q2와 Q3는 성공한 시행의 평균 완료 시간입니다.'),
+    steps:t(`Room entry time covers ${v.counts.Q3[3]} queries that started outside the first goal room. Stage 1 SR measures first-goal success. Conditional SR measures how often those trials reached the second goal.`,
+      `첫 목표 방 밖에서 출발한 ${v.counts.Q3[3]}개 질의로 진입 시간을 측정합니다. 1단계 성공률은 첫 목표에 도달한 비율이고, 조건부 성공률은 그중 두 번째 목표까지 도달한 비율입니다.`)
   };
-  $('formula').textContent = notes[stat] + ' 증감은 SysNav 대비 차이입니다.' +
-    (weight() === 'seed' && db.views[key()].question.omitted ? ' 정책별 시행 수가 다릅니다.' : '');
+  $('formula').textContent = notes[stat] + t(' Changes are relative to SysNav.',' 증감은 SysNav 대비 차이입니다.') +
+    (!matched && db.views[key()].question.omitted ? t(' Trial counts vary by policy.',' 정책별 시행 수가 다릅니다.') : '');
   const params = new URLSearchParams({weight:weight(),mode:mode(),baseline:sight === 'original'?'original':'planar',chart:sight});
-  $('openR').href = $('report').href = rReport + '?' + params + '#' + key();
+  $('openR').href = $('report').href = languageLink(rReport + '?' + params + '#' + key());
   press('stat', stat);
 }
 
@@ -138,15 +153,20 @@ function metrics() {
     const values = rows.map(r => r.stats[k]?.[0]).filter(Number.isFinite);
     return lower(k) ? Math.min(...values) : Math.max(...values);
   });
-  const head = ['정책','질의','시행',...cols.map(k => (observation.original.includes(k) ? '원본 ' : '') +
-    (task === 'Q3' && k === 'SR' ? '최종 SR' : label[k] || k) + arrow(k))];
+  const label = metricLabels();
+  const head = [t('Policy','정책'),t('Queries','질의'),t('Trials','시행'),...cols.map(k => (observation.original.includes(k) ? t('Original ','원본 ') : '') +
+    (task === 'Q3' && k === 'SR' ? t('Final SR','최종 SR') : label[k] || k) + arrow(k))];
   const missing = rows.reduce((n,row) => n + (row.planar ?? row.covered) - row.covered, 0);
   $('tableNote').hidden = task === 'micro';
-  $('tableNote').textContent = (sight === 'original' ? '기존 R의 2D 값' : '동일 GT의 2D 값') +
-    '과 높이 반영 값을 비교합니다.' + (missing ? (sight === 'original' ?
-      ' 기존 2D 집계에서는 HB2 빨간 베개 ' + missing + '회가 제외됩니다.' :
-      ' 두 방식 모두 HB2 빨간 베개 ' + missing + '회에 GT 85, 213을 적용했습니다.') : '');
-  $('metrics').innerHTML = '<table aria-label="' + task + ' 정책별 지표"><thead><tr>' +
+  const original = sight === 'original';
+  $('tableNote').textContent = t(
+    'Compare height-aware coverage with 2D coverage using '+(original ? 'the original' : 'matched')+' ground truth.' +
+      (missing ? original ? ` Original 2D scores omit ${missing} HB2 red pillow trials.` :
+        ` Both models use object IDs 85 and 213 for ${missing} HB2 red pillow trials.` : ''),
+    (original ? '기존 R의 2D 값' : '동일 GT의 2D 값')+'과 높이 반영 값을 비교합니다.' +
+      (missing ? original ? ` 기존 2D 집계에서는 HB2 빨간 베개 ${missing}회가 제외됩니다.` :
+        ` 두 방식 모두 HB2 빨간 베개 ${missing}회에 GT 85, 213을 적용했습니다.` : ''));
+  $('metrics').innerHTML = '<table aria-label="' + task + t(' metrics by policy',' 정책별 지표') + '"><thead><tr>' +
     head.map((s,i) => '<th scope="col" class="'+ (observation.height.includes(cols[i-3])?'height':'') +'">' + s + '</th>').join('') + '</tr></thead><tbody>' +
     rows.map((row,i) => {
       const p = db.policies[i];
@@ -156,14 +176,17 @@ function metrics() {
           const digits = precision(k);
           const count = observation.height.includes(k) ? row.height : observation.planar.includes(k) ? row.planar :
             observation.original.includes(k) ? row.covered : null;
-          const title = '유효 ' + (weight() === 'seed' ? '시드 ' : '질의 ') + n + '개' +
-            (count != null ? ' · 관측 지표 산출 ' + count + '/' + row.n + '회' : '');
+          const title = countLabel(n) + (count == null ? '' :
+            t(` · Coverage available for ${count}/${row.n} trials`, ` · 관측 지표 산출 ${count}/${row.n}회`));
           return '<td data-key="' + k + '" class="' + (mean != null && Math.abs(mean - best[j]) < 1e-9 ? 'win' : '') + '" title="' + title + '">' + fmt(mean,digits) +
             (sd == null ? '' : '<small> ±' + fmt(sd,digits) + '</small>') + '</td>';
         }).join('') + '</tr>';
     }).join('') + '</tbody></table>';
-  $('legend').textContent = '평균 ± ' + spreadLabel() + ' · 비율 % ± %p · 시간 초 · MAE 개수 · 녹색은 지표별 최고 성능' +
-    (current().omitted ? ' · 공통 조건 외 ' + current().omitted + '회 제외' : '');
+  const omitted = current().omitted;
+  $('legend').textContent = t('Mean ± ','평균 ± ') + spreadLabel() +
+    t(' · Rates in % ± pp · Time in seconds · MAE in objects · Green marks the best in each column',
+      ' · 비율 % ± %p · 시간 초 · MAE 개수 · 녹색은 지표별 최고 성능') +
+    (omitted ? t(` · ${omitted} unmatched trials excluded`, ` · 공통 조건 외 ${omitted}회 제외`) : '');
   press('task', task);
 }
 
@@ -191,9 +214,9 @@ function curve() {
   if (!selectedRun) return;
   const r = observed(selectedRun);
   const T = selectedRun.task === 'Q3' ? 600 : 420;
-  $('coverageNote').textContent = 'OFC(T) ' + pct(r.coverage) + ' · AUC ' + pct(r.auc) + ' · ' + T + '초 기준';
+  $('coverageNote').textContent = 'OFC(T) ' + pct(r.coverage) + ' · AUC ' + pct(r.auc) + ' · ' + T + t(' s budget','초 기준');
   if (r.coverage == null) {
-    $('curve').innerHTML = '<p class="empty">이 기준으로 계산할 수 있는 관측 기록이 없습니다.</p>';
+    $('curve').innerHTML = '<p class="empty">' + t('No coverage data for this visibility model.','이 기준으로 계산할 수 있는 관측 기록이 없습니다.') + '</p>';
     return;
   }
   const w = Math.max(250, $('curve').clientWidth), right = w - 20;
@@ -208,7 +231,7 @@ function curve() {
     d += 'H' + x(t) + 'V' + y(level);
   }
   d += 'H' + right;
-  $('curve').innerHTML = '<svg viewBox="0 0 ' + w + ' 158" role="img" aria-label="시간에 따른 누적 OFC ' + pct(r.coverage) + '">' +
+  $('curve').innerHTML = '<svg viewBox="0 0 ' + w + ' 158" role="img" aria-label="' + t('Cumulative OFC over time ', '시간에 따른 누적 OFC ') + pct(r.coverage) + '">' +
     '<defs><linearGradient id="area" x2="0" y2="1"><stop stop-color="#ff688b" stop-opacity=".38"/>' +
     '<stop offset="1" stop-color="#ff688b" stop-opacity=".04"/></linearGradient></defs>' + axes +
     '<path fill="url(#area)" d="' + d + 'V130Z"/><path d="' + d + '" stroke="#f34470" fill="none" stroke-width="2.5"/>' +
@@ -225,20 +248,21 @@ function selectRun(policy) {
   $('policies').innerHTML = db.policies.map(p => {
     const row = runs.find(u => u.policy === p);
     const start = '<button class="method" data-policy="' + p + '"';
-    if (!row) return start + ' disabled><b>' + names[p] + '</b><span>기록 없음</span></button>';
+    if (!row) return start + ' disabled><b>' + names[p] + '</b><span>' + t('No trial','기록 없음') + '</span></button>';
     const time = row.task === 'Q1' ? row.tau : row.elapsed_s;
     return start + ' aria-pressed="' + (p === r.policy) + '"><b>' + names[p] + '</b><span>' + fmt(time) + ' s</span>' +
-      '<span>OFC(T) ' + pct(observed(row).coverage) + '</span>' + (passed(row) ? '<em>성공</em>' : '<em class="fail">실패</em>') + icon('chev') + '</button>';
+      '<span>OFC(T) ' + pct(observed(row).coverage) + '</span>' + (passed(row) ? '<em>' + t('Pass','성공') + '</em>' : '<em class="fail">' + t('Fail','실패') + '</em>') + icon('chev') + '</button>';
   }).join('');
   const first = r['first_' + mode()];
-  const info = r.task === 'Q1' ? '응답 ' + (r.pred ?? '없음') + ' · 정답 ' + r.gt :
-    r.task === 'Q2' ? '최초 위치 오차 ' + (r.distance == null ? (r.loc == null ? '—' : '미응답') : fmt(r.distance, 3) + ' m') :
-    '1단계 ' + (first == null ? '—' : first ? '통과' : '실패') + ' · 첫 방 진입 ' + (r.entry == null ? '대상 외' : r.entry >= 600 ? '미진입' : fmt(r.entry) + '초');
-  $('runDetails').textContent = names[r.policy] + ' · ' + (r.task === 'Q1' ? '' : mode() === 'near' ? '근접 판정 · ' : '엄격 판정 · ') + info;
+  const info = r.task === 'Q1' ? t('Answer ','응답 ') + (r.pred ?? t('None','없음')) + t(' · Ground truth ',' · 정답 ') + r.gt :
+    r.task === 'Q2' ? t('Initial position error ','최초 위치 오차 ') + (r.distance == null ? (r.loc == null ? '—' : t('No answer','미응답')) : fmt(r.distance,3)+' m') :
+    t('Stage 1 ','1단계 ') + (first == null ? '—' : first ? t('Pass','통과') : t('Fail','실패')) +
+      t(' · Room entry ',' · 첫 방 진입 ') + (r.entry == null ? t('N/A','대상 외') : r.entry >= 600 ? t('No entry','미진입') : fmt(r.entry)+t('\u00a0s','초'));
+  $('runDetails').textContent = names[r.policy] + ' · ' + (r.task === 'Q1' ? '' : srMode()+' · ') + info;
+  $('sceneTag').textContent = r.tag + ' · ' + r.task + t(' · Seed ',' · 시드 ') + r.seed + (r.path_length_m == null ? '' : ' · ' + fmt(r.path_length_m) + ' m');
   if (r === selectedRun) return;
   selectedRun = r;
   $('sceneLabel').textContent = $('runBadge').textContent = names[r.policy];
-  $('sceneTag').textContent = r.tag + ' · ' + r.task + ' · Seed ' + r.seed + (r.path_length_m == null ? '' : ' · ' + fmt(r.path_length_m) + ' m');
   $('sceneTag').title = r.query;
   press('house', r.scene.split('_').at(-1));
   scene.load(r.scene, loadPath(r, $('rawRun')));
@@ -249,7 +273,7 @@ function seeds(preferred) {
   const q = questions[+$('runQuery').value];
   if (!q) return;
   const ids = [...new Set(q.runs.map(r => r.seed))].sort((a,b) => a-b);
-  options('seed', ids.map(n => [n,'Seed ' + n]), preferred);
+  options('seed', ids.map(n => [n,t('Seed ','시드 ') + n]), preferred);
   $('runQuery').title = q.query;
   $('queryText').textContent = q.query;
   selectRun(selectedPolicy);
@@ -282,15 +306,17 @@ function search(reset = false) {
   const words = $('filter').value.trim().toLowerCase().split(/\s+/).map(x => terms[x] || x);
   const rows = questions.filter(q => ($('findTag').value === 'all' || q.tag === $('findTag').value) &&
     ($('findTask').value === 'all' || q.task === $('findTask').value) && words.every(w => q.query.toLowerCase().includes(w)));
-  $('found').textContent = rows.length + '개';
+  $('found').textContent = rows.length + t('','개');
   const n = rows.reduce((acc,q) => acc + q.runs.length, 0);
   const extra = rows.reduce((acc,q) => acc + q.runs.filter(r => !r.common).length, 0);
-  $('searchNote').textContent = '전체 채점 ' + n.toLocaleString('ko-KR') + '회' + (extra ? ' (공통 조건 밖 ' + extra + '회 포함)' : '') +
-    ' · 성공 / 시행 · ' + (mode() === 'near' ? '근접 SR' : '엄격 SR');
+  const formatted = n.toLocaleString('en-US');
+  $('searchNote').textContent = t(
+    `${formatted} scored trials` + (extra ? ` (including ${extra} unmatched)` : '') + ' · Successes / trials · ',
+    `전체 채점 ${formatted}회` + (extra ? ` (공통 조건 밖 ${extra}회 포함)` : '') + ' · 성공 / 시행 · ') + srMode();
   const size = 8;
-  const header = ['버전','질의',...db.policies.map(p => names[p]),'주행'];
-  $('queryTable').innerHTML = !rows.length ? '<p class="empty">조건에 맞는 질의가 없습니다.</p>' :
-    '<table aria-label="질의별 성공 횟수"><thead><tr>' + header.map(h => '<th scope="col">' + h + '</th>').join('') +
+  const header = [t('Version','버전'),t('Query','질의'),...db.policies.map(p => names[p]),t('Replay','주행')];
+  $('queryTable').innerHTML = !rows.length ? '<p class="empty">' + t('No matching queries.','조건에 맞는 질의가 없습니다.') + '</p>' :
+    '<table aria-label="' + t('Success counts by query','질의별 성공 횟수') + '"><thead><tr>' + header.map(h => '<th scope="col">' + h + '</th>').join('') +
     '</tr></thead><tbody>' + rows.slice((page-1)*size, page*size).map(q => {
       const ratios = db.policies.map(p => {
         const runs = q.runs.filter(r => r.policy === p);
@@ -298,8 +324,8 @@ function search(reset = false) {
         return '<td class="' + (runs.length && ok === runs.length ? 'win' : '') + '"><span class="methodName" aria-hidden="true">' +
           names[p].replace('ROSE-Nav R2','ROSE R2') + '</span>' + (runs.length ? ok + ' / ' + runs.length : '—') + '</td>';
       }).join('');
-      return '<tr><td>' + escape(q.tag) + ' · ' + q.task + '</td><td>' + escape(q.query) + '</td>' + ratios +
-        '<td><a href="#replay" data-question="' + q.id + '">보기' + icon('right') + '</a></td></tr>';
+      return '<tr><td>' + escape(q.tag) + ' · ' + q.task + '</td><td lang="en">' + escape(q.query) + '</td>' + ratios +
+        '<td><a href="#replay" data-question="' + q.id + '">' + t('View','보기') + icon('right') + '</a></td></tr>';
     }).join('') + '</tbody></table>';
   const count = Math.ceil(rows.length / size);
   $('pages').innerHTML = count < 2 ? '' : Array.from({length:count}, (_,i) =>
@@ -310,7 +336,7 @@ function navigation() {
   const toggle = visible => {
     $('nav').classList.toggle('open', visible);
     $('menuButton').setAttribute('aria-expanded', visible);
-    $('menuButton').setAttribute('aria-label', visible ? '메뉴 닫기' : '메뉴 열기');
+    $('menuButton').setAttribute('aria-label', visible ? t('Close menu','메뉴 닫기') : t('Open menu','메뉴 열기'));
   };
   $('menuButton').onclick = () => toggle(!$('nav').classList.contains('open'));
   $('nav').onclick = () => toggle(false);
@@ -393,33 +419,60 @@ function buildingSummary(tags) {
       totals[i] += n;
       return n;
     });
-    return row('홈빌딩 ' + scene.split('_').at(-1), versions, counts);
+    return row(t('Home Building ','홈빌딩 ') + scene.split('_').at(-1), versions, counts);
   }).join('');
-  $('buildingTotal').innerHTML = row('전체', [], totals);
+  $('buildingTotal').innerHTML = row(t('Total','전체'), [], totals);
 }
 
 function dataSummary(tags) {
   buildingSummary(tags);
-  const n = db.runs.length.toLocaleString('ko-KR');
+  const n = db.runs.length.toLocaleString('en-US');
   const texts = new Set(questions.map(q => q.query)).size;
-  const full = db.runs.filter(r => r.common).length.toLocaleString('ko-KR');
-  $('questionFile').textContent = questions.length + '개 질의 · 영어 ' + texts + '문장 · CSV';
-  $('trialFile').textContent = n + '회 · 정책과 시드별 · CSV';
-  $('metricFile').textContent = Object.keys(db.views).length + '개 범위 · 근접과 엄격 · CSV';
-  $('dataSummary').textContent = '전체 ' + n + '회 중 공통 시행 ' + full + '회 · 버전별 상세 보기';
-  $('breakdown').innerHTML = '<table aria-label="버전별 질의와 시행 수"><thead><tr><th>버전</th><th>환경</th>' +
-    '<th>Q1</th><th>Q2</th><th>Q3</th><th>질의 합계</th><th>전체 시행</th><th>공통 시행</th></tr></thead><tbody>' +
+  const full = db.runs.filter(r => r.common).length.toLocaleString('en-US');
+  const scopes = Object.keys(db.views).length;
+  $('questionFile').textContent = t(`${questions.length} queries · ${texts} unique prompts`, `${questions.length}개 질의 · 영어 ${texts}문장`) + ' · CSV';
+  $('trialFile').textContent = t(`${n} trials by policy and seed`, `${n}회 · 정책과 시드별`) + ' · CSV';
+  $('metricFile').textContent = t(`${scopes} scopes · Near and strict`, `${scopes}개 범위 · 근접과 엄격`) + ' · CSV';
+  $('dataSummary').textContent = t(`${full} matched trials out of ${n} · View by version`, `전체 ${n}회 중 공통 시행 ${full}회 · 버전별 상세 보기`);
+  const head = [t('Version','버전'),t('Home','환경'),...tasks,t('Queries','질의 합계'),t('All trials','전체 시행'),t('Matched trials','공통 시행')];
+  $('breakdown').innerHTML = '<table aria-label="' + t('Queries and trials by version','버전별 질의와 시행 수') + '"><thead><tr>' +
+    head.map(h=>'<th>'+h+'</th>').join('') + '</tr></thead><tbody>' +
     [...tags].sort((a,b) => db.tags[a].localeCompare(db.tags[b])).map(tag => {
       const v = db.views[tag];
-      return '<tr><th scope="row">' + escape(tag) + '</th><td>홈빌딩 ' + escape(db.tags[tag].split('_').at(-1)) + '</td>' +
+      return '<tr><th scope="row">' + escape(tag) + '</th><td>' + t('Home Building ','홈빌딩 ') + escape(db.tags[tag].split('_').at(-1)) + '</td>' +
         tasks.map(q => '<td>' + v.seed.counts[q][0] + '</td>').join('') +
         '<td>' + howMany(v.seed) + '</td><td>' + v.seed.n + '</td><td>' + v.question.n + '</td></tr>';
     }).join('') + '</tbody></table>';
 }
 
+function localizeFilters(tags, scope, version) {
+  const scopes = scopeLabels();
+  options('scope', Object.entries(scopes).filter(([k]) => db.views[k]), scope);
+  options('version', tags.map(tag => [tag,scopes[tag]]), version);
+  options('findTag', [['all',t('All versions','전체 버전')],...tags.map(tag => [tag,tag])]);
+  if (!db.views.all) $('totalRuns').nextElementSibling.textContent = t('Selected trials','선택 범위 시행');
+  dataSummary(tags);
+}
+
+const retiredMessage = () => t('This trial is no longer available. The map shows an example route.',
+  '요청한 시행은 현재 데이터셋에 없습니다. 지도에는 기본 예시 경로가 표시됩니다.');
+function updateLanguage() {
+  $('menuButton').setAttribute('aria-label', $('nav').classList.contains('open') ? t('Close menu','메뉴 닫기') : t('Open menu','메뉴 열기'));
+  scene.localize();
+  if (!questions?.length) {
+    if (!$('failure').hidden) showLoadError();
+    return;
+  }
+  if (!$('failure').hidden) $('failure').textContent = retiredMessage();
+  localizeFilters([...$('version').options].map(opt => opt.value));
+  charts(); metrics(); search();
+  seeds($('seed').value);
+  curve();
+}
+
 async function init() {
   db = await loadData();
-  if (!db.visibility) throw new Error('높이 지표가 있는 R 평가표가 필요합니다.');
+  if (!db.visibility) throw new Error('The report must include height-aware metrics.');
   const groups = new Map();
   for (const r of db.runs) {
     const id = JSON.stringify([r.tag,r.task,r.query]);
@@ -427,7 +480,7 @@ async function init() {
     groups.get(id).runs.push(r);
   }
   questions = [...groups.values()];
-  if (!questions.length) throw new Error('채점된 질의가 없습니다.');
+  if (!questions.length) throw new Error('No scored queries found.');
   const tags = Object.keys(db.tags).filter(t => questions.some(q => q.tag === t)).sort();
   const params = new URLSearchParams(location.search);
   if (['main','coverage','auc','time','steps'].includes(params.get('stat'))) stat = params.get('stat');
@@ -436,24 +489,20 @@ async function init() {
   if (['height','planar','original'].includes(params.get('sight'))) sight = params.get('sight');
   $('curveMode').value = sight;
   const scope = params.get('scope') || 'all';
-  options('scope', Object.entries(scopes).filter(([k]) => db.views[k]), scope);
+  localizeFilters(tags, scope, 'v38');
   if (params.get('mode') === 'strict') $('criterion').value = 'strict';
-  options('version', tags.map(t => [t,scopes[t]]), 'v38');
-  options('findTag', [['all','전체 버전'],...tags.map(t => [t,t])]);
   all('[data-house]').forEach(b => b.disabled = !tags.some(t => db.tags[t] === 'home_building_' + b.dataset.house));
   const overview = db.views.all?.question ?? current();
   $('totalQuestions').textContent = howMany(overview);
-  $('totalRuns').textContent = overview.n.toLocaleString('ko-KR');
+  $('totalRuns').textContent = overview.n.toLocaleString('en-US');
   $('totalMethods').textContent = db.policies.length;
-  if (!db.views.all) $('totalRuns').nextElementSibling.textContent = '선택 범위 시행';
-  dataSummary(tags);
   charts(); metrics(); search(); wire();
   const selected = db.runs.find(r => r.id && r.id === params.get('trial'));
   if (selected) openQuestion(questions.find(q => q.runs.includes(selected)).id, selected);
   else {
     if (params.has('trial')) {
       // Old replay links may refer to a trial retired from the published dataset.
-      $('failure').textContent = '요청한 시행은 현재 데이터셋에 없습니다. 지도에는 기본 예시 경로가 표시됩니다.';
+      $('failure').textContent = retiredMessage();
       $('failure').hidden = false;
       $('home').prepend($('failure'));
     }
@@ -463,10 +512,15 @@ async function init() {
     $(location.hash.slice(1)).scrollIntoView({behavior:'instant'});
   }
 }
+function showLoadError() {
+  $('failure').textContent = loadError();
+  $('failure').hidden = false;
+  $('mapState').textContent = t('Check the evaluation data','평가표를 확인해 주세요');
+}
+
+RoseLanguage.init(updateLanguage);
 navigation();
 init().catch(e => {
   console.error(e);
-  $('failure').textContent = loadError;
-  $('failure').hidden = false;
-  $('mapState').textContent = '평가표를 확인해 주세요';
+  showLoadError();
 });

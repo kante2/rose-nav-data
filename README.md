@@ -1,35 +1,33 @@
 # ROSE-Nav Data
 
-**[연구 소개](https://kante2.github.io/ROSE_Nav/) · [데이터셋 열기](https://kante2.github.io/rose-nav-data/) · [정책별 성능](https://kante2.github.io/rose-nav-data/#results) · [확장 평가표](https://kante2.github.io/rose-nav-data/evaluation.html)**
+[Open dataset](https://kante2.github.io/rose-nav-data/?lang=en) · [Policy comparison](https://kante2.github.io/rose-nav-data/?lang=en#results) · [Full results](https://kante2.github.io/rose-nav-data/evaluation.html?lang=en) · [한국어 설명서](./README.ko.md) · [Project](https://kante2.github.io/ROSE_Nav/)
 
-ROSE-Nav와 네 가지 비교 정책을 두 실내 시뮬레이션 환경에서 평가했습니다. 연구 소개 페이지의 30개 질의 실험과 구분해 이 페이지는 60개 질의를 사용한 확장 실험을 다룹니다. 수량 추정(Q1), 물체 찾기(Q2), 순차 이동(Q3)에 사용한 영어 질의와 시행별 결과를 내려받을 수 있습니다. 웹페이지에서 같은 질의와 시드로 정책을 바꾸며 주행 경로와 시간별 관측 범위를 비교할 수 있습니다.
+Explore 60 indoor navigation queries across two simulated homes from the [CMU VLN Challenge](https://www.ai-meets-autonomy.com/cmu-vln-challenge). Compare five policies on counting objects (Q1), finding objects (Q2) and following two-step instructions (Q3). Replay routes for the same query and seed to see how each policy explored the scene. The project overview describes an earlier experiment with 30 queries.
 
-*ROSE-Nav Data contains English navigation queries, scored trials, performance metrics and replay trajectories for five policies in two simulated homes. These are research experiments on two development environments from the [CMU VLN Challenge](https://www.ai-meets-autonomy.com/cmu-vln-challenge).*
+[![Recorded route and results for ROSE-Nav Data](preview.png)](https://kante2.github.io/rose-nav-data/?lang=en)
 
-[![ROSE-Nav Data와 실내 주행 경로](preview.png)](https://kante2.github.io/rose-nav-data/)
+## Downloads
 
-## 데이터 파일
-
-| 다운로드 | 행 단위 | 주요 열 |
+| File | Contents | Key fields |
 | --- | --- | --- |
-| [questions.csv](https://kante2.github.io/rose-nav-data/data/questions.csv) | 환경과 과제별 질의 60개 | question_id, tag, scene, task, query, trials, common_trials |
-| [trials.csv](https://kante2.github.io/rose-nav-data/data/trials.csv) | 채점된 시행 1,090회 | id, question_id, policy, seed, common, 과제별 결과 |
-| [metrics.csv](https://kante2.github.io/rose-nav-data/data/metrics.csv) | 9개 집계 범위와 2개 성공 기준의 지표 3,510행 | scope, weighting, criterion, task, policy, metric, mean, seed_sd, valid_groups, question_sd |
+| [questions.csv](https://kante2.github.io/rose-nav-data/data/questions.csv) | 60 scene-specific queries | question_id, tag, scene, task, query, trials, common_trials |
+| [trials.csv](https://kante2.github.io/rose-nav-data/data/trials.csv) | 1,090 scored trials | id, question_id, policy, seed, common, task outcomes |
+| [metrics.csv](https://kante2.github.io/rose-nav-data/data/metrics.csv) | 3,510 rows covering nine scopes and two success criteria | scope, weighting, criterion, task, policy, metric, mean, seed_sd, valid_groups, question_sd |
 
-세 파일은 UTF-8 CSV입니다. questions와 trials는 question_id로 결합합니다. 버전이나 환경이 다르면 동일 문장도 별도 질의로 셉니다. 서로 다른 영어 문장은 59개입니다. 빈 값은 해당 사항이 없거나 계산에 필요한 정보가 없는 경우입니다. 0은 유효한 값입니다.
+All three files are UTF-8 CSVs. Join queries and trials on `question_id`. The 60 queries contain 59 distinct English prompts because a prompt evaluated in two homes counts separately in each. Blank fields indicate missing or inapplicable values. Zero is a valid score. Switching the interface language preserves the original queries and data.
 
-## 실험 구성
+## Evaluation set
 
-| 환경 | 버전 | Q1 수량 추정 | Q2 물체 찾기 | Q3 순차 이동 | 질의 합계 | 채점 시행 | 공통 시행 |
+| Home | Versions | Q1 | Q2 | Q3 | Queries | Scored trials | Matched trials |
 | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| Home Building 1 | v38 + v48 | 10 | 10 | 10 | **30** | 521 | 510 |
-| Home Building 2 | v39 + v49 | 10 | 10 | 10 | **30** | 569 | 565 |
-| **전체** | | **20** | **20** | **20** | **60** | **1,090** | **1,075** |
+| Home Building 1 | v38 + v48 | 10 | 10 | 10 | 30 | 521 | 510 |
+| Home Building 2 | v39 + v49 | 10 | 10 | 10 | 30 | 569 | 565 |
+| **Total** | | **20** | **20** | **20** | **60** | **1,090** | **1,075** |
 
 <details>
-<summary>버전별 상세 보기</summary>
+<summary>Counts by version</summary>
 
-| 환경 | 버전 | Q1 | Q2 | Q3 | 질의 합계 | 채점 시행 | 공통 시행 |
+| Home | Version | Q1 | Q2 | Q3 | Queries | Scored trials | Matched trials |
 | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
 | Home Building 1 | v38 | 4 | 6 | 5 | 15 | 371 | 360 |
 | Home Building 1 | v48 | 6 | 4 | 5 | 15 | 150 | 150 |
@@ -38,52 +36,49 @@ ROSE-Nav와 네 가지 비교 정책을 두 실내 시뮬레이션 환경에서 
 
 </details>
 
-- 정책은 SysNav, Frontier, Room, Hull, ROSE-Nav R2입니다. 데이터 파일에서 ROSE-Nav R2는 room_hull_R2로 표기합니다.
-- 기존 질의(v38·v39)는 시드 0~4, 신규 질의(v48·v49)는 시드 3·4를 사용했습니다. **신규 질의는 ROSE-Nav 예비 실험에서 선별했습니다.** 정책 간 비교를 해석할 때 이 선별 과정과 서로 다른 시드 수를 고려하세요. 기존 질의와 신규 질의는 각각 base, added로 따로 비교할 수 있습니다.
-- **홈빌딩 1 v48 추가분**은 욕실 세면대 수량, 벽걸이 에어컨이 있는 침실의 화분 수량, 욕실 세면대에서 두 침실 중 한 곳의 화분까지 이동하는 질의입니다. `trials.csv`에서 `question_id`가 `v48-q1-59`, `v48-q1-60`, `v48-q3-61`인 행을 선택하면 세 질의의 30회를 확인할 수 있습니다.
-- **Q2 질의 선정**에서 두 환경 모두 기존 질의 6개와 신규 질의 4개를 사용했습니다. 결과 확인 후 v39의 커피 테이블 위 주전자 질의 1개를 모든 정책과 시드에서 제외했습니다. 이 질의는 25회 모두 성공했고 평균 완료 시간은 18.78초로 홈빌딩 2의 Q2 중 가장 짧았습니다. 기존 재생 링크를 보존하기 위해 제외한 질의의 ID `v39-q2-24`는 재사용하지 않습니다.
-- 개별 버전은 시드별 평균과 표본 표준편차를 제공합니다. 통합 범위는 다섯 정책 모두에서 채점된 환경·과제·질의·시드 조합만 사용합니다. trials.csv에서 common이 True인 행을 고르면 됩니다. 질의마다 같은 가중치를 주고, 조건부 지표는 분자와 분모에 같은 시행 가중치를 적용합니다. 총 15회는 개별 버전에서만 집계했습니다.
-- 이 자료는 두 개발 환경에서 수행한 자체 연구 결과입니다. 다른 환경과 공식 대회 평가로 일반화할 때는 추가 검증이 필요합니다.
+The policies are SysNav, Frontier, Room, Hull and ROSE-Nav R2 (`room_hull_R2`). The original queries (v38 and v39) used seeds 0–4. **We selected added queries in ROSE-Nav pilot runs** and evaluated them on seeds 3 and 4 (v48 and v49). These selection and seed differences matter when comparing policies. Use the Original and Added filters to inspect the sets separately. Results cover two development environments. Generalization to new environments or official challenge trials requires additional evaluation.
 
-## 평균과 표준편차
+The last three v48 queries concern bathroom sinks, plants in a bedroom with a wall-mounted air conditioner and navigation from a sink to a bedroom plant. Their 30 trials have IDs `v48-q1-59`, `v48-q1-60` and `v48-q3-61` in the `question_id` column.
 
-통합 표는 **평균 ± 질의 간 표준편차**를 표시합니다. 같은 환경과 과제의 한 질의에 대해 공통 시드의 결과를 모아 지표값 하나를 구합니다. 각 질의의 지표값을 한 번씩 사용해 표본 표준편차를 계산합니다. 개별 버전은 시드별 지표값의 표본 표준편차를 표시합니다.
+Each home has six original and four added Q2 queries. After reviewing the results, we excluded the v39 coffee-table kettle query across all policies and seeds. It succeeded in all 25 trials and had the shortest mean completion time among HB2 Q2 queries (18.78 s). The retired ID `v39-q2-24` remains unused to preserve old replay links.
 
-| 집계 방식 | CSV의 weighting | 표준편차 열 | valid_groups |
+## Means and standard deviations
+
+Combined results keep the home, task, query and seed combinations scored for all five policies. Filter `trials.csv` on `common=True` to reproduce this selection. The other 15 scored trials contribute to individual versions only. Each query receives equal weight in combined results. For conditional metrics the same trial weights apply to the numerator and denominator.
+
+| Default view | weighting | SD field | valid_groups |
 | --- | --- | --- | --- |
-| 통합 기본값 | question | question_sd | 유효한 질의 수 |
-| 개별 버전 기본값 | seed | seed_sd | 유효한 시드 수 |
+| Combined | question | question_sd | Queries with valid scores |
+| Single version | seed | seed_sd | Seeds with valid scores |
 
-해당 지표의 평균을 표시할 수 있고 유효한 값이 두 개 이상일 때만 표준편차를 제공합니다. 비율의 단위는 평균이 %, 표준편차가 %p입니다. 시간은 초, MAE는 개수입니다. AT, MAE, 조건부 SR은 조건을 충족한 시행을 기준으로 기존 평균을 유지합니다. 이 지표들의 질의 간 표준편차는 각 질의에서 구한 유효한 조건부 지표값의 산포를 나타냅니다.
+For combined results we compute one score per query from its matched seeds, then the sample SD of these scores. Individual versions report the sample SD across seeds. An SD requires a defined mean and at least two valid groups. Rates use percent for the mean and percentage points for the SD. Time is in seconds and MAE is in objects. For AT, MAE and conditional SR, the mean uses eligible trials and each query with a defined conditional score contributes once to the SD across queries.
 
-## 시행별 열과 평가 기준
+## Scoring and trial fields
 
-| 열 | 의미 |
+| Fields | Meaning |
 | --- | --- |
-| gt, pred, valid_response, correct, abs_err, tau | Q1 정답 수량, 응답 수량, 응답 유효 여부, 정답 여부, 절대 오차, 응답 시간(초)입니다. 정확도는 제출한 수량으로 채점하며, 지정된 방에서 물체를 검출했는지는 별도로 판정하지 않습니다. 미응답·무효 응답의 시간은 600초로 처리합니다. |
-| s_near, s_strict | Q2·Q3의 600초 내 성공 여부입니다. near는 2m 이내의 근접 성공을 포함하며 strict는 기존 정답 판정만 반영합니다. |
-| path_length_m, elapsed_s | Q2·Q3 이동 거리(m)와 경과 시간(초)입니다. 성공한 시행만 AT에 반영합니다. |
-| loc, distance | Q2에서 600초 이내 최초 제출 위치의 0.5m 이내 성공 여부와 가장 가까운 허용 물체 중심까지의 3D 거리(m)입니다. |
-| first_near, first_strict, entry | Q3 첫 단계 성공 여부와 첫 목표 방 진입 시간(초)입니다. 방 밖에서 출발한 시행만 진입 시간을 평가하고 미진입은 600초입니다. |
-| ofc_pct | 전체 저장 경로와 모든 정답 후보로 계산한 기존 OFC입니다. |
-| coverage, auc | 기존 R 평가의 2D OFC(T)와 정규화한 AUC입니다. |
-| planar_coverage, planar_auc | 높이 반영 평가와 동일한 정답 물체 목록을 사용한 2D OFC(T)와 AUC입니다. |
-| height_coverage, height_auc | 카메라와 물체의 높이를 반영한 OFC(T)와 AUC입니다. |
+| gt, pred, valid_response, correct, abs_err, tau | Q1 ground-truth count, submitted count, validity, exact match, absolute error and response time. Missing or invalid answers take 600 s. The score compares counts. It does not separately verify detection in the named room. |
+| s_near, s_strict | Q2 and Q3 success within 600 s. Near includes successes within 2 m. Strict uses the original success criterion. |
+| path_length_m, elapsed_s | Q2 and Q3 distance in meters and elapsed time in seconds. AT averages successful trials only. |
+| loc, distance | Q2 first 3D position submitted within 600 s, scored at 0.5 m from the closest acceptable object center, and its distance in meters. |
+| first_near, first_strict, entry | Q3 first-goal success and time to enter the first goal room. Entry time applies to trials starting outside that room, with 600 s assigned for no entry. |
+| ofc_pct | Original object footprint coverage (OFC) over the entire recorded route and all acceptable objects. |
+| coverage, auc | Original 2D OFC(T) and normalized AUC. |
+| planar_coverage, planar_auc | 2D OFC(T) and AUC using the same ground-truth objects as the height-aware model. |
+| height_coverage, height_auc | OFC(T) and AUC accounting for camera and object height. |
 
-### Q3 순차 이동
+Q3 **final SR** requires reaching both goals in order. [Q3 stages](https://kante2.github.io/rose-nav-data/?lang=en&stat=steps#results) reports room entry time, stage 1 SR and conditional SR. Conditional SR measures second-goal success among trials that reached the first goal.
 
-기본 표의 **최종 SR**은 두 목표에 순서대로 도달한 비율입니다. [Q3 단계별 분석](https://kante2.github.io/rose-nav-data/?stat=steps#results)과 확장 평가표의 같은 이름을 가진 펼침 항목에서 첫 목표 방 진입 시간, 1단계 성공률과 조건부 성공률을 볼 수 있습니다. 조건부 성공률은 첫 목표에 도달한 시행 중 두 번째 목표까지 성공한 비율입니다. `metrics.csv`의 지표명은 각각 `Entry`, `First`, `Conditional`입니다.
+## Interpreting coverage
 
-### 관측 기회 해석
+OFC(T) measures the fraction of target footprint points with a viewing opportunity within the time budget. AUC is the time average of cumulative coverage, so earlier observations score higher. Both use a 0–100 scale. Q1 and Q2 use up to 420 s of exploration. Q3 uses 600 s across both stages. When any one of several objects qualifies, each visibility model uses the highest-AUC object per stage for both measures. Ties favor higher OFC(T), then the smaller ID.
 
-OFC(T)는 제한 시간 안에 관측 기회가 있었던 목표 물체의 외곽점 비율입니다. AUC는 이 비율의 시간 평균으로, 같은 범위를 더 일찍 관측할수록 커집니다. 모두 0~100 단위입니다. Q1·Q2는 탐사 구간 최대 420초, Q3는 두 단계 합산 최대 600초를 사용합니다. 여러 정답 중 하나를 허용하면 각 평가 방식에서 단계별로 AUC가 가장 큰 후보를 골라 OFC(T)도 계산합니다. 실제 제출한 물체와 다를 수 있습니다.
+To isolate the effect of height, compare matched-ground-truth 2D coverage with height-aware coverage. Both include object IDs 85 and 213 for the 25 red pillow trials in Home Building 2. The original 2D evaluation lacked these IDs and has blank coverage fields for those trials. Task success is unchanged.
 
-**높이의 영향은 동일 GT의 2D 값과 높이 반영 값을 비교해 해석합니다.** 두 방식 모두 Home Building 2의 빨간 베개 질의 25회에 물체 ID 85와 213을 사용합니다. 기존 R의 2D 값은 이 물체 ID가 누락돼 해당 시행에서 비어 있습니다. 과제의 성공 판정은 그대로 유지했습니다.
+The 2D model projects the point cloud at heights of 0.35–0.80 m onto the floor plane. The height-aware model traces rays from the camera at 0.85 m to footprint points at the object’s center height. A structural wall or a point within ±5 cm of the ray height in an intervening 5 cm cell blocks the ray. These metrics estimate geometric viewing opportunities. They do not check vertical field of view, image visibility or actual detection.
 
-2D 방식은 높이 0.35~0.80m의 점군을 평면에 투영합니다. 높이 반영 방식은 카메라 높이 0.85m에서 물체 중심 높이의 외곽점까지 시선을 잇습니다. 5cm 격자의 중간 칸에 구조 벽이 있거나 시선 높이 ±5cm 이내에 점군이 있으면 시선이 차단됩니다. 이 보조 지표는 저장된 경로에서 기하학적 관측 기회를 추정합니다. 카메라의 수직 시야각은 별도로 검사하지 않으며, 실제 영상에서의 가시성이나 물체 검출을 보장하지 않습니다. 자세한 산식은 확장 평가표의 **계산 기준**에서 확인할 수 있습니다.
+## Replaying and downloading routes
 
-## 주행 경로
+Select a query, seed and policy in [Replay](https://kante2.github.io/rose-nav-data/?lang=en#replay) and choose **Route CSV** for relative times in seconds and planar coordinates in meters. The white dot marks the start and the pink dot tracks the robot. The last recorded position can precede the actual answer or completion time.
 
-[주행 재생](https://kante2.github.io/rose-nav-data/#replay)에서 과제, 시드, 정책을 선택하고 **경로 CSV**를 누르면 상대 시각(초)과 평면 좌표(m)를 받습니다. 웹페이지의 분홍 점은 재생 위치, 흰 점은 출발 위치입니다. 위치 표본의 마지막 시각은 실제 응답·완료 시각과 다를 수 있습니다.
-
-시각화용 routes 폴더에는 질의별 JSON이 있습니다. 시행 id에 대응하는 각 표본은 [상대 시각(0.01초), x(cm), y(cm)]이며 정지 구간에서는 양 끝 표본을 유지합니다. data/evaluation.json의 curve(기존 R), planar_curve(동일 GT의 2D), height_curve(높이 반영)는 [시간(초), 관측 비율 증가량(%p)]을 기록합니다. planar_curve가 생략된 시행은 curve와 동일합니다. 지도는 두 홈빌딩의 실내 점군을 시각화용으로 축소한 것입니다.
+The `routes` folder holds one JSON file per query. Each trial ID maps to samples of [relative time in hundredths of a second, x in cm, y in cm]. Stops retain both endpoints. In `data/evaluation.json`, `curve`, `planar_curve` and `height_curve` store [time in seconds, coverage increment in percentage points]. An omitted `planar_curve` matches `curve`. The maps use downsampled indoor point clouds for visualization.

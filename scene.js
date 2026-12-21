@@ -1,3 +1,4 @@
+const {t} = RoseLanguage;
 const el = id => document.getElementById(id);
 const clamp = (x, lo, hi) => Math.max(lo, Math.min(x, hi));
 const stamp = t => [Math.floor(t / 60), Math.floor(t % 60)].map(n => String(n).padStart(2, '0')).join(':');
@@ -17,7 +18,7 @@ function parsePath(points) {
       samples.push({t, x: x * 100, y: y * 100});
     }
   }
-  if (!samples.length) throw new Error('빈 경로');
+  if (!samples.length) throw new Error('Empty route');
   return samples;
 }
 
@@ -48,7 +49,7 @@ export class Scene {
     this.drawRoute();
     el('playBtn').disabled = el('progress').disabled = true;
     el('mapState').hidden = false;
-    el('mapState').textContent = '주행 기록 불러오는 중';
+    this.localize();
     if (!this.cache.has(house)) this.cache.set(house, readCloud('./' + encodeURIComponent(house) + '.bin'));
     const [map, route] = await Promise.allSettled([this.cache.get(house), positions.then(parsePath)]);
     if (token !== this.request) return;
@@ -60,7 +61,7 @@ export class Scene {
     el('playBtn').disabled = el('progress').disabled = !this.end;
     el('progress').max = this.end;
     el('mapState').hidden = !!this.xyz && !!this.path.length;
-    el('mapState').textContent = !this.path.length ? '이 시행의 경로 파일이 없습니다' : '실내 지도 파일이 없습니다';
+    this.localize();
     this.redraw();
     if (this.autoplay) this.play();
   }
@@ -166,12 +167,21 @@ export class Scene {
     ctx.restore();
   }
 
+  localize() {
+    const play = this.frame ? t('Pause','일시 정지') : t('Play route','경로 재생');
+    el('playBtn').setAttribute('aria-label', el('playBtn').title = play);
+    if (this.request) {
+      el('mapState').textContent = el('mapState').hidden ? '' : this.busy ? t('Loading route','주행 기록 불러오는 중') :
+        !this.path.length ? t('No route for this trial','이 시행의 경로 파일이 없습니다') : t('Map unavailable','실내 지도 파일이 없습니다');
+    }
+  }
+
   pause() {
     this.autoplay = false;
     cancelAnimationFrame(this.frame);
     this.frame = null;
     el('playBtn').querySelector('use').setAttribute('href', '#play');
-    el('playBtn').setAttribute('aria-label', el('playBtn').title = '경로 재생');
+    this.localize();
   }
 
   play() {
@@ -189,7 +199,7 @@ export class Scene {
     };
     this.frame = requestAnimationFrame(step);
     el('playBtn').querySelector('use').setAttribute('href', '#pause');
-    el('playBtn').setAttribute('aria-label', el('playBtn').title = '일시 정지');
+    this.localize();
   }
 
   controls() {
