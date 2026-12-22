@@ -341,7 +341,7 @@ function navigation() {
   $('menuButton').onclick = () => toggle(!$('nav').classList.contains('open'));
   $('nav').onclick = () => toggle(false);
   document.addEventListener('keydown', e => { if (e.key === 'Escape') toggle(false); });
-  const links = all('#nav a');
+  const links = all('#nav a[href^="#"]');
   function active() {
     const current = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2 ?
       links.at(-1) : links.filter(a => $(a.hash.slice(1)).getBoundingClientRect().top < 115).at(-1) || links[0];
@@ -454,6 +454,7 @@ function dataSummary(tags) {
 }
 
 function localizeFilters(tags, scope, version) {
+  all('.sensitivityLink').forEach(a => a.href = languageLink('./sensitivity.html'));
   const scopes = scopeLabels();
   options('scope', Object.entries(scopes).filter(([k]) => db.views[k]), scope);
   options('version', tags.map(tag => [tag,scopes[tag]]), version);

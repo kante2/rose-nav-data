@@ -1,0 +1,217 @@
+﻿setting,lambda_object,alpha_room,alpha_view_deg,map_resolution_m,question_id,scene,task,seed,query,success,elapsed_s,tau,abs_err,valid_response,gt,pred,ofc_pct,auc
+baseline,5,0.7,45,0.2,v38-q1-03,home_building_1,Q1,3,How many floor-standing air conditioners are in the bedroom?,0,428.8,428.8,1,1,1,0,30.0,7.074285714285715
+lambda3,3,0.7,45,0.2,v38-q1-03,home_building_1,Q1,3,How many floor-standing air conditioners are in the bedroom?,0,427.9,427.9,1,1,1,0,0.0,0.0
+lambda7,7,0.7,45,0.2,v38-q1-03,home_building_1,Q1,3,How many floor-standing air conditioners are in the bedroom?,1,435.0,435.0,0,1,1,1,30.0,13.417142857142858
+room05,5,0.5,45,0.2,v38-q1-03,home_building_1,Q1,3,How many floor-standing air conditioners are in the bedroom?,0,425.1,425.1,1,1,1,0,0.0,0.0
+room09,5,0.9,45,0.2,v38-q1-03,home_building_1,Q1,3,How many floor-standing air conditioners are in the bedroom?,1,287.9,287.9,0,1,1,1,30.0,12.60357142857143
+view30,5,0.7,30,0.2,v38-q1-03,home_building_1,Q1,3,How many floor-standing air conditioners are in the bedroom?,1,339.6,339.6,0,1,1,1,0.0,0.0
+view60,5,0.7,60,0.2,v38-q1-03,home_building_1,Q1,3,How many floor-standing air conditioners are in the bedroom?,0,425.0,425.0,1,1,1,0,0.0,0.0
+lambda3,3,0.7,45,0.2,v38-q1-03,home_building_1,Q1,4,How many floor-standing air conditioners are in the bedroom?,0,430.9,430.9,1,1,1,0,30.0,1.3754761904761903
+lambda7,7,0.7,45,0.2,v38-q1-03,home_building_1,Q1,4,How many floor-standing air conditioners are in the bedroom?,0,427.2,427.2,1,1,1,0,30.0,8.480714285714289
+room05,5,0.5,45,0.2,v38-q1-03,home_building_1,Q1,4,How many floor-standing air conditioners are in the bedroom?,0,426.5,426.5,1,1,1,0,30.0,17.075714285714287
+room09,5,0.9,45,0.2,v38-q1-03,home_building_1,Q1,4,How many floor-standing air conditioners are in the bedroom?,0,435.3,435.3,1,1,1,0,30.0,10.332857142857147
+view30,5,0.7,30,0.2,v38-q1-03,home_building_1,Q1,4,How many floor-standing air conditioners are in the bedroom?,1,198.9,198.9,0,1,1,1,30.0,21.26690476190476
+view60,5,0.7,60,0.2,v38-q1-03,home_building_1,Q1,4,How many floor-standing air conditioners are in the bedroom?,1,139.7,139.7,0,1,1,1,30.0,25.089285714285715
+baseline,5,0.7,45,0.2,v38-q1-03,home_building_1,Q1,4,How many floor-standing air conditioners are in the bedroom?,0,430.0,430.0,1,1,1,0,30.0,23.368809523809524
+lambda7,7,0.7,45,0.2,v38-q2-10,home_building_1,Q2,3,Find the towel in the bathroom.,1,198.9,,,,,,100.0,53.80714285714285
+room05,5,0.5,45,0.2,v38-q2-10,home_building_1,Q2,3,Find the towel in the bathroom.,1,147.4,,,,,,100.0,73.64047619047619
+room09,5,0.9,45,0.2,v38-q2-10,home_building_1,Q2,3,Find the towel in the bathroom.,1,66.0,,,,,,100.0,86.76071428571429
+view30,5,0.7,30,0.2,v38-q2-10,home_building_1,Q2,3,Find the towel in the bathroom.,1,113.7,,,,,,100.0,75.21904761904761
+view60,5,0.7,60,0.2,v38-q2-10,home_building_1,Q2,3,Find the towel in the bathroom.,1,105.5,,,,,,100.0,76.64761904761906
+baseline,5,0.7,45,0.2,v38-q2-10,home_building_1,Q2,3,Find the towel in the bathroom.,1,129.1,,,,,,100.0,71.22619047619048
+lambda3,3,0.7,45,0.2,v38-q2-10,home_building_1,Q2,3,Find the towel in the bathroom.,1,257.1,,,,,,100.0,42.32142857142857
+room05,5,0.5,45,0.2,v38-q2-10,home_building_1,Q2,4,Find the towel in the bathroom.,0,657.8,,,,,,0.0,0.0
+room09,5,0.9,45,0.2,v38-q2-10,home_building_1,Q2,4,Find the towel in the bathroom.,1,293.2,,,,,,100.0,53.135714285714286
+view30,5,0.7,30,0.2,v38-q2-10,home_building_1,Q2,4,Find the towel in the bathroom.,1,169.4,,,,,,100.0,64.09047619047618
+view60,5,0.7,60,0.2,v38-q2-10,home_building_1,Q2,4,Find the towel in the bathroom.,1,94.2,,,,,,100.0,80.4952380952381
+baseline,5,0.7,45,0.2,v38-q2-10,home_building_1,Q2,4,Find the towel in the bathroom.,1,190.8,,,,,,100.0,57.26904761904762
+lambda3,3,0.7,45,0.2,v38-q2-10,home_building_1,Q2,4,Find the towel in the bathroom.,1,420.6,,,,,,100.0,1.5904761904761866
+lambda7,7,0.7,45,0.2,v38-q2-10,home_building_1,Q2,4,Find the towel in the bathroom.,1,244.7,,,,,,100.0,51.19166666666667
+room09,5,0.9,45,0.2,v38-q3-14,home_building_1,Q3,3,First go to the towel in the bathroom and go to the blue chair next to the bed in the bedroom.,1,450.4,,,,,,62.5,49.013333333333335
+view30,5,0.7,30,0.2,v38-q3-14,home_building_1,Q3,3,First go to the towel in the bathroom and go to the blue chair next to the bed in the bedroom.,1,384.3,,,,,,75.0,53.486180555555556
+view60,5,0.7,60,0.2,v38-q3-14,home_building_1,Q3,3,First go to the towel in the bathroom and go to the blue chair next to the bed in the bedroom.,1,191.9,,,,,,75.0,56.450833333333335
+baseline,5,0.7,45,0.2,v38-q3-14,home_building_1,Q3,3,First go to the towel in the bathroom and go to the blue chair next to the bed in the bedroom.,1,177.0,,,,,,70.83333333333333,57.70104166666667
+lambda3,3,0.7,45,0.2,v38-q3-14,home_building_1,Q3,3,First go to the towel in the bathroom and go to the blue chair next to the bed in the bedroom.,1,315.3,,,,,,66.66666666666667,36.47861111111111
+lambda7,7,0.7,45,0.2,v38-q3-14,home_building_1,Q3,3,First go to the towel in the bathroom and go to the blue chair next to the bed in the bedroom.,1,218.5,,,,,,75.0,54.41416666666666
+room05,5,0.5,45,0.2,v38-q3-14,home_building_1,Q3,3,First go to the towel in the bathroom and go to the blue chair next to the bed in the bedroom.,1,417.1,,,,,,87.5,55.094791666666666
+view30,5,0.7,30,0.2,v38-q3-14,home_building_1,Q3,4,First go to the towel in the bathroom and go to the blue chair next to the bed in the bedroom.,1,235.7,,,,,,75.0,54.314166666666665
+view60,5,0.7,60,0.2,v38-q3-14,home_building_1,Q3,4,First go to the towel in the bathroom and go to the blue chair next to the bed in the bedroom.,0,148.3,,,,,,50.0,42.634166666666665
+baseline,5,0.7,45,0.2,v38-q3-14,home_building_1,Q3,4,First go to the towel in the bathroom and go to the blue chair next to the bed in the bedroom.,0,354.5,,,,,,0.0,0.0
+lambda3,3,0.7,45,0.2,v38-q3-14,home_building_1,Q3,4,First go to the towel in the bathroom and go to the blue chair next to the bed in the bedroom.,1,326.9,,,,,,66.66666666666667,54.084513888888885
+lambda7,7,0.7,45,0.2,v38-q3-14,home_building_1,Q3,4,First go to the towel in the bathroom and go to the blue chair next to the bed in the bedroom.,1,480.8,,,,,,87.5,60.433611111111105
+room05,5,0.5,45,0.2,v38-q3-14,home_building_1,Q3,4,First go to the towel in the bathroom and go to the blue chair next to the bed in the bedroom.,1,393.8,,,,,,83.33333333333334,42.64319444444445
+room09,5,0.9,45,0.2,v38-q3-14,home_building_1,Q3,4,First go to the towel in the bathroom and go to the blue chair next to the bed in the bedroom.,1,75.5,,,,,,62.5,57.786458333333336
+view60,5,0.7,60,0.2,v39-q1-18,home_building_2,Q1,3,How many red pillows are on the sofa?,1,144.1,144.1,0,1,2,2,50.0,40.17666666666666
+baseline,5,0.7,45,0.2,v39-q1-18,home_building_2,Q1,3,How many red pillows are on the sofa?,0,431.6,431.6,1,1,2,3,55.0,45.41178571428571
+lambda3,3,0.7,45,0.2,v39-q1-18,home_building_2,Q1,3,How many red pillows are on the sofa?,1,245.3,245.3,0,1,2,2,55.0,45.71535714285714
+lambda7,7,0.7,45,0.2,v39-q1-18,home_building_2,Q1,3,How many red pillows are on the sofa?,0,138.3,138.3,1,1,2,3,60.0,51.593452380952385
+room05,5,0.5,45,0.2,v39-q1-18,home_building_2,Q1,3,How many red pillows are on the sofa?,1,145.8,145.8,0,1,2,2,65.0,54.471428571428575
+room09,5,0.9,45,0.2,v39-q1-18,home_building_2,Q1,3,How many red pillows are on the sofa?,0,181.2,181.2,1,1,2,3,45.0,39.15821428571428
+view30,5,0.7,30,0.2,v39-q1-18,home_building_2,Q1,3,How many red pillows are on the sofa?,1,127.9,127.9,0,1,2,2,50.0,42.92
+baseline,5,0.7,45,0.2,v39-q1-18,home_building_2,Q1,4,How many red pillows are on the sofa?,1,129.0,129.0,0,1,2,2,60.0,51.888333333333335
+lambda3,3,0.7,45,0.2,v39-q1-18,home_building_2,Q1,4,How many red pillows are on the sofa?,1,182.6,182.6,0,1,2,2,40.0,35.78142857142858
+lambda7,7,0.7,45,0.2,v39-q1-18,home_building_2,Q1,4,How many red pillows are on the sofa?,1,211.3,211.3,0,1,2,2,65.0,56.78297619047619
+room05,5,0.5,45,0.2,v39-q1-18,home_building_2,Q1,4,How many red pillows are on the sofa?,0,145.5,145.5,1,1,2,3,65.0,56.349285714285706
+room09,5,0.9,45,0.2,v39-q1-18,home_building_2,Q1,4,How many red pillows are on the sofa?,1,85.2,85.2,0,1,2,2,40.0,37.150357142857146
+view30,5,0.7,30,0.2,v39-q1-18,home_building_2,Q1,4,How many red pillows are on the sofa?,1,122.7,122.7,0,1,2,2,65.0,55.8575
+view60,5,0.7,60,0.2,v39-q1-18,home_building_2,Q1,4,How many red pillows are on the sofa?,0,164.3,164.3,1,1,2,3,50.0,46.424166666666665
+lambda3,3,0.7,45,0.2,v39-q2-26,home_building_2,Q2,3,Find the sink below the mirror in the bathroom.,1,114.9,,,,,,53.84615384615385,41.06849816849817
+lambda7,7,0.7,45,0.2,v39-q2-26,home_building_2,Q2,3,Find the sink below the mirror in the bathroom.,1,332.3,,,,,,53.84615384615385,44.35695970695971
+room05,5,0.5,45,0.2,v39-q2-26,home_building_2,Q2,3,Find the sink below the mirror in the bathroom.,0,649.6,,,,,,53.84615384615385,35.964835164835165
+room09,5,0.9,45,0.2,v39-q2-26,home_building_2,Q2,3,Find the sink below the mirror in the bathroom.,1,115.1,,,,,,53.84615384615385,41.70732600732601
+view30,5,0.7,30,0.2,v39-q2-26,home_building_2,Q2,3,Find the sink below the mirror in the bathroom.,0,654.4,,,,,,53.84615384615385,37.51410256410257
+view60,5,0.7,60,0.2,v39-q2-26,home_building_2,Q2,3,Find the sink below the mirror in the bathroom.,1,123.8,,,,,,53.84615384615385,43.13095238095238
+baseline,5,0.7,45,0.2,v39-q2-26,home_building_2,Q2,3,Find the sink below the mirror in the bathroom.,0,648.1,,,,,,53.84615384615385,41.63956043956044
+lambda7,7,0.7,45,0.2,v39-q2-26,home_building_2,Q2,4,Find the sink below the mirror in the bathroom.,0,427.7,,,,,,53.84615384615385,37.99084249084249
+room05,5,0.5,45,0.2,v39-q2-26,home_building_2,Q2,4,Find the sink below the mirror in the bathroom.,0,653.3,,,,,,53.84615384615385,13.17875457875458
+room09,5,0.9,45,0.2,v39-q2-26,home_building_2,Q2,4,Find the sink below the mirror in the bathroom.,1,400.0,,,,,,53.84615384615385,29.35347985347985
+view30,5,0.7,30,0.2,v39-q2-26,home_building_2,Q2,4,Find the sink below the mirror in the bathroom.,1,371.4,,,,,,53.84615384615385,33.935531135531136
+view60,5,0.7,60,0.2,v39-q2-26,home_building_2,Q2,4,Find the sink below the mirror in the bathroom.,1,210.7,,,,,,53.84615384615385,29.052014652014655
+baseline,5,0.7,45,0.2,v39-q2-26,home_building_2,Q2,4,Find the sink below the mirror in the bathroom.,1,108.2,,,,,,53.84615384615385,41.056776556776555
+lambda3,3,0.7,45,0.2,v39-q2-26,home_building_2,Q2,4,Find the sink below the mirror in the bathroom.,0,438.7,,,,,,53.84615384615385,29.73846153846154
+room05,5,0.5,45,0.2,v39-q3-32,home_building_2,Q3,3,"First go to the sofa in the living room, then go to a lamp on a nightstand in either bedroom.",1,124.4,,,,,,31.547619047619047,28.014384920634924
+room09,5,0.9,45,0.2,v39-q3-32,home_building_2,Q3,3,"First go to the sofa in the living room, then go to a lamp on a nightstand in either bedroom.",1,122.6,,,,,,44.04761904761905,38.46287698412698
+view30,5,0.7,30,0.2,v39-q3-32,home_building_2,Q3,3,"First go to the sofa in the living room, then go to a lamp on a nightstand in either bedroom.",0,269.1,,,,,,25.0,19.931944444444444
+view60,5,0.7,60,0.2,v39-q3-32,home_building_2,Q3,3,"First go to the sofa in the living room, then go to a lamp on a nightstand in either bedroom.",1,147.1,,,,,,23.214285714285715,20.197837301587303
+baseline,5,0.7,45,0.2,v39-q3-32,home_building_2,Q3,3,"First go to the sofa in the living room, then go to a lamp on a nightstand in either bedroom.",1,107.4,,,,,,31.547619047619047,28.417440476190478
+lambda3,3,0.7,45,0.2,v39-q3-32,home_building_2,Q3,3,"First go to the sofa in the living room, then go to a lamp on a nightstand in either bedroom.",1,124.6,,,,,,40.476190476190474,34.68365079365079
+lambda7,7,0.7,45,0.2,v39-q3-32,home_building_2,Q3,3,"First go to the sofa in the living room, then go to a lamp on a nightstand in either bedroom.",1,91.8,,,,,,23.214285714285715,21.112906746031747
+room09,5,0.9,45,0.2,v39-q3-32,home_building_2,Q3,4,"First go to the sofa in the living room, then go to a lamp on a nightstand in either bedroom.",1,140.4,,,,,,29.166666666666668,25.753799603174603
+view30,5,0.7,30,0.2,v39-q3-32,home_building_2,Q3,4,"First go to the sofa in the living room, then go to a lamp on a nightstand in either bedroom.",1,165.3,,,,,,30.357142857142858,26.286746031746034
+view60,5,0.7,60,0.2,v39-q3-32,home_building_2,Q3,4,"First go to the sofa in the living room, then go to a lamp on a nightstand in either bedroom.",0,196.1,,,,,,10.714285714285714,10.60015873015873
+baseline,5,0.7,45,0.2,v39-q3-32,home_building_2,Q3,4,"First go to the sofa in the living room, then go to a lamp on a nightstand in either bedroom.",1,116.3,,,,,,32.73809523809524,29.463730158730158
+lambda3,3,0.7,45,0.2,v39-q3-32,home_building_2,Q3,4,"First go to the sofa in the living room, then go to a lamp on a nightstand in either bedroom.",1,127.5,,,,,,23.214285714285715,20.45483134920635
+lambda7,7,0.7,45,0.2,v39-q3-32,home_building_2,Q3,4,"First go to the sofa in the living room, then go to a lamp on a nightstand in either bedroom.",1,100.2,,,,,,23.214285714285715,21.024136904761907
+room05,5,0.5,45,0.2,v39-q3-32,home_building_2,Q3,4,"First go to the sofa in the living room, then go to a lamp on a nightstand in either bedroom.",1,115.8,,,,,,35.714285714285715,30.950793650793653
+view30,5,0.7,30,0.2,v48-q1-36,home_building_1,Q1,3,How many coffee tables are in the living room?,0,420.4,420.4,1,1,1,0,100.0,38.58382936507937
+view60,5,0.7,60,0.2,v48-q1-36,home_building_1,Q1,3,How many coffee tables are in the living room?,0,420.4,420.4,1,1,1,0,79.16666666666667,39.714087301587305
+baseline,5,0.7,45,0.2,v48-q1-36,home_building_1,Q1,3,How many coffee tables are in the living room?,1,425.0,425.0,0,1,1,1,100.0,83.24196428571429
+lambda3,3,0.7,45,0.2,v48-q1-36,home_building_1,Q1,3,How many coffee tables are in the living room?,1,287.6,287.6,0,1,1,1,100.0,78.79126984126985
+lambda7,7,0.7,45,0.2,v48-q1-36,home_building_1,Q1,3,How many coffee tables are in the living room?,1,53.2,53.2,0,1,1,1,0.0,0.0
+room05,5,0.5,45,0.2,v48-q1-36,home_building_1,Q1,3,How many coffee tables are in the living room?,1,429.7,429.7,0,1,1,1,100.0,61.074603174603176
+room09,5,0.9,45,0.2,v48-q1-36,home_building_1,Q1,3,How many coffee tables are in the living room?,0,420.7,420.7,1,1,1,0,87.5,43.64890873015872
+view60,5,0.7,60,0.2,v48-q1-36,home_building_1,Q1,4,How many coffee tables are in the living room?,1,425.2,425.2,0,1,1,1,100.0,83.40982142857142
+baseline,5,0.7,45,0.2,v48-q1-36,home_building_1,Q1,4,How many coffee tables are in the living room?,1,424.7,424.7,0,1,1,1,91.66666666666667,75.70019841269841
+lambda3,3,0.7,45,0.2,v48-q1-36,home_building_1,Q1,4,How many coffee tables are in the living room?,0,421.2,421.2,1,1,1,0,100.0,45.16160714285714
+lambda7,7,0.7,45,0.2,v48-q1-36,home_building_1,Q1,4,How many coffee tables are in the living room?,1,426.5,426.5,0,1,1,1,87.5,62.45357142857142
+room05,5,0.5,45,0.2,v48-q1-36,home_building_1,Q1,4,How many coffee tables are in the living room?,1,426.2,426.2,0,1,1,1,100.0,84.90853174603174
+room09,5,0.9,45,0.2,v48-q1-36,home_building_1,Q1,4,How many coffee tables are in the living room?,0,420.5,420.5,1,1,1,0,100.0,78.08363095238096
+view30,5,0.7,30,0.2,v48-q1-36,home_building_1,Q1,4,How many coffee tables are in the living room?,0,420.4,420.4,1,1,1,2,100.0,70.18998015873017
+baseline,5,0.7,45,0.2,v48-q2-40,home_building_1,Q2,3,Find a potted plant in the living room.,1,440.5,,,,,,70.0,63.81452380952381
+lambda3,3,0.7,45,0.2,v48-q2-40,home_building_1,Q2,3,Find a potted plant in the living room.,1,474.1,,,,,,70.0,63.92523809523809
+lambda7,7,0.7,45,0.2,v48-q2-40,home_building_1,Q2,3,Find a potted plant in the living room.,1,448.2,,,,,,55.55555555555556,46.1878306878307
+room05,5,0.5,45,0.2,v48-q2-40,home_building_1,Q2,3,Find a potted plant in the living room.,1,474.8,,,,,,70.0,52.870000000000005
+room09,5,0.9,45,0.2,v48-q2-40,home_building_1,Q2,3,Find a potted plant in the living room.,1,451.5,,,,,,70.0,56.21142857142856
+view30,5,0.7,30,0.2,v48-q2-40,home_building_1,Q2,3,Find a potted plant in the living room.,1,448.3,,,,,,70.0,53.23690476190476
+view60,5,0.7,60,0.2,v48-q2-40,home_building_1,Q2,3,Find a potted plant in the living room.,1,470.9,,,,,,57.142857142857146,43.50578231292517
+lambda3,3,0.7,45,0.2,v48-q2-40,home_building_1,Q2,4,Find a potted plant in the living room.,1,476.7,,,,,,70.0,64.06238095238095
+lambda7,7,0.7,45,0.2,v48-q2-40,home_building_1,Q2,4,Find a potted plant in the living room.,1,468.9,,,,,,70.0,59.74976190476191
+room05,5,0.5,45,0.2,v48-q2-40,home_building_1,Q2,4,Find a potted plant in the living room.,1,460.9,,,,,,70.0,63.85928571428572
+room09,5,0.9,45,0.2,v48-q2-40,home_building_1,Q2,4,Find a potted plant in the living room.,1,448.5,,,,,,70.0,66.03690476190476
+view30,5,0.7,30,0.2,v48-q2-40,home_building_1,Q2,4,Find a potted plant in the living room.,1,447.8,,,,,,70.0,63.049285714285716
+view60,5,0.7,60,0.2,v48-q2-40,home_building_1,Q2,4,Find a potted plant in the living room.,1,455.4,,,,,,46.666666666666664,43.843809523809526
+baseline,5,0.7,45,0.2,v48-q2-40,home_building_1,Q2,4,Find a potted plant in the living room.,1,459.7,,,,,,60.0,57.224603174603175
+lambda7,7,0.7,45,0.2,v48-q3-43,home_building_1,Q3,3,"First go to a sofa with pillows on it in the living room, then go to the sink in the bathroom.",1,134.0,,,,,,40.90909090909091,34.90785353535354
+room05,5,0.5,45,0.2,v48-q3-43,home_building_1,Q3,3,"First go to a sofa with pillows on it in the living room, then go to the sink in the bathroom.",1,318.9,,,,,,67.64705882352942,49.855784313725486
+room09,5,0.9,45,0.2,v48-q3-43,home_building_1,Q3,3,"First go to a sofa with pillows on it in the living room, then go to the sink in the bathroom.",1,96.3,,,,,,38.63636363636364,33.805151515151515
+view30,5,0.7,30,0.2,v48-q3-43,home_building_1,Q3,3,"First go to a sofa with pillows on it in the living room, then go to the sink in the bathroom.",1,222.4,,,,,,63.63636363636363,53.54795454545455
+view60,5,0.7,60,0.2,v48-q3-43,home_building_1,Q3,3,"First go to a sofa with pillows on it in the living room, then go to the sink in the bathroom.",1,98.4,,,,,,63.63636363636363,58.19359848484848
+baseline,5,0.7,45,0.2,v48-q3-43,home_building_1,Q3,3,"First go to a sofa with pillows on it in the living room, then go to the sink in the bathroom.",1,205.3,,,,,,64.70588235294117,52.280073529411766
+lambda3,3,0.7,45,0.2,v48-q3-43,home_building_1,Q3,3,"First go to a sofa with pillows on it in the living room, then go to the sink in the bathroom.",0,189.6,,,,,,45.45454545454545,35.893181818181816
+room05,5,0.5,45,0.2,v48-q3-43,home_building_1,Q3,4,"First go to a sofa with pillows on it in the living room, then go to the sink in the bathroom.",0,290.1,,,,,,61.36363636363637,47.30915404040404
+room09,5,0.9,45,0.2,v48-q3-43,home_building_1,Q3,4,"First go to a sofa with pillows on it in the living room, then go to the sink in the bathroom.",1,159.9,,,,,,67.64705882352942,57.27201797385621
+view30,5,0.7,30,0.2,v48-q3-43,home_building_1,Q3,4,"First go to a sofa with pillows on it in the living room, then go to the sink in the bathroom.",0,224.0,,,,,,55.88235294117647,41.97402777777778
+view60,5,0.7,60,0.2,v48-q3-43,home_building_1,Q3,4,"First go to a sofa with pillows on it in the living room, then go to the sink in the bathroom.",0,140.2,,,,,,56.81818181818181,49.164116161616164
+baseline,5,0.7,45,0.2,v48-q3-43,home_building_1,Q3,4,"First go to a sofa with pillows on it in the living room, then go to the sink in the bathroom.",1,294.8,,,,,,67.64705882352942,52.24487745098039
+lambda3,3,0.7,45,0.2,v48-q3-43,home_building_1,Q3,4,"First go to a sofa with pillows on it in the living room, then go to the sink in the bathroom.",0,317.1,,,,,,42.64705882352941,30.05828431372549
+lambda7,7,0.7,45,0.2,v48-q3-43,home_building_1,Q3,4,"First go to a sofa with pillows on it in the living room, then go to the sink in the bathroom.",1,206.2,,,,,,42.64705882352941,36.67455882352941
+room09,5,0.9,45,0.2,v49-q1-50,home_building_2,Q1,3,How many sofas are in the living room?,1,21.5,21.5,0,1,1,1,11.904761904761905,11.902777777777777
+view30,5,0.7,30,0.2,v49-q1-50,home_building_2,Q1,3,How many sofas are in the living room?,1,54.9,54.9,0,1,1,1,38.095238095238095,36.49829931972789
+view60,5,0.7,60,0.2,v49-q1-50,home_building_2,Q1,3,How many sofas are in the living room?,1,22.6,22.6,0,1,1,1,19.047619047619047,18.7625283446712
+baseline,5,0.7,45,0.2,v49-q1-50,home_building_2,Q1,3,How many sofas are in the living room?,1,21.2,21.2,0,1,1,1,11.904761904761905,11.904761904761905
+lambda3,3,0.7,45,0.2,v49-q1-50,home_building_2,Q1,3,How many sofas are in the living room?,1,58.6,58.6,0,1,1,1,23.80952380952381,23.071712018140587
+lambda7,7,0.7,45,0.2,v49-q1-50,home_building_2,Q1,3,How many sofas are in the living room?,1,26.8,26.8,0,1,1,1,21.428571428571427,21.082256235827664
+room05,5,0.5,45,0.2,v49-q1-50,home_building_2,Q1,3,How many sofas are in the living room?,1,24.3,24.3,0,1,1,1,21.428571428571427,21.09280045351474
+view30,5,0.7,30,0.2,v49-q1-50,home_building_2,Q1,4,How many sofas are in the living room?,1,50.2,50.2,0,1,1,1,35.714285714285715,34.587755102040816
+view60,5,0.7,60,0.2,v49-q1-50,home_building_2,Q1,4,How many sofas are in the living room?,1,350.6,350.6,0,1,1,1,45.23809523809524,38.79160997732426
+baseline,5,0.7,45,0.2,v49-q1-50,home_building_2,Q1,4,How many sofas are in the living room?,1,94.3,94.3,0,1,1,1,38.095238095238095,36.2108276643991
+lambda3,3,0.7,45,0.2,v49-q1-50,home_building_2,Q1,4,How many sofas are in the living room?,1,50.2,50.2,0,1,1,1,28.571428571428573,27.534920634920635
+lambda7,7,0.7,45,0.2,v49-q1-50,home_building_2,Q1,4,How many sofas are in the living room?,1,426.8,426.8,0,1,1,1,45.23809523809524,41.41286848072563
+room05,5,0.5,45,0.2,v49-q1-50,home_building_2,Q1,4,How many sofas are in the living room?,1,38.7,38.7,0,1,1,1,38.095238095238095,36.82692743764172
+room09,5,0.9,45,0.2,v49-q1-50,home_building_2,Q1,4,How many sofas are in the living room?,1,176.0,176.0,0,1,1,1,50.0,45.706746031746036
+view60,5,0.7,60,0.2,v49-q2-52,home_building_2,Q2,3,Find the TV in the living room.,1,23.9,,,,,,0.0,0.0
+baseline,5,0.7,45,0.2,v49-q2-52,home_building_2,Q2,3,Find the TV in the living room.,1,19.0,,,,,,0.0,0.0
+lambda3,3,0.7,45,0.2,v49-q2-52,home_building_2,Q2,3,Find the TV in the living room.,1,19.8,,,,,,0.0,0.0
+lambda7,7,0.7,45,0.2,v49-q2-52,home_building_2,Q2,3,Find the TV in the living room.,1,19.7,,,,,,0.0,0.0
+room05,5,0.5,45,0.2,v49-q2-52,home_building_2,Q2,3,Find the TV in the living room.,1,19.6,,,,,,0.0,0.0
+room09,5,0.9,45,0.2,v49-q2-52,home_building_2,Q2,3,Find the TV in the living room.,1,19.1,,,,,,0.0,0.0
+view30,5,0.7,30,0.2,v49-q2-52,home_building_2,Q2,3,Find the TV in the living room.,1,18.5,,,,,,0.0,0.0
+baseline,5,0.7,45,0.2,v49-q2-52,home_building_2,Q2,4,Find the TV in the living room.,1,22.7,,,,,,0.0,0.0
+lambda3,3,0.7,45,0.2,v49-q2-52,home_building_2,Q2,4,Find the TV in the living room.,1,23.4,,,,,,0.0,0.0
+lambda7,7,0.7,45,0.2,v49-q2-52,home_building_2,Q2,4,Find the TV in the living room.,1,39.8,,,,,,0.0,0.0
+room05,5,0.5,45,0.2,v49-q2-52,home_building_2,Q2,4,Find the TV in the living room.,1,22.8,,,,,,0.0,0.0
+room09,5,0.9,45,0.2,v49-q2-52,home_building_2,Q2,4,Find the TV in the living room.,1,48.5,,,,,,0.0,0.0
+view30,5,0.7,30,0.2,v49-q2-52,home_building_2,Q2,4,Find the TV in the living room.,1,22.7,,,,,,0.0,0.0
+view60,5,0.7,60,0.2,v49-q2-52,home_building_2,Q2,4,Find the TV in the living room.,1,24.2,,,,,,0.0,0.0
+lambda3,3,0.7,45,0.2,v49-q3-55,home_building_2,Q3,3,"First go to a pillow on the sofa in the living room, then go to the sink in the bathroom.",1,194.5,,,,,,51.92307692307692,42.902403846153845
+lambda7,7,0.7,45,0.2,v49-q3-55,home_building_2,Q3,3,"First go to a pillow on the sofa in the living room, then go to the sink in the bathroom.",1,80.6,,,,,,51.92307692307692,48.67923076923077
+room05,5,0.5,45,0.2,v49-q3-55,home_building_2,Q3,3,"First go to a pillow on the sofa in the living room, then go to the sink in the bathroom.",1,69.0,,,,,,51.92307692307692,48.84439102564102
+room09,5,0.9,45,0.2,v49-q3-55,home_building_2,Q3,3,"First go to a pillow on the sofa in the living room, then go to the sink in the bathroom.",1,133.9,,,,,,51.92307692307692,47.18397435897437
+view30,5,0.7,30,0.2,v49-q3-55,home_building_2,Q3,3,"First go to a pillow on the sofa in the living room, then go to the sink in the bathroom.",1,97.3,,,,,,61.92307692307692,56.50325641025641
+view60,5,0.7,60,0.2,v49-q3-55,home_building_2,Q3,3,"First go to a pillow on the sofa in the living room, then go to the sink in the bathroom.",1,66.0,,,,,,51.92307692307692,49.20810897435898
+baseline,5,0.7,45,0.2,v49-q3-55,home_building_2,Q3,3,"First go to a pillow on the sofa in the living room, then go to the sink in the bathroom.",1,83.8,,,,,,51.92307692307692,48.73310897435897
+lambda7,7,0.7,45,0.2,v49-q3-55,home_building_2,Q3,4,"First go to a pillow on the sofa in the living room, then go to the sink in the bathroom.",1,321.8,,,,,,51.92307692307692,44.789054487179484
+room05,5,0.5,45,0.2,v49-q3-55,home_building_2,Q3,4,"First go to a pillow on the sofa in the living room, then go to the sink in the bathroom.",1,100.0,,,,,,51.92307692307692,46.72823717948718
+room09,5,0.9,45,0.2,v49-q3-55,home_building_2,Q3,4,"First go to a pillow on the sofa in the living room, then go to the sink in the bathroom.",1,81.9,,,,,,51.92307692307692,48.50320512820513
+view30,5,0.7,30,0.2,v49-q3-55,home_building_2,Q3,4,"First go to a pillow on the sofa in the living room, then go to the sink in the bathroom.",1,152.0,,,,,,51.92307692307692,45.192499999999995
+view60,5,0.7,60,0.2,v49-q3-55,home_building_2,Q3,4,"First go to a pillow on the sofa in the living room, then go to the sink in the bathroom.",1,80.0,,,,,,51.92307692307692,47.65679487179487
+baseline,5,0.7,45,0.2,v49-q3-55,home_building_2,Q3,4,"First go to a pillow on the sofa in the living room, then go to the sink in the bathroom.",1,70.9,,,,,,51.92307692307692,48.463269230769235
+lambda3,3,0.7,45,0.2,v49-q3-55,home_building_2,Q3,4,"First go to a pillow on the sofa in the living room, then go to the sink in the bathroom.",1,61.8,,,,,,51.92307692307692,48.79440705128205
+grid15,5,0.7,45,0.15,v38-q1-03,home_building_1,Q1,3,How many floor-standing air conditioners are in the bedroom?,1,429.3,429.3,0,1,1,1,0.0,0.0
+grid25,5,0.7,45,0.25,v38-q1-03,home_building_1,Q1,3,How many floor-standing air conditioners are in the bedroom?,1,429.9,429.9,0,1,1,1,30.0,11.680714285714284
+grid25,5,0.7,45,0.25,v38-q1-03,home_building_1,Q1,4,How many floor-standing air conditioners are in the bedroom?,0,427.9,427.9,1,1,1,0,30.0,8.54642857142857
+grid15,5,0.7,45,0.15,v38-q1-03,home_building_1,Q1,4,How many floor-standing air conditioners are in the bedroom?,1,233.6,233.6,0,1,1,1,30.0,15.57214285714286
+grid15,5,0.7,45,0.15,v38-q2-10,home_building_1,Q2,3,Find the towel in the bathroom.,0,420.5,,,,,,100.0,24.004761904761907
+grid25,5,0.7,45,0.25,v38-q2-10,home_building_1,Q2,3,Find the towel in the bathroom.,0,420.8,,,,,,100.0,39.457142857142856
+grid25,5,0.7,45,0.25,v38-q2-10,home_building_1,Q2,4,Find the towel in the bathroom.,1,218.6,,,,,,100.0,50.778571428571425
+grid15,5,0.7,45,0.15,v38-q2-10,home_building_1,Q2,4,Find the towel in the bathroom.,1,294.5,,,,,,100.0,37.27142857142858
+grid15,5,0.7,45,0.15,v38-q3-14,home_building_1,Q3,3,First go to the towel in the bathroom and go to the blue chair next to the bed in the bedroom.,1,496.9,,,,,,75.0,35.373958333333334
+grid25,5,0.7,45,0.25,v38-q3-14,home_building_1,Q3,3,First go to the towel in the bathroom and go to the blue chair next to the bed in the bedroom.,0,652.4,,,,,,87.5,47.64375
+grid25,5,0.7,45,0.25,v38-q3-14,home_building_1,Q3,4,First go to the towel in the bathroom and go to the blue chair next to the bed in the bedroom.,1,437.4,,,,,,75.0,50.819444444444436
+grid15,5,0.7,45,0.15,v38-q3-14,home_building_1,Q3,4,First go to the towel in the bathroom and go to the blue chair next to the bed in the bedroom.,1,140.6,,,,,,75.0,61.506458333333335
+grid15,5,0.7,45,0.15,v39-q1-18,home_building_2,Q1,3,How many red pillows are on the sofa?,0,262.0,262.0,1,1,2,3,55.0,42.26607142857143
+grid25,5,0.7,45,0.25,v39-q1-18,home_building_2,Q1,3,How many red pillows are on the sofa?,0,291.7,291.7,2,1,2,0,40.0,35.15892857142857
+grid25,5,0.7,45,0.25,v39-q1-18,home_building_2,Q1,4,How many red pillows are on the sofa?,0,246.8,246.8,1,1,2,3,60.0,51.77654761904762
+grid15,5,0.7,45,0.15,v39-q1-18,home_building_2,Q1,4,How many red pillows are on the sofa?,1,187.5,187.5,0,1,2,2,50.0,45.68523809523809
+grid15,5,0.7,45,0.15,v39-q2-26,home_building_2,Q2,3,Find the sink below the mirror in the bathroom.,0,420.7,,,,,,53.84615384615385,34.69139194139194
+grid25,5,0.7,45,0.25,v39-q2-26,home_building_2,Q2,3,Find the sink below the mirror in the bathroom.,0,654.6,,,,,,53.84615384615385,39.354945054945055
+grid25,5,0.7,45,0.25,v39-q2-26,home_building_2,Q2,4,Find the sink below the mirror in the bathroom.,1,176.1,,,,,,53.84615384615385,35.79578754578755
+grid15,5,0.7,45,0.15,v39-q2-26,home_building_2,Q2,4,Find the sink below the mirror in the bathroom.,1,168.4,,,,,,53.84615384615385,33.46575091575092
+grid15,5,0.7,45,0.15,v39-q3-32,home_building_2,Q3,3,"First go to the sofa in the living room, then go to a lamp on a nightstand in either bedroom.",1,128.8,,,,,,38.095238095238095,33.248571428571424
+grid25,5,0.7,45,0.25,v39-q3-32,home_building_2,Q3,3,"First go to the sofa in the living room, then go to a lamp on a nightstand in either bedroom.",1,138.8,,,,,,38.095238095238095,32.190912698412696
+grid25,5,0.7,45,0.25,v39-q3-32,home_building_2,Q3,4,"First go to the sofa in the living room, then go to a lamp on a nightstand in either bedroom.",1,119.6,,,,,,29.166666666666668,25.762886904761906
+grid15,5,0.7,45,0.15,v39-q3-32,home_building_2,Q3,4,"First go to the sofa in the living room, then go to a lamp on a nightstand in either bedroom.",1,90.2,,,,,,36.904761904761905,33.05468253968254
+grid15,5,0.7,45,0.15,v48-q1-36,home_building_1,Q1,3,How many coffee tables are in the living room?,1,433.2,433.2,0,1,1,1,100.0,65.75426587301587
+grid25,5,0.7,45,0.25,v48-q1-36,home_building_1,Q1,3,How many coffee tables are in the living room?,1,425.5,425.5,0,1,1,1,100.0,86.00525793650793
+grid25,5,0.7,45,0.25,v48-q1-36,home_building_1,Q1,4,How many coffee tables are in the living room?,1,425.4,425.4,0,1,1,1,100.0,86.17867063492064
+grid15,5,0.7,45,0.15,v48-q1-36,home_building_1,Q1,4,How many coffee tables are in the living room?,1,427.8,427.8,0,1,1,1,100.0,73.48918650793651
+grid15,5,0.7,45,0.15,v48-q2-40,home_building_1,Q2,3,Find a potted plant in the living room.,1,460.7,,,,,,70.0,63.69357142857143
+grid25,5,0.7,45,0.25,v48-q2-40,home_building_1,Q2,3,Find a potted plant in the living room.,1,451.1,,,,,,70.0,61.343809523809526
+grid25,5,0.7,45,0.25,v48-q2-40,home_building_1,Q2,4,Find a potted plant in the living room.,1,454.1,,,,,,57.142857142857146,53.873979591836736
+grid15,5,0.7,45,0.15,v48-q2-40,home_building_1,Q2,4,Find a potted plant in the living room.,1,458.6,,,,,,66.66666666666667,63.01412698412698
+grid15,5,0.7,45,0.15,v48-q3-43,home_building_1,Q3,3,"First go to a sofa with pillows on it in the living room, then go to the sink in the bathroom.",0,204.3,,,,,,25.0,18.250416666666666
+grid25,5,0.7,45,0.25,v48-q3-43,home_building_1,Q3,3,"First go to a sofa with pillows on it in the living room, then go to the sink in the bathroom.",1,468.9,,,,,,67.64705882352942,37.65352941176471
+grid25,5,0.7,45,0.25,v48-q3-43,home_building_1,Q3,4,"First go to a sofa with pillows on it in the living room, then go to the sink in the bathroom.",0,649.8,,,,,,42.64705882352941,32.763578431372544
+grid15,5,0.7,45,0.15,v48-q3-43,home_building_1,Q3,4,"First go to a sofa with pillows on it in the living room, then go to the sink in the bathroom.",1,158.6,,,,,,40.90909090909091,34.03689393939394
+grid15,5,0.7,45,0.15,v49-q1-50,home_building_2,Q1,3,How many sofas are in the living room?,1,284.0,284.0,0,1,1,1,50.0,45.777154195011335
+grid25,5,0.7,45,0.25,v49-q1-50,home_building_2,Q1,3,How many sofas are in the living room?,1,151.3,151.3,0,1,1,1,38.095238095238095,35.321541950113385
+grid25,5,0.7,45,0.25,v49-q1-50,home_building_2,Q1,4,How many sofas are in the living room?,1,25.0,25.0,0,1,1,1,21.428571428571427,21.05844671201814
+grid15,5,0.7,45,0.15,v49-q1-50,home_building_2,Q1,4,How many sofas are in the living room?,1,311.5,311.5,0,1,1,1,47.61904761904762,40.71961451247166
+grid15,5,0.7,45,0.15,v49-q2-52,home_building_2,Q2,3,Find the TV in the living room.,1,46.9,,,,,,0.0,0.0
+grid25,5,0.7,45,0.25,v49-q2-52,home_building_2,Q2,3,Find the TV in the living room.,1,21.4,,,,,,0.0,0.0
+grid25,5,0.7,45,0.25,v49-q2-52,home_building_2,Q2,4,Find the TV in the living room.,1,44.4,,,,,,0.0,0.0
+grid15,5,0.7,45,0.15,v49-q2-52,home_building_2,Q2,4,Find the TV in the living room.,1,49.1,,,,,,0.0,0.0
+grid15,5,0.7,45,0.15,v49-q3-55,home_building_2,Q3,3,"First go to a pillow on the sofa in the living room, then go to the sink in the bathroom.",1,201.3,,,,,,56.92307692307692,47.195256410256405
+grid25,5,0.7,45,0.25,v49-q3-55,home_building_2,Q3,3,"First go to a pillow on the sofa in the living room, then go to the sink in the bathroom.",0,301.4,,,,,,51.92307692307692,43.79823717948718
+grid25,5,0.7,45,0.25,v49-q3-55,home_building_2,Q3,4,"First go to a pillow on the sofa in the living room, then go to the sink in the bathroom.",1,71.8,,,,,,51.92307692307692,48.746762820512814
+grid15,5,0.7,45,0.15,v49-q3-55,home_building_2,Q3,4,"First go to a pillow on the sofa in the living room, then go to the sink in the bathroom.",1,76.6,,,,,,51.92307692307692,48.61544871794872

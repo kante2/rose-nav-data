@@ -21,9 +21,9 @@
 <meta property="og:image:alt" content="ROSE-Nav Data with a recorded route through a simulated home">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Dataset","@id":"https://kante2.github.io/rose-nav-data/#dataset","url":"https://kante2.github.io/rose-nav-data/","name":"ROSE-Nav Data · Indoor Vision-Language Navigation Dataset","alternateName":"ROSE-Nav Data · 실내 언어 탐사 평가 데이터셋","description":"Explore 60 queries and 1,174 scored trials from five navigation policies in two simulated homes. Download the data, compare results and replay routes.","dateModified":"2026-12-22","inLanguage":["en","ko"],"keywords":["ROSE-Nav","vision-language navigation","indoor navigation","object finding","numerical reasoning","instruction following"],"creator":{"@type":"Person","name":"kante2","url":"https://github.com/kante2"},"measurementTechnique":"Offline evaluation by policy, query and seed in two simulated homes","variableMeasured":["Accuracy","Success Rate","LocAcc@0.5m","OFC(T)","AUC_OFC","SPL","Height-aware OFC(T)","Height-aware AUC_OFC"],"isAccessibleForFree":true,"distribution":[{"@type":"DataDownload","name":"Queries","encodingFormat":"text/csv","contentSize":"6096 bytes","contentUrl":"https://kante2.github.io/rose-nav-data/data/questions.csv"},{"@type":"DataDownload","name":"Trial results","encodingFormat":"text/csv","contentSize":"220538 bytes","contentUrl":"https://kante2.github.io/rose-nav-data/data/trials.csv"},{"@type":"DataDownload","name":"Policy metrics","encodingFormat":"text/csv","contentSize":"301469 bytes","contentUrl":"https://kante2.github.io/rose-nav-data/data/metrics.csv"}]}</script>
 <link rel="icon" type="image/svg+xml" href="./logo.svg">
-<link rel="stylesheet" href="./style.css?v=3">
+<link rel="stylesheet" href="./style.css?v=4">
 <script src="./language.js"></script>
-<script type="module" src="./app.js?v=3"></script>
+<script type="module" src="./app.js?v=4"></script>
 </head>
 <body>
 <svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" class="symbols"><defs>
@@ -54,6 +54,7 @@
       <a href="#home" aria-current="location" data-ko="개요">Overview</a>
       <a href="#data" data-ko="데이터">Data</a>
       <a href="#results" data-ko="성능 비교">Results</a>
+      <a href="./sensitivity.html" class="sensitivityLink" data-ko="민감도">Sensitivity</a>
       <a href="#replay" data-ko="주행 재생">Replay</a>
       <a href="#queries" data-ko="질의 탐색">Queries</a>
     </nav>
@@ -205,6 +206,13 @@
     <div class="tableWrap" id="metrics" tabindex="0" aria-label="Detailed metrics by policy" data-ko-aria-label="정책별 세부 평가 지표"></div>
     <div class="under"><span class="fine" id="legend"></span><a class="deep" id="report" href="./evaluation.html#all" target="_blank" rel="noopener" data-ko="확장 평가표 열기">Open full results<svg><use href="#external"/></svg></a></div>
   </section>
+  <aside class="wrap pilotLink" aria-labelledby="pilotHeading">
+    <div>
+      <h3 id="pilotHeading" data-ko="ROSE-Nav R2 파라미터 민감도">ROSE-Nav R2 parameter sensitivity</h3>
+      <p data-ko="별도 실험 216회에서 물체 가중치, 방 가중치, 관측 이력 각도와 지도 해상도를 하나씩 바꿔 비교했습니다.">Compare object weight, room weight, viewing history angle and grid resolution across 216 separate trials.</p>
+    </div>
+    <a class="sensitivityLink deep" href="./sensitivity.html" data-ko="설정별 비교와 CSV">Compare settings and download CSVs<svg><use href="#right"/></svg></a>
+  </aside>
   <section id="replay" class="band"><div class="wrap block">
     <div class="heading"><div><h2 data-ko="주행 재생">Replay</h2><p class="meta" data-ko="같은 질의와 시드에서 정책별 경로와 관측 시점을 확인할 수 있어요.">Compare routes and observation times across policies for the same query and seed.</p></div>
     <div class="toolbar">

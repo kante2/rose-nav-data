@@ -10,6 +10,16 @@ ROSE-Nav와 네 가지 비교 정책을 두 실내 시뮬레이션 환경에서 
 
 **2026-12-22 공개본** · 목표 1,500회 중 1,174회 채점, 다섯 정책 공통 1,155회. [남은 시드 확인](https://kante2.github.io/rose-nav-data/evaluation.html?lang=ko#all)
 
+## ROSE-Nav R2 파라미터 민감도
+
+[설정별 비교](https://kante2.github.io/rose-nav-data/sensitivity.html?lang=ko) · [지도 해상도](https://kante2.github.io/rose-nav-data/sensitivity.html?lang=ko&factor=grid) · [요약 CSV](./data/sensitivity_summary.csv) · [시행별 CSV](./data/sensitivity_trials.csv)
+
+질의 12개, 시드 3·4, 설정 9개로 총 216회를 진행했습니다. R2 기준값은 λ = 5, α_room = 0.7, α_view = 45°, 지도 해상도 0.20 m입니다. 한 번에 한 값만 바꿨습니다. 0.15 m와 0.25 m 실험은 나중에 진행했고 기존 기준 시행 24회를 재사용했습니다. 민감도 실험은 메인 평가와 별도로 집계했습니다.
+
+요약표 81행은 전체와 각 홈별 결과입니다. `scope`가 `all`인 27행이 통합 결과입니다. 두 CSV의 `setting`은 설정을 나타내며 시행은 `setting`, `question_id`, `seed`로 구분합니다. Q1은 수량 정답률, Q2와 Q3은 최종 근접 SR을 사용합니다. 민감도 실험의 `ofc_pct`와 `auc`는 높이를 반영합니다. `_sd`는 질의별 평균 간 표본 표준편차입니다. `delta_pp`는 기준 대비 정답률 또는 SR의 변화량(%p), `gained`와 `lost`는 같은 질의·시드에서 실패가 성공으로, 성공이 실패로 바뀐 횟수입니다.
+
+전체 환경에서 설정별로 과제당 8회이므로 시행 하나가 12.5%p에 해당합니다. 일부 질의 후보는 R2로 사전 선별했습니다. 관찰된 차이는 두 개발 환경의 표본에 한정해 해석하세요.
+
 ## 데이터 파일
 
 | 다운로드 | 행 단위 | 주요 열 |

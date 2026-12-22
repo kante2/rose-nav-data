@@ -20,6 +20,11 @@ header{position:sticky;top:0;background:#10111bef;backdrop-filter:blur(16px);z-i
 .head{height:69px}.brand{gap:10px;font-size:22px;font-weight:750;letter-spacing:-.85px}
 nav{height:100%;gap:37px}nav a{display:flex;align-items:center;height:100%;position:relative;color:#bcbeca;font-size:14px;font-weight:500}
 nav a[aria-current],nav a:hover{color:white}nav a[aria-current]::after{content:"";position:absolute;bottom:-1px;height:2px;background:var(--accent);left:0;right:0}
+.pilotLink{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px 20px;margin-bottom:36px;padding:20px 24px;background:white;border:1px solid var(--line);border-radius:14px}
+.pilotLink h3{font-size:18px;margin-bottom:4px;letter-spacing:-.4px}
+.pilotLink p{font-size:14px;color:var(--muted);line-height:1.55}
+.pilotLink>div{flex:1 1 510px}
+.pilotLink .deep{color:var(--wine)}
 .outline{gap:12px;font-weight:600;color:#f8f8fd;border:1px solid #474957;border-radius:8px;font-size:13px;padding:8px 15px}
 .outline:hover,.iconBtn:hover,.secondary:hover{background:#ffffff14;border-color:#9091a5}
 .outline svg,.deep svg,.soft svg,.button svg{width:16px;height:16px}
