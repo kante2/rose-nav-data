@@ -4,7 +4,8 @@ import { report as rReport, loadData, loadPath, loadError } from './source.js?v=
 const {t, link: languageLink} = RoseLanguage;
 const $ = id => document.getElementById(id);
 const all = selector => [...document.querySelectorAll(selector)];
-const fmt = (n, digits = 1) => Number.isFinite(n) ? n.toFixed(digits) : '—';
+const formats = [1,2,3].map(n => new Intl.NumberFormat('en-US', {useGrouping:false,minimumFractionDigits:n,maximumFractionDigits:n}));
+const fmt = (n, digits = 1) => Number.isFinite(n) ? formats[digits-1].format(Number(n.toFixed(10))) : '—';
 const pct = n => Number.isFinite(n) ? fmt(n) + '%' : '—';
 const escape = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const icon = name => '<svg aria-hidden="true"><use href="#' + name + '"/></svg>';
@@ -42,7 +43,7 @@ const metricLabels = () => ({MAE:'MAE<sub>v</sub>',Time:'Time (s)',AT:'AT (s)',O
 const groups = {main:['Acc','SR','SR'],
   time:['Time','AT','AT'],steps:stageKeys};
 const observation = {height:['height_coverage','height_auc'],planar:['planar_coverage','planar_auc'],original:['OFC_T','AUC']};
-const precision = k => k === 'MAE' || Object.values(observation).flat().includes(k) ? 2 : 1;
+const precision = k => k === 'MAE' ? 3 : Object.values(observation).flat().includes(k) ? 2 : 1;
 const stepTitles = () => [t('Room entry','첫 목표 방 진입'), t('Stage 1 success','1단계 성공'), t('Conditional success','조건부 성공')];
 const lower = k => ['Time','AT','Entry','MAE'].includes(k);
 const arrow = k => lower(k) ? ' ↓' : ' ↑';
@@ -106,6 +107,35 @@ function chart(q, metric, title) {
     '<small>' + (value == null ? '' : seconds ? t('s','초') : '%') + '</small></strong>' + comparison + '</div>' + bars + '</article>';
 }
 
+function homeSummary() {
+  const scopes = ['all','hb1','hb2'];
+  $('tables').hidden = !scopes.every(id => db.views[id]?.question);
+  if ($('tables').hidden) return;
+  $('tableMode').value = mode();
+  $('compareHomes').href = languageLink(rReport + '?layout=homes&weight=question&mode=' + mode() + '#all');
+  const headers = ['Q1 Acc', 'Q2 SR', t('Q3 Final SR','Q3 최종 SR')];
+  $('homeTables').innerHTML = scopes.map(id => {
+    const v = db.views[id].question;
+    const title = id === 'all' ? t('Combined','통합') : id.toUpperCase();
+    const versions = id === 'all' ? 'HB1 + HB2' : db.sets[id].join(' + ');
+    const trials = v.n.toLocaleString('en-US');
+    const meta = t(`${howMany(v)} queries · ${trials} matched trials`, `질의 ${howMany(v)}개 · 공통 시행 ${trials}회`);
+    const cols = tasks.map((task,i) => {
+      const scores = v.modes[mode()][task].map(row => row.stats[groups.main[i]] || [null,null,0]);
+      const best = Math.max(...scores.map(([m]) => m).filter(Number.isFinite));
+      return scores.map(([mean,sd]) => {
+        const win = Number.isFinite(mean) && Math.abs(mean-best)<1e-9;
+        return `<td class="${win?'win':''}">${fmt(mean)}<small>${Number.isFinite(sd)?'± '+fmt(sd):'—'}</small></td>`;
+      });
+    });
+    const rows = db.policies.map((p,i) => `<tr class="${p===rose?'ours':''}"><th scope="row">${names[p]}</th>${cols.map(c => c[i]).join('')}</tr>`).join('');
+    return `<article class="card" data-home="${id}">
+      <div><h3 id="home-${id}">${title} <span>${versions}</span></h3><p class="fine">${meta}</p></div>
+      <table aria-labelledby="home-${id}"><thead><tr><th scope="col">${t('Policy','정책')}</th>${headers.map(h=>`<th scope="col">${h}</th>`).join('')}</tr></thead>
+      <tbody>${rows}</tbody></table></article>`;
+  }).join('');
+}
+
 function charts() {
   const v = current();
   const total = howMany(v);
@@ -145,6 +175,7 @@ function charts() {
   const params = new URLSearchParams({weight:weight(),mode:mode(),baseline:sight === 'original'?'original':'planar',chart:sight});
   $('openR').href = $('report').href = languageLink(rReport + '?' + params + '#' + key());
   press('stat', stat);
+  homeSummary();
 }
 
 function metrics() {
@@ -359,6 +390,10 @@ function navigation() {
 
 function wire() {
   $('scope').onchange = () => { charts(); metrics(); };
+  $('tableMode').onchange = () => {
+    $('criterion').value = $('tableMode').value;
+    $('criterion').dispatchEvent(new Event('change'));
+  };
   $('criterion').onchange = () => { charts(); metrics(); search(); selectRun(selectedPolicy); };
   $('export').onclick = exportResults;
   $('curveMode').onchange = () => { selectRun(selectedPolicy); curve(); };
@@ -517,7 +552,7 @@ async function init() {
     }
     queries();
   }
-  if (['#data','#buildings','#results','#replay','#queries'].includes(location.hash)) {
+  if (['#data','#buildings','#results','#tables','#replay','#queries'].includes(location.hash)) {
     $(location.hash.slice(1)).scrollIntoView({behavior:'instant'});
   }
 }

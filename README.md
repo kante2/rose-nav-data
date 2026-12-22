@@ -6,7 +6,11 @@ Explore 60 indoor navigation queries across two simulated homes from the [CMU VL
 
 [![Recorded route and results for ROSE-Nav Data](preview.png)](https://kante2.github.io/rose-nav-data/?lang=en)
 
-**Interim results as of 2026-12-23 03:53 KST** · 1,344 of 1,500 planned trials scored, including 1,325 matched trials. [View the remaining seeds](https://kante2.github.io/rose-nav-data/evaluation.html?lang=en#all).
+**Interim results as of 2026-12-23 04:48 KST** · 1,351 of 1,500 planned trials scored, including 1,330 matched trials. [View the remaining seeds](https://kante2.github.io/rose-nav-data/evaluation.html?lang=en#all).
+
+[Combined, HB1 and HB2 results](https://kante2.github.io/rose-nav-data/evaluation.html?lang=en&layout=homes&weight=question&mode=near#all) · [Paper tables in PDF, Excel and LaTeX](https://kante2.github.io/rose-nav-data/?lang=en#tables)
+
+The December 23 paper files use Near SR at 04:48 KST and include 19 matched trials with logged Gemini errors. Switch between Near and Strict SR in the web tables. The results CSV includes unrounded means and sample SDs across queries.
 
 ## ROSE-Nav R2 parameter sensitivity
 
@@ -23,7 +27,7 @@ Each setting has only eight trials per task across both homes. One outcome chang
 | File | Contents | Key fields |
 | --- | --- | --- |
 | [questions.csv](https://kante2.github.io/rose-nav-data/data/questions.csv) | 60 scene-specific queries | question_id, tag, scene, task, query, trials, common_trials |
-| [trials.csv](https://kante2.github.io/rose-nav-data/data/trials.csv) | 1,344 scored trials | id, question_id, policy, seed, common, task outcomes |
+| [trials.csv](https://kante2.github.io/rose-nav-data/data/trials.csv) | 1,351 scored trials | id, question_id, policy, seed, common, task outcomes |
 | [metrics.csv](https://kante2.github.io/rose-nav-data/data/metrics.csv) | 3,510 rows covering nine scopes and two success criteria | scope, weighting, criterion, task, policy, metric, mean, seed_sd, valid_groups, question_sd |
 
 All three files are UTF-8 CSVs. Join queries and trials on `question_id`. The 60 queries contain 59 distinct English prompts because a prompt evaluated in two homes counts separately in each. Blank fields indicate missing or inapplicable values. Zero is a valid score. Switching the interface language preserves the original queries and data.
@@ -35,8 +39,8 @@ For reproducible comparisons, record the [dataset commit](https://github.com/kan
 | Home | Versions | Q1 | Q2 | Q3 | Queries | Scored trials | Matched trials |
 | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
 | Home Building 1 | v38 + v48 | 10 | 10 | 10 | 30 | 744 | 730 |
-| Home Building 2 | v39 + v49 | 10 | 10 | 10 | 30 | 600 | 595 |
-| **Total** | | **20** | **20** | **20** | **60** | **1,344** | **1,325** |
+| Home Building 2 | v39 + v49 | 10 | 10 | 10 | 30 | 607 | 600 |
+| **Total** | | **20** | **20** | **20** | **60** | **1,351** | **1,330** |
 
 <details>
 <summary>Counts by version</summary>
@@ -46,7 +50,7 @@ For reproducible comparisons, record the [dataset commit](https://github.com/kan
 | Home Building 1 | v38 | 4 | 6 | 5 | 15 | 371 | 360 |
 | Home Building 1 | v48 | 6 | 4 | 5 | 15 | 373 | 370 |
 | Home Building 2 | v39 | 6 | 6 | 6 | 18 | 449 | 445 |
-| Home Building 2 | v49 | 4 | 4 | 4 | 12 | 151 | 150 |
+| Home Building 2 | v49 | 4 | 4 | 4 | 12 | 158 | 155 |
 
 </details>
 
