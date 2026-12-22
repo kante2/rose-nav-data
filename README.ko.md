@@ -8,7 +8,7 @@ ROSE-Nav와 네 가지 비교 정책을 두 실내 시뮬레이션 환경에서 
 
 [![ROSE-Nav Data와 실내 주행 경로](preview.png)](https://kante2.github.io/rose-nav-data/?lang=ko)
 
-**2026-12-22 공개본** · 목표 1,500회 중 1,174회 채점, 다섯 정책 공통 1,155회. [남은 시드 확인](https://kante2.github.io/rose-nav-data/evaluation.html?lang=ko#all)
+**2026-12-23 03:53 KST 중간 집계** · 목표 1,500회 중 1,344회 채점, 다섯 정책 공통 1,325회. [남은 시드 확인](https://kante2.github.io/rose-nav-data/evaluation.html?lang=ko#all)
 
 ## ROSE-Nav R2 파라미터 민감도
 
@@ -25,7 +25,7 @@ ROSE-Nav와 네 가지 비교 정책을 두 실내 시뮬레이션 환경에서 
 | 다운로드 | 행 단위 | 주요 열 |
 | --- | --- | --- |
 | [questions.csv](https://kante2.github.io/rose-nav-data/data/questions.csv) | 환경과 과제별 질의 60개 | question_id, tag, scene, task, query, trials, common_trials |
-| [trials.csv](https://kante2.github.io/rose-nav-data/data/trials.csv) | 채점된 시행 1,174회 | id, question_id, policy, seed, common, 과제별 결과 |
+| [trials.csv](https://kante2.github.io/rose-nav-data/data/trials.csv) | 채점된 시행 1,344회 | id, question_id, policy, seed, common, 과제별 결과 |
 | [metrics.csv](https://kante2.github.io/rose-nav-data/data/metrics.csv) | 9개 집계 범위와 2개 성공 기준의 지표 3,510행 | scope, weighting, criterion, task, policy, metric, mean, seed_sd, valid_groups, question_sd |
 
 세 파일은 UTF-8 CSV입니다. questions와 trials는 question_id로 결합합니다. 버전이나 환경이 다르면 동일 문장도 별도 질의로 셉니다. 서로 다른 영어 문장은 59개입니다. 빈 값은 해당 사항이 없거나 계산에 필요한 정보가 없는 경우입니다. 0은 유효한 값입니다.
@@ -36,9 +36,9 @@ ROSE-Nav와 네 가지 비교 정책을 두 실내 시뮬레이션 환경에서 
 
 | 환경 | 버전 | Q1 수량 추정 | Q2 물체 찾기 | Q3 순차 이동 | 질의 합계 | 채점 시행 | 공통 시행 |
 | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| Home Building 1 | v38 + v48 | 10 | 10 | 10 | **30** | 605 | 590 |
-| Home Building 2 | v39 + v49 | 10 | 10 | 10 | **30** | 569 | 565 |
-| **전체** | | **20** | **20** | **20** | **60** | **1,174** | **1,155** |
+| Home Building 1 | v38 + v48 | 10 | 10 | 10 | **30** | 744 | 730 |
+| Home Building 2 | v39 + v49 | 10 | 10 | 10 | **30** | 600 | 595 |
+| **전체** | | **20** | **20** | **20** | **60** | **1,344** | **1,325** |
 
 <details>
 <summary>버전별 상세 보기</summary>
@@ -46,9 +46,9 @@ ROSE-Nav와 네 가지 비교 정책을 두 실내 시뮬레이션 환경에서 
 | 환경 | 버전 | Q1 | Q2 | Q3 | 질의 합계 | 채점 시행 | 공통 시행 |
 | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
 | Home Building 1 | v38 | 4 | 6 | 5 | 15 | 371 | 360 |
-| Home Building 1 | v48 | 6 | 4 | 5 | 15 | 234 | 230 |
+| Home Building 1 | v48 | 6 | 4 | 5 | 15 | 373 | 370 |
 | Home Building 2 | v39 | 6 | 6 | 6 | 18 | 449 | 445 |
-| Home Building 2 | v49 | 4 | 4 | 4 | 12 | 120 | 120 |
+| Home Building 2 | v49 | 4 | 4 | 4 | 12 | 151 | 150 |
 
 </details>
 
