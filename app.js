@@ -427,6 +427,14 @@ function buildingSummary(tags) {
 function dataSummary(tags) {
   buildingSummary(tags);
   const n = db.runs.length.toLocaleString('en-US');
+  const target = questions.length * db.policies.length * 5;
+  const total = target.toLocaleString('en-US');
+  const rate = pct(db.runs.length * 100 / target);
+  $('seedSummary').hidden = !db.views.all;
+  $('seedCount').textContent = t(n+' / '+total+' trials scored · '+rate, n+' / '+total+'회 채점 · '+rate);
+  $('seedBar').max = target;
+  $('seedBar').value = db.runs.length;
+  $('seedDetail').href = languageLink(rReport + '?weight=question&mode=near#all');
   const texts = new Set(questions.map(q => q.query)).size;
   const full = db.runs.filter(r => r.common).length.toLocaleString('en-US');
   const scopes = Object.keys(db.views).length;

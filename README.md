@@ -6,12 +6,14 @@ Explore 60 indoor navigation queries across two simulated homes from the [CMU VL
 
 [![Recorded route and results for ROSE-Nav Data](preview.png)](https://kante2.github.io/rose-nav-data/?lang=en)
 
+**Release on 2026-12-22** · 1,174 of 1,500 planned trials scored, including 1,155 matched trials. [View the remaining seeds](https://kante2.github.io/rose-nav-data/evaluation.html?lang=en#all).
+
 ## Downloads
 
 | File | Contents | Key fields |
 | --- | --- | --- |
 | [questions.csv](https://kante2.github.io/rose-nav-data/data/questions.csv) | 60 scene-specific queries | question_id, tag, scene, task, query, trials, common_trials |
-| [trials.csv](https://kante2.github.io/rose-nav-data/data/trials.csv) | 1,090 scored trials | id, question_id, policy, seed, common, task outcomes |
+| [trials.csv](https://kante2.github.io/rose-nav-data/data/trials.csv) | 1,174 scored trials | id, question_id, policy, seed, common, task outcomes |
 | [metrics.csv](https://kante2.github.io/rose-nav-data/data/metrics.csv) | 3,510 rows covering nine scopes and two success criteria | scope, weighting, criterion, task, policy, metric, mean, seed_sd, valid_groups, question_sd |
 
 All three files are UTF-8 CSVs. Join queries and trials on `question_id`. The 60 queries contain 59 distinct English prompts because a prompt evaluated in two homes counts separately in each. Blank fields indicate missing or inapplicable values. Zero is a valid score. Switching the interface language preserves the original queries and data.
@@ -22,9 +24,9 @@ For reproducible comparisons, record the [dataset commit](https://github.com/kan
 
 | Home | Versions | Q1 | Q2 | Q3 | Queries | Scored trials | Matched trials |
 | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| Home Building 1 | v38 + v48 | 10 | 10 | 10 | 30 | 521 | 510 |
+| Home Building 1 | v38 + v48 | 10 | 10 | 10 | 30 | 605 | 590 |
 | Home Building 2 | v39 + v49 | 10 | 10 | 10 | 30 | 569 | 565 |
-| **Total** | | **20** | **20** | **20** | **60** | **1,090** | **1,075** |
+| **Total** | | **20** | **20** | **20** | **60** | **1,174** | **1,155** |
 
 <details>
 <summary>Counts by version</summary>
@@ -32,21 +34,21 @@ For reproducible comparisons, record the [dataset commit](https://github.com/kan
 | Home | Version | Q1 | Q2 | Q3 | Queries | Scored trials | Matched trials |
 | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
 | Home Building 1 | v38 | 4 | 6 | 5 | 15 | 371 | 360 |
-| Home Building 1 | v48 | 6 | 4 | 5 | 15 | 150 | 150 |
+| Home Building 1 | v48 | 6 | 4 | 5 | 15 | 234 | 230 |
 | Home Building 2 | v39 | 6 | 6 | 6 | 18 | 449 | 445 |
 | Home Building 2 | v49 | 4 | 4 | 4 | 12 | 120 | 120 |
 
 </details>
 
-The policies are SysNav, Frontier, Room, Hull and ROSE-Nav R2 (`room_hull_R2`). The original queries (v38 and v39) used seeds 0–4. **We selected added queries in ROSE-Nav pilot runs** and evaluated them on seeds 3 and 4 (v48 and v49). These selection and seed differences matter when comparing policies. Use the Original and Added filters to inspect the sets separately. Results cover two development environments. Generalization to new environments or official challenge trials requires additional evaluation.
+The policies are SysNav, Frontier, Room, Hull and ROSE-Nav R2 (`room_hull_R2`). We target seeds 0–4 for all queries. **We selected added queries in ROSE-Nav pilot runs** on seeds 0 and 1, and sometimes 2. We evaluated v48 and v49 first on seeds 3 and 4, then began filling in seeds 0–2. These additional trials overlap with screening seeds. We exclude pilot recordings from evaluation. Use the Original and Added filters to inspect the sets separately. Results cover two development environments. Generalization to new environments or official challenge trials requires additional evaluation.
 
-The last three v48 queries concern bathroom sinks, plants in a bedroom with a wall-mounted air conditioner and navigation from a sink to a bedroom plant. Their 30 trials have IDs `v48-q1-59`, `v48-q1-60` and `v48-q3-61` in the `question_id` column.
+The last three v48 queries concern bathroom sinks, plants in a bedroom with a wall-mounted air conditioner and navigation from a sink to a bedroom plant. Find their trials using IDs `v48-q1-59`, `v48-q1-60` and `v48-q3-61` in the `question_id` column.
 
 Each home has six original and four added Q2 queries. After reviewing the results, we excluded the v39 coffee-table kettle query across all policies and seeds. It succeeded in all 25 trials and had the shortest mean completion time among HB2 Q2 queries (18.78 s). The retired ID `v39-q2-24` remains unused to preserve old replay links.
 
 ## Means and standard deviations
 
-Combined results keep the home, task, query and seed combinations scored for all five policies. Filter `trials.csv` on `common=True` to reproduce this selection. The other 15 scored trials contribute to individual versions only. Each query receives equal weight in combined results. For conditional metrics the same trial weights apply to the numerator and denominator.
+Combined results keep the home, task, query and seed combinations scored for all five policies. Filter `trials.csv` on `common=True` to reproduce this selection. Only individual versions include unmatched trials. Each query receives equal weight in combined results. For conditional metrics the same trial weights apply to the numerator and denominator.
 
 | Default view | weighting | SD field | valid_groups |
 | --- | --- | --- | --- |

@@ -32,10 +32,10 @@ v39-q3-31,v39,home_building_2,Q3,"First go to the coffee table in the living roo
 v39-q3-32,v39,home_building_2,Q3,"First go to the sofa in the living room, then go to a lamp on a nightstand in either bedroom.",25,25
 v39-q3-33,v39,home_building_2,Q3,"First go to the toilet in the bathroom, then go to a bed in either bedroom.",25,25
 v39-q3-34,v39,home_building_2,Q3,"First go to the toilet in the bathroom, then go to the coffee table in the living room.",25,25
-v48-q1-35,v48,home_building_1,Q1,How many TVs are in the bedroom with the blue chairs?,10,10
-v48-q1-36,v48,home_building_1,Q1,How many coffee tables are in the living room?,10,10
-v48-q1-37,v48,home_building_1,Q1,How many sofas are directly below the framed pictures in the living room?,10,10
-v48-q1-38,v48,home_building_1,Q1,How many toilets are in the bathroom?,10,10
+v48-q1-35,v48,home_building_1,Q1,How many TVs are in the bedroom with the blue chairs?,25,25
+v48-q1-36,v48,home_building_1,Q1,How many coffee tables are in the living room?,25,25
+v48-q1-37,v48,home_building_1,Q1,How many sofas are directly below the framed pictures in the living room?,25,25
+v48-q1-38,v48,home_building_1,Q1,How many toilets are in the bathroom?,25,25
 v48-q2-39,v48,home_building_1,Q2,Find a pillow on a sofa in the living room.,10,10
 v48-q2-40,v48,home_building_1,Q2,Find a potted plant in the living room.,10,10
 v48-q2-41,v48,home_building_1,Q2,Find a sofa with pillows on it in the living room.,10,10
@@ -56,6 +56,6 @@ v49-q3-55,v49,home_building_2,Q3,"First go to a pillow on the sofa in the living
 v49-q3-56,v49,home_building_2,Q3,"First go to the coffee table in the living room, then go to the sink in the bathroom.",10,10
 v49-q3-57,v49,home_building_2,Q3,"First go to the lamp on the side table in the living room, then go to the sink in the bathroom.",10,10
 v49-q3-58,v49,home_building_2,Q3,"First go to the sofa in the living room, then go to the toilet in the bathroom.",10,10
-v48-q1-59,v48,home_building_1,Q1,How many sinks are in the bathroom?,10,10
-v48-q1-60,v48,home_building_1,Q1,How many potted plants are in the bedroom with the wall-mounted air conditioner?,10,10
+v48-q1-59,v48,home_building_1,Q1,How many sinks are in the bathroom?,25,25
+v48-q1-60,v48,home_building_1,Q1,How many potted plants are in the bedroom with the wall-mounted air conditioner?,19,15
 v48-q3-61,v48,home_building_1,Q3,"First go to the sink in the bathroom, then go to a potted plant in either bedroom.",10,10
