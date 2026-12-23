@@ -1,7 +1,7 @@
 ﻿question_id,tag,scene,task,query,trials,common_trials
-v38-q1-01,v38,home_building_1,Q1,How many bedside lamps are in the bedroom with the blue chairs?,22,15
+v38-q1-01,v38,home_building_1,Q1,How many bedside lamps are in the bedroom with the blue chairs?,25,25
 v38-q1-02,v38,home_building_1,Q1,How many blue chairs are in the bedroom?,25,25
-v38-q1-03,v38,home_building_1,Q1,How many floor-standing air conditioners are in the bedroom?,24,20
+v38-q1-03,v38,home_building_1,Q1,How many floor-standing air conditioners are in the bedroom?,25,25
 v38-q1-04,v38,home_building_1,Q1,How many towel in the bathroom?,25,25
 v38-q2-05,v38,home_building_1,Q2,Find the air conditioner in the bedroom.,25,25
 v38-q2-06,v38,home_building_1,Q2,Find the blue chair in the bedroom.,25,25
@@ -15,7 +15,7 @@ v38-q3-13,v38,home_building_1,Q3,First go to the toilet in the bathroom and go t
 v38-q3-14,v38,home_building_1,Q3,First go to the towel in the bathroom and go to the blue chair next to the bed in the bedroom.,25,25
 v38-q3-15,v38,home_building_1,Q3,"First go to the towel in the bathroom, then go to the chair in the bedroom.",25,25
 v39-q1-16,v39,home_building_2,Q1,How many pictures are above the TV in the living room?,25,25
-v39-q1-17,v39,home_building_2,Q1,How many potted plants are in the bedroom with the dressing table?,24,20
+v39-q1-17,v39,home_building_2,Q1,How many potted plants are in the bedroom with the dressing table?,25,25
 v39-q1-18,v39,home_building_2,Q1,How many red pillows are on the sofa?,25,25
 v39-q1-19,v39,home_building_2,Q1,How many table lamps are in the bedroom with the wardrobe?,25,25
 v39-q1-20,v39,home_building_2,Q1,How many towels are in the bathroom?,25,25
@@ -46,16 +46,16 @@ v48-q3-45,v48,home_building_1,Q3,"First go to the toilet in the bathroom, then g
 v48-q3-46,v48,home_building_1,Q3,"First go to the toilet in the bathroom, then go to a potted plant in either bedroom.",25,25
 v49-q1-47,v49,home_building_2,Q1,How many TVs are in the living room?,25,25
 v49-q1-48,v49,home_building_2,Q1,How many coffee tables are in the living room?,25,25
-v49-q1-49,v49,home_building_2,Q1,How many nightstands are in the bedroom with the wardrobe?,18,15
-v49-q1-50,v49,home_building_2,Q1,How many sofas are in the living room?,10,10
-v49-q2-51,v49,home_building_2,Q2,Find the TV cabinet in the living room.,10,10
-v49-q2-52,v49,home_building_2,Q2,Find the TV in the living room.,10,10
-v49-q2-53,v49,home_building_2,Q2,Find the coffee table in the living room.,10,10
-v49-q2-54,v49,home_building_2,Q2,Find the side table next to the sofa in the living room.,10,10
-v49-q3-55,v49,home_building_2,Q3,"First go to a pillow on the sofa in the living room, then go to the sink in the bathroom.",10,10
-v49-q3-56,v49,home_building_2,Q3,"First go to the coffee table in the living room, then go to the sink in the bathroom.",10,10
-v49-q3-57,v49,home_building_2,Q3,"First go to the lamp on the side table in the living room, then go to the sink in the bathroom.",10,10
-v49-q3-58,v49,home_building_2,Q3,"First go to the sofa in the living room, then go to the toilet in the bathroom.",10,10
+v49-q1-49,v49,home_building_2,Q1,How many nightstands are in the bedroom with the wardrobe?,25,25
+v49-q1-50,v49,home_building_2,Q1,How many sofas are in the living room?,25,25
+v49-q2-51,v49,home_building_2,Q2,Find the TV cabinet in the living room.,25,25
+v49-q2-52,v49,home_building_2,Q2,Find the TV in the living room.,25,25
+v49-q2-53,v49,home_building_2,Q2,Find the coffee table in the living room.,25,25
+v49-q2-54,v49,home_building_2,Q2,Find the side table next to the sofa in the living room.,25,25
+v49-q3-55,v49,home_building_2,Q3,"First go to a pillow on the sofa in the living room, then go to the sink in the bathroom.",25,25
+v49-q3-56,v49,home_building_2,Q3,"First go to the coffee table in the living room, then go to the sink in the bathroom.",25,25
+v49-q3-57,v49,home_building_2,Q3,"First go to the lamp on the side table in the living room, then go to the sink in the bathroom.",25,25
+v49-q3-58,v49,home_building_2,Q3,"First go to the sofa in the living room, then go to the toilet in the bathroom.",25,25
 v48-q1-59,v48,home_building_1,Q1,How many sinks are in the bathroom?,25,25
-v48-q1-60,v48,home_building_1,Q1,How many potted plants are in the bedroom with the wall-mounted air conditioner?,23,20
+v48-q1-60,v48,home_building_1,Q1,How many potted plants are in the bedroom with the wall-mounted air conditioner?,25,25
 v48-q3-61,v48,home_building_1,Q3,"First go to the sink in the bathroom, then go to a potted plant in either bedroom.",25,25

@@ -13,13 +13,13 @@
 <meta property="og:locale" content="en_US">
 <meta property="og:locale:alternate" content="ko_KR">
 <meta property="og:title" content="ROSE-Nav Data · Indoor Vision-Language Navigation Dataset">
-<meta property="og:description" content="Explore 60 queries and 1,351 scored trials from five navigation policies in two simulated homes. Download the data, compare results and replay routes.">
+<meta property="og:description" content="Explore 60 queries and 1,500 scored trials from five navigation policies in two simulated homes. Download the data, compare results and replay routes.">
 <meta property="og:url" content="https://kante2.github.io/rose-nav-data/">
 <meta property="og:image" content="https://kante2.github.io/rose-nav-data/preview.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="ROSE-Nav Data with a recorded route through a simulated home">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Dataset","@id":"https://kante2.github.io/rose-nav-data/#dataset","url":"https://kante2.github.io/rose-nav-data/","name":"ROSE-Nav Data · Indoor Vision-Language Navigation Dataset","alternateName":"ROSE-Nav Data · 실내 언어 탐사 평가 데이터셋","description":"Explore 60 queries and 1,351 scored trials from five navigation policies in two simulated homes. Download the data, compare results and replay routes.","dateModified":"2026-12-23","inLanguage":["en","ko"],"keywords":["ROSE-Nav","vision-language navigation","indoor navigation","object finding","numerical reasoning","instruction following"],"creator":{"@type":"Person","name":"kante2","url":"https://github.com/kante2"},"measurementTechnique":"Offline evaluation by policy, query and seed in two simulated homes","variableMeasured":["Accuracy","Success Rate","LocAcc@0.5m","OFC(T)","AUC_OFC","SPL","Height-aware OFC(T)","Height-aware AUC_OFC"],"isAccessibleForFree":true,"distribution":[{"@type":"DataDownload","name":"Queries","encodingFormat":"text/csv","contentSize":"6096 bytes","contentUrl":"https://kante2.github.io/rose-nav-data/data/questions.csv"},{"@type":"DataDownload","name":"Trial results","encodingFormat":"text/csv","contentSize":"255556 bytes","contentUrl":"https://kante2.github.io/rose-nav-data/data/trials.csv"},{"@type":"DataDownload","name":"Policy metrics","encodingFormat":"text/csv","contentSize":"302458 bytes","contentUrl":"https://kante2.github.io/rose-nav-data/data/metrics.csv"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Dataset","@id":"https://kante2.github.io/rose-nav-data/#dataset","url":"https://kante2.github.io/rose-nav-data/","name":"ROSE-Nav Data · Indoor Vision-Language Navigation Dataset","alternateName":"ROSE-Nav Data · 실내 언어 탐사 평가 데이터셋","description":"Explore 60 queries and 1,500 scored trials from five navigation policies in two simulated homes. Download the data, compare results and replay routes.","dateModified":"2026-12-23","inLanguage":["en","ko"],"keywords":["ROSE-Nav","vision-language navigation","indoor navigation","object finding","numerical reasoning","instruction following"],"creator":{"@type":"Person","name":"kante2","url":"https://github.com/kante2"},"measurementTechnique":"Offline evaluation by policy, query and seed in two simulated homes","variableMeasured":["Accuracy","Success Rate","LocAcc@0.5m","OFC(T)","AUC_OFC","SPL","Height-aware OFC(T)","Height-aware AUC_OFC"],"isAccessibleForFree":true,"distribution":[{"@type":"DataDownload","name":"Queries","encodingFormat":"text/csv","contentSize":"6096 bytes","contentUrl":"https://kante2.github.io/rose-nav-data/data/questions.csv"},{"@type":"DataDownload","name":"Trial results","encodingFormat":"text/csv","contentSize":"287782 bytes","contentUrl":"https://kante2.github.io/rose-nav-data/data/trials.csv"},{"@type":"DataDownload","name":"Policy metrics","encodingFormat":"text/csv","contentSize":"302252 bytes","contentUrl":"https://kante2.github.io/rose-nav-data/data/metrics.csv"}]}</script>
 <link rel="icon" type="image/svg+xml" href="./logo.svg">
 <link rel="stylesheet" href="./style.css?v=5">
 <script src="./language.js"></script>
@@ -77,7 +77,7 @@
         <p class="lead"><span data-ko="두 홈빌딩에서 수집한 실내 탐사 평가 데이터셋">Explore routes through two simulated homes.</span><br><span data-ko="언어 지시별 주행 경로와 정책별 성능을 비교하세요.">Compare five policies on the same queries.</span></p>
         <div class="totals" aria-label="Matched evaluation set" data-ko-aria-label="전체 공통 평가 기준">
           <div><b id="totalQuestions">60</b><span data-ko="평가 질의">Queries</span></div>
-          <div><b id="totalRuns">1,330</b><span data-ko="공통 시행">Matched trials</span></div>
+          <div><b id="totalRuns">1,500</b><span data-ko="공통 시행">Matched trials</span></div>
           <div><b id="totalMethods">5</b><span data-ko="비교 정책">Policies</span></div>
         </div>
         <div class="primaryLinks">
@@ -143,7 +143,7 @@
     <div id="buildings">
       <div id="seedSummary" hidden>
         <div><b id="seedCount"></b><progress id="seedBar" aria-labelledby="seedCount"></progress></div>
-        <a class="deep" id="seedDetail" href="./evaluation.html#all" data-ko="홈·정책별 남은 시드">Remaining seeds by home and policy<svg><use href="#external"/></svg></a>
+        <a class="deep" id="seedDetail" href="./evaluation.html#all" data-ko="환경별 시드 현황">Seed coverage by home<svg><use href="#external"/></svg></a>
       </div>
       <h3 data-ko="홈빌딩별 질의 수">Queries by home</h3>
       <div class="tableWrap">
@@ -164,7 +164,7 @@
       <summary><span id="dataSummary" data-ko="데이터 구성과 집계 방식">Dataset and aggregation</span><svg><use href="#down"/></svg></summary>
       <div id="breakdown" class="tableWrap"></div>
       <p data-ko="같은 문장도 환경이 다르면 별도 질의로 셉니다. 개별 버전은 시드 평균을 사용하고, 통합 비교는 다섯 정책이 모두 평가된 환경·질의·시드 조합만 골라 질의별 가중치를 동일하게 적용합니다.">We count identical instructions in different homes as separate queries. Each version reports means across seeds. Combined comparisons give each query equal weight and include only home, query and seed combinations scored for all five policies.</p>
-      <p data-ko="질의·정책마다 시드 0~4를 목표로 수집합니다. 신규 질의는 ROSE-Nav 예비 실험으로 선별했으며, 시드 0·1과 일부 질의의 시드 2는 선별에도 사용했습니다. 예비 실행 기록은 집계에서 제외합니다. 실험은 CMU VLN Challenge 2026의 두 시뮬레이션 환경에서 진행했습니다.">We target seeds 0–4 for each query and policy. We selected the added queries using ROSE-Nav pilots on seeds 0 and 1, and in some cases 2. Pilot runs are excluded from the scores. Both homes are simulated environments from the CMU VLN Challenge 2026.</p>
+      <p data-ko="모든 질의와 정책에 시드 0~4를 사용했습니다. 신규 질의는 ROSE-Nav 예비 실험으로 선별했으며, 시드 0·1과 일부 질의의 시드 2는 선별에도 사용했습니다. 예비 실행 기록은 집계에서 제외합니다. 실험은 CMU VLN Challenge 2026의 두 시뮬레이션 환경에서 진행했습니다.">We evaluated every query and policy on seeds 0–4. We selected the added queries using ROSE-Nav pilots on seeds 0 and 1, and in some cases 2. Pilot runs are excluded from the scores. Both homes are simulated environments from the CMU VLN Challenge 2026.</p>
       <p data-ko="Q2는 두 환경 모두 기존 6개와 신규 4개로 구성했습니다. 결과 확인 후 v39의 Q2에서 평균 완료 시간이 가장 짧았던 질의 1개를 다섯 정책의 모든 시드에서 제외했습니다.">Each home has six original and four added Q2 queries. After reviewing results, we excluded the v39 Q2 query with the shortest mean completion time across all policies and seeds.</p>
     </details>
   </section>
@@ -183,12 +183,12 @@
       <div class="under">
         <div>
           <h3 data-ko="논문용 표 다운로드">Download paper tables</h3>
-          <p class="fine" data-ko="2026-12-23 04:48 KST 중간 집계 · 근접 SR 기준 · 공통 시행 1,330회 중 Gemini 오류 기록이 있는 19회 포함">Interim snapshot · 2026-12-23 04:48 KST · Near SR · 19 of 1,330 matched trials logged Gemini errors</p>
+          <p class="fine" data-ko="2026-12-23 13:52 KST · 근접 SR · 시드 5개 · 전체 1,500회 중 Gemini 호출 오류가 기록된 21회도 재실험 없이 포함했습니다.">2026-12-23 13:52 KST · Near SR · Five seeds · All 1,500 trials are included. The 21 trials with logged Gemini errors have not been rerun.</p>
         </div>
         <div class="toolbar">
-          <a class="soft" download href="./data/tables-20261223/ROSE-Nav_tables.pdf"><svg><use href="#save"/></svg>PDF</a>
-          <a class="soft" download href="./data/tables-20261223/ROSE-Nav_tables.xlsx"><svg><use href="#save"/></svg>Excel</a>
-          <a class="soft" download href="./data/tables-20261223/latex.zip"><svg><use href="#save"/></svg>LaTeX</a>
+          <a class="soft" download href="./data/tables-20261223-1352/ROSE-Nav_tables.pdf"><svg><use href="#save"/></svg>PDF</a>
+          <a class="soft" download href="./data/tables-20261223-1352/ROSE-Nav_tables.xlsx"><svg><use href="#save"/></svg>Excel</a>
+          <a class="soft" download href="./data/tables-20261223-1352/latex.zip"><svg><use href="#save"/></svg>LaTeX</a>
         </div>
       </div>
     </div>
