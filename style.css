@@ -94,6 +94,7 @@ input[type=range]::-moz-range-thumb{border:none;border-radius:50%;background:whi
 #homeTables h3{display:flex;align-items:baseline;gap:10px;font-size:19px;margin-bottom:4px}
 #homeTables h3 span{font-size:13px;font-weight:500;color:var(--muted);letter-spacing:0}
 #homeTables :is(th,td){padding:8px clamp(5px,.75vw,12px);line-height:1.35}
+#homeTables thead span{display:block;color:var(--ink);margin-bottom:2px}
 #homeTables th[scope=row]{font-weight:600}
 #homeTables td{font-size:15px}
 #homeTables td.win{background:#e8f7f1;color:#00614d}
@@ -140,6 +141,8 @@ h2{font-size:26px;letter-spacing:-1.1px;line-height:1.32;font-weight:730}
 .tag{font-family:var(--mono);font-size:14px;line-height:1;background:#eeeff6;color:#51546e;border-radius:5px;padding:4px 7px;font-weight:600}
 h3{font-size:17px;letter-spacing:-.5px;font-weight:670}
 .badgeLine .unit{margin-left:auto;color:var(--muted);font-size:12px}
+#charts .badgeLine:has(.rate){display:grid;grid-template-columns:auto 1fr;gap:3px 9px}
+#charts .badgeLine .rate{grid-column:2;margin-left:0}
 .big{display:flex;align-items:center;gap:10px;margin:12px 0 17px}
 .big strong{font-size:35px;line-height:1.15;letter-spacing:-1.5px;font-weight:720}
 .big strong small{font-size:21px;letter-spacing:-.6px}

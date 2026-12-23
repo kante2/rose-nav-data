@@ -12,7 +12,7 @@ Explore 60 indoor navigation queries across two simulated homes from the [CMU VL
 
 We reran 21 trials after API call errors, matching each home, query, policy and seed. All 21 reruns replaced the [previous results](https://github.com/kante2/rose-nav-data/tree/d249ed754640bf8f1a4d5288553473460d7cbb7b) under the same trial IDs regardless of outcome.
 
-The web tables, replays and paper downloads use the same success criteria. Both tasks have a 600 s limit.
+Q1 reports **Accuracy (Acc.)**, the percentage of trials with an exact count. Q2 and Q3 report **Success Rate (SR)**, the percentage of trials completed successfully within 600 s. The web tables, replays and paper downloads use the same success criteria.
 
 - **Q2** accepts a correct location or a submitted position within 2 m of the center of any accepted target in the horizontal plane.
 - **Q3** requires completing both stages in order. In each stage, the robot must come within 2 m of the target’s footprint.

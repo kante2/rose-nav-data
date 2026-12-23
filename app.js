@@ -1,7 +1,7 @@
 import { Scene } from './scene.js?v=2';
 import { report as rReport, loadData, loadPath, loadError } from './source.js?v=3';
 
-const {t, link: languageLink, homeId, resolveScope, publicId} = RoseLanguage;
+const {t, link: languageLink, homeId, resolveScope, publicId, rateNames, rateHeaders} = RoseLanguage;
 const $ = id => document.getElementById(id);
 const all = selector => [...document.querySelectorAll(selector)];
 const formats = [1,2,3].map(n => new Intl.NumberFormat('en-US', {useGrouping:false,minimumFractionDigits:n,maximumFractionDigits:n}));
@@ -92,9 +92,9 @@ function chart(q, metric, title) {
       '</span><span class="track"><i style="--value:' + bar + '%"></i></span><b title="' + countLabel(n) + '">' +
       fmt(vals[i],digits) + (sd == null ? '' : '<small>±' + fmt(sd,digits) + '</small>') + '</b></div>';
   }).join('');
-  const unit = q === 'Q3' && metric === 'SR' ? t('Final SR','최종 SR') : metric === 'Entry' ? 'Time' : (metricLabels()[metric] || metric);
+  const unit = rateNames()[metric] || (metric === 'Entry' ? 'Time' : metricLabels()[metric] || metric);
   return '<article class="card chartCard"><div class="badgeLine"><span class="tag">' + q + '</span><h3>' + title +
-    '</h3><span class="unit">' + unit + arrow(metric) + '</span></div><div class="big"><strong>' + fmt(value,digits) +
+    '</h3><span class="unit' + (rateHeaders[metric] ? ' rate' : '') + '">' + unit + arrow(metric) + '</span></div><div class="big"><strong>' + fmt(value,digits) +
     '<small>' + (value == null ? '' : seconds ? t('s','초') : '%') + '</small></strong>' + comparison + '</div>' + bars + '</article>';
 }
 
@@ -103,7 +103,10 @@ function homeSummary() {
   $('tables').hidden = !scopes.every(id => db.views[id]?.question);
   if ($('tables').hidden) return;
   $('compareHomes').href = languageLink(rReport + '?layout=homes&weight=question#all');
-  const headers = ['Q1 Acc', 'Q2 SR', t('Q3 Final SR','Q3 최종 SR')];
+  const headers = tasks.map((task,i) => {
+    const metric = groups.main[i];
+    return `<th scope="col" title="${rateNames()[metric]}"><span>${task}</span> ${rateHeaders[metric]}</th>`;
+  }).join('');
   $('homeTables').innerHTML = scopes.map(id => {
     const v = db.views[id].question;
     const title = id === 'all' ? t('Combined','통합') : id.toUpperCase();
@@ -121,7 +124,7 @@ function homeSummary() {
     const rows = db.policies.map((p,i) => `<tr class="${p===rose?'ours':''}"><th scope="row">${names[p]}</th>${cols.map(c => c[i]).join('')}</tr>`).join('');
     return `<article class="card" data-home="${id}">
       <div><h3 id="home-${id}">${title}${subtitle}</h3><p class="fine">${meta}</p></div>
-      <table aria-labelledby="home-${id}"><thead><tr><th scope="col">${t('Policy','정책')}</th>${headers.map(h=>`<th scope="col">${h}</th>`).join('')}</tr></thead>
+      <table aria-labelledby="home-${id}"><thead><tr><th scope="col">${t('Policy','정책')}</th>${headers}</tr></thead>
       <tbody>${rows}</tbody></table></article>`;
   }).join('');
 }
@@ -173,8 +176,8 @@ function metrics() {
     return lower(k) ? Math.min(...values) : Math.max(...values);
   });
   const label = metricLabels();
-  const head = [t('Policy','정책'),t('Queries','질의'),t('Trials','시행'),...cols.map(k => (observation.original.includes(k) ? t('Original ','원본 ') : '') +
-    (task === 'Q3' && k === 'SR' ? t('Final SR','최종 SR') : label[k] || k) + arrow(k))];
+  const head = [t('Policy','정책'),t('Queries','질의'),t('Trials','시행'),...cols.map(k => rateHeaders[k] ||
+    (observation.original.includes(k) ? t('Original ','원본 ') : '') + (label[k] || k) + arrow(k))];
   const missing = rows.reduce((n,row) => n + (row.planar ?? row.covered) - row.covered, 0);
   $('tableNote').hidden = task === 'micro';
   const original = sight === 'original';

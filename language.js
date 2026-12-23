@@ -14,6 +14,11 @@ const RoseLanguage = (() => {
   document.documentElement.lang = lang;
 
   const t = (en, ko) => lang === 'ko' ? ko : en;
+  const rateNames = () => ({
+    Acc: t('Accuracy (Acc.)', '정확도 (Acc.)'),
+    SR: t('Success Rate (SR)', '성공률 (SR)'),
+  });
+  const rateHeaders = {Acc: 'Acc. (%) ↑', SR: 'SR (%) ↑'};
   const link = path => {
     const url = new URL(path, location.href);
     url.searchParams.set('lang', lang);
@@ -70,5 +75,5 @@ const RoseLanguage = (() => {
   // Keep the original identifier in the data. Shared links use the same numeric
   // query suffix, which uniquely identifies a query within each home.
   const publicId = (id, scene) => id.replace(/^[^-]+-/, homeId(scene) + '-');
-  return {t, link, init, homeId, scopes, resolveScope, publicId};
+  return {t, link, init, homeId, scopes, resolveScope, publicId, rateNames, rateHeaders};
 })();
