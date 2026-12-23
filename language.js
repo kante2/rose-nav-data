@@ -48,19 +48,15 @@ const RoseLanguage = (() => {
     }
     apply();
   }
-  // Keep stable dataset IDs in URLs and exports, and describe the query sets in the UI.
-  function setName(db, tag) {
-    return db.sets.added.includes(tag) ? t('Added', '신규') : t('Original', '기존');
+  // Display one scope per home. Resolve saved links that still contain a dataset tag.
+  const homeId = scene => 'hb' + scene.split('_').at(-1);
+  const scopes = () => ({all:t('All homes','전체 환경'), hb1:'HB1', hb2:'HB2'});
+  function resolveScope(db, value) {
+    const id = Object.hasOwn(db.tags, value) ? homeId(db.tags[value]) : value;
+    return Object.hasOwn(scopes(), id) && db.views[id] ? id : 'all';
   }
-  function setLabel(db, tag) {
-    return 'HB' + db.tags[tag].split('_').at(-1) + ' · ' + setName(db, tag);
-  }
-  function scopes(db) {
-    const labels = {all: t('All homes','전체 환경'), hb1: t('Home Building 1','홈빌딩 1'),
-      hb2: t('Home Building 2','홈빌딩 2'), base: t('Original queries','기존 질의'),
-      added: t('Added queries','신규 질의')};
-    for (const tag of [...db.sets.hb1, ...db.sets.hb2]) labels[tag] = setLabel(db, tag);
-    return labels;
-  }
-  return {t, link, init, setName, setLabel, scopes};
+  // Keep the original identifier in the data. Shared links use the same numeric
+  // query suffix, which uniquely identifies a query within each home.
+  const publicId = (id, scene) => id.replace(/^[^-]+-/, homeId(scene) + '-');
+  return {t, link, init, homeId, scopes, resolveScope, publicId};
 })();

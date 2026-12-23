@@ -22,8 +22,8 @@
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Dataset","@id":"https://kante2.github.io/rose-nav-data/#dataset","url":"https://kante2.github.io/rose-nav-data/","name":"ROSE-Nav Data · Indoor Vision-Language Navigation Dataset","alternateName":"ROSE-Nav Data · 실내 언어 탐사 평가 데이터셋","description":"Explore 60 queries and 1,500 scored trials from five navigation policies in two simulated homes. Download the data, compare results and replay routes.","dateModified":"2026-12-23","inLanguage":["en","ko"],"keywords":["ROSE-Nav","vision-language navigation","indoor navigation","object finding","numerical reasoning","instruction following"],"creator":{"@type":"Person","name":"kante2","url":"https://github.com/kante2"},"measurementTechnique":"Offline evaluation by policy, query and seed in two simulated homes","variableMeasured":["Accuracy","Success Rate","LocAcc@0.5m","OFC(T)","AUC_OFC","SPL","Height-aware OFC(T)","Height-aware AUC_OFC"],"isAccessibleForFree":true,"distribution":[{"@type":"DataDownload","name":"Queries","encodingFormat":"text/csv","contentSize":"6096 bytes","contentUrl":"https://kante2.github.io/rose-nav-data/data/questions.csv"},{"@type":"DataDownload","name":"Trial results","encodingFormat":"text/csv","contentSize":"287849 bytes","contentUrl":"https://kante2.github.io/rose-nav-data/data/trials.csv"},{"@type":"DataDownload","name":"Policy metrics","encodingFormat":"text/csv","contentSize":"302423 bytes","contentUrl":"https://kante2.github.io/rose-nav-data/data/metrics.csv"}]}</script>
 <link rel="icon" type="image/svg+xml" href="./logo.svg">
 <link rel="stylesheet" href="./style.css?v=5">
-<script src="./language.js?v=2"></script>
-<script type="module" src="./app.js?v=7"></script>
+<script src="./language.js?v=3"></script>
+<script type="module" src="./app.js?v=8"></script>
 </head>
 <body>
 <svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" class="symbols"><defs>
@@ -163,9 +163,9 @@
     <details class="dataInfo">
       <summary><span id="dataSummary" data-ko="데이터 구성과 집계 방식">Dataset and aggregation</span><svg><use href="#down"/></svg></summary>
       <div id="breakdown" class="tableWrap"></div>
-      <p data-ko="같은 문장도 환경이 다르면 별도 질의로 셉니다. 각 환경의 기존·신규 질의 묶음은 각각 시드 평균을 사용하고, 통합 비교는 다섯 정책이 모두 평가된 환경·질의·시드 조합만 골라 질의별 가중치를 동일하게 적용합니다.">We count identical instructions in different homes as separate queries. For each home, the original and added query sets each report means across seeds. Combined comparisons give each query equal weight and include only home, query and seed combinations scored for all five policies.</p>
-      <p data-ko="모든 질의와 정책에 시드 0~4를 사용했습니다. 신규 질의는 ROSE-Nav 예비 실험으로 선별했으며, 시드 0·1과 일부 질의의 시드 2는 선별에도 사용했습니다. 예비 실행 기록은 집계에서 제외합니다. 실험은 CMU VLN Challenge 2026의 두 시뮬레이션 환경에서 진행했습니다.">We evaluated every query and policy on seeds 0–4. We selected the added queries using ROSE-Nav pilots on seeds 0 and 1, and in some cases 2. Pilot runs are excluded from the scores. Both homes are simulated environments from the CMU VLN Challenge 2026.</p>
-      <p data-ko="Q2는 두 환경 모두 기존 6개와 신규 4개로 구성했습니다. 결과 확인 후 HB2의 기존 Q2 질의 중 평균 완료 시간이 가장 짧았던 질의 1개를 다섯 정책의 모든 시드에서 제외했습니다.">Each home has six original and four added Q2 queries. After reviewing results, we excluded the original HB2 Q2 query with the shortest mean completion time from all policies and seeds.</p>
+      <p data-ko="같은 문장도 환경이 다르면 별도 질의로 셉니다. 두 환경에서 과제별로 10개씩, 총 60개 질의를 평가했습니다.">We evaluated 10 queries per task in each home, for a total of 60. Identical prompts in different homes count as separate queries.</p>
+      <p data-ko="모든 질의와 정책에 시드 0~4를 사용했습니다. 일부 질의는 ROSE-Nav 예비 실험으로 선별했습니다. 이때 시드 0·1과 일부 질의의 시드 2를 사용했습니다. 예비 실행 기록은 집계에서 제외합니다. 두 환경은 CMU VLN Challenge 2026의 시뮬레이션 환경입니다.">We evaluated every query and policy on seeds 0–4. We screened some queries using ROSE-Nav pilots on seeds 0 and 1, and in some cases 2. Pilot runs are excluded from the scores. Both homes are simulated environments from the CMU VLN Challenge 2026.</p>
+      <p data-ko="결과 검토 후 HB2의 Q2에서 평균 완료 시간이 가장 짧았던 질의 하나를 모든 정책과 시드에서 제외했습니다.">After reviewing results, we excluded the HB2 Q2 query with the shortest mean completion time from all policies and seeds.</p>
     </details>
   </section>
   <section class="wrap block" id="results">
@@ -239,7 +239,7 @@
   <section id="replay" class="band"><div class="wrap block">
     <div class="heading"><div><h2 data-ko="주행 재생">Replay</h2><p class="meta" data-ko="같은 질의와 시드에서 정책별 경로와 관측 시점을 확인할 수 있어요.">Compare routes and observation times across policies for the same query and seed.</p></div>
     <div class="toolbar">
-      <label class="select"><select id="version" aria-label="Replay query set" data-ko-aria-label="재생할 질의 묶음"></select><svg><use href="#down"/></svg></label>
+      <label class="select"><select id="replayHome" aria-label="Replay home" data-ko-aria-label="재생 환경"></select><svg><use href="#down"/></svg></label>
       <label class="select"><select id="runTask" aria-label="Replay task" data-ko-aria-label="재생 과제"><option>Q1</option><option>Q2</option><option selected>Q3</option></select><svg><use href="#down"/></svg></label>
       <label class="select"><select id="seed" aria-label="Replay seed" data-ko-aria-label="재생 시드"></select><svg><use href="#down"/></svg></label>
     </div></div>
@@ -266,7 +266,7 @@
       <div><h2 data-ko="질의 탐색">Queries <span class="number" id="found"></span></h2><p id="searchNote" class="meta"></p></div>
       <div class="toolbar">
         <label class="search"><svg><use href="#search"/></svg><input id="filter" type="search" placeholder="Search queries or objects" data-ko-placeholder="질의 또는 물체 검색" aria-label="Search English queries or object names" data-ko-aria-label="영문 질의 또는 물체 검색"></label>
-        <label class="select"><select id="findTag" aria-label="Filter by query set" data-ko-aria-label="검색할 질의 묶음"></select><svg><use href="#down"/></svg></label>
+        <label class="select"><select id="findHome" aria-label="Filter by home" data-ko-aria-label="검색 환경"></select><svg><use href="#down"/></svg></label>
         <label class="select"><select id="findTask" aria-label="Filter by task" data-ko-aria-label="검색할 과제"><option value="all" data-ko="전체 과제">All tasks</option><option>Q1</option><option>Q2</option><option>Q3</option></select><svg><use href="#down"/></svg></label>
       </div>
     </div>
@@ -278,8 +278,8 @@
 <dialog id="guide">
   <div class="between"><h2 data-ko="평가 기준">Metric guide</h2><button class="iconBtn" aria-label="Close metric guide" data-ko-aria-label="지표 설명 닫기" id="close"><svg><use href="#closeIcon"/></svg></button></div>
   <dl>
-    <dt data-ko="집계 방식">Aggregation</dt><dd data-ko="한 환경에서 기존 또는 신규 질의만 볼 때는 시드별 평균과 표본 표준편차를 사용합니다. 통합 범위에서는 다섯 정책의 공통 환경·질의·시드만 포함하며 질의별로 동일하게 가중합니다. 질의별 전체 시행 수와 공통 시행 수는 질의 CSV에서 확인할 수 있습니다.">For a single query set in one home, we report the mean and sample SD across seeds. Combined results give each query equal weight and use only the home, query and seed combinations shared by all five policies. The queries CSV lists the total and matched trial counts for each query.</dd>
-    <dt data-ko="표준편차(SD)">Standard deviation (SD)</dt><dd data-ko="± 뒤의 값은 통합 범위에서는 질의별 점수, 한 환경의 기존 또는 신규 질의 묶음에서는 시드별 점수의 표본 표준편차입니다. 해당 지표의 유효한 값이 두 개 이상일 때 표시합니다. 비율의 표준편차는 %p, 시간은 초, MAE는 개수입니다. AT, MAE와 조건부 SR의 평균은 해당 조건을 충족한 시행을 반영하고, 질의 간 표준편차는 유효한 질의마다 한 번씩 반영합니다.">The value after ± is the sample SD across queries for combined results and across seeds for a single query set in one home. It requires at least two valid values. We report SD in percentage points for rates, seconds for time and objects for MAE. AT, MAE and conditional SR use eligible trials for their means. Each query with a valid value contributes once to the SD across queries.</dd>
+    <dt data-ko="집계 방식">Aggregation</dt><dd data-ko="홈별 결과와 통합 결과 모두 다섯 정책이 공통으로 평가한 환경·질의·시드 조합만 사용합니다. 각 질의에 같은 가중치를 줍니다. 질의별 전체 시행 수와 공통 시행 수는 질의 CSV에서 확인할 수 있습니다.">Both per-home and combined results use only home, query and seed combinations shared by all five policies. Each query has equal weight. The queries CSV lists total and matched trial counts for each query.</dd>
+    <dt data-ko="표준편차(SD)">Standard deviation (SD)</dt><dd data-ko="± 뒤의 값은 질의별 점수의 표본 표준편차입니다. 해당 지표의 유효한 값이 두 개 이상일 때 표시합니다. 비율의 표준편차는 %p, 시간은 초, MAE는 개수입니다. AT, MAE와 조건부 SR의 평균은 해당 조건을 충족한 시행을 반영하고, 질의 간 표준편차는 유효한 질의마다 한 번씩 반영합니다.">The value after ± is the sample standard deviation across queries. It requires at least two valid values. We report SD in percentage points for rates, seconds for time and objects for MAE. AT, MAE and conditional SR use eligible trials for their means. Each query with a valid value contributes once to the SD across queries.</dd>
     <dt data-ko="Q1 수량">Q1 Numerical</dt><dd data-ko="Acc는 개수가 일치한 비율이고, MAE는 유효 응답의 평균 절대 오차입니다. Time은 미응답과 무효 응답을 600초로 처리한 평균 응답 시간입니다.">Accuracy (Acc) is the fraction of exact counts. MAE is the mean absolute error of valid answers. Mean response time assigns 600 s to missing or invalid answers.</dd>
     <dt data-ko="Q2 물체 찾기 · Q3 순차 이동">Q2 Object finding · Q3 Instruction following</dt><dd data-ko="SR은 600초 안에 성공한 비율입니다. 근접 기준은 2m 이내의 근접 성공을 포함합니다. SPT는 남은 시간 비율을 반영한 성공률, AT는 성공 시 평균 완료 시간입니다. Q2 SPL은 경로 효율을 반영한 성공률입니다.">Success rate (SR) counts successes within 600 s. Near SR includes successes within 2 m. SPT weights success by the fraction of time left. AT is mean completion time on successful trials. Q2 SPL weights success by path efficiency.</dd>
     <dt data-ko="기존 OFC · OFC(T) · AUC">Original OFC · OFC(T) · AUC<sub>OFC</sub></dt><dd data-ko="기존 OFC는 전체 경로와 모든 정답 후보를 씁니다. OFC(T)는 거리 0.5~3m와 외곽 법선 기준 60° 이내에서 시선 검사를 통과한 외곽점의 비율입니다. AUC는 누적 관측 범위 곡선 아래 면적을 제한 시간으로 나눈 값입니다. Q1·Q2는 탐사 구간 최대 420초, Q3는 두 단계 합산 600초를 씁니다. 여러 후보 중 하나를 허용하면 방식별로 각 단계에서 AUC가 가장 큰 후보를 두 지표에 적용합니다. 동률이면 OFC(T)가 큰 후보, 그다음 GT ID가 작은 후보를 택합니다.">Original OFC uses the full route and all acceptable objects. OFC(T) measures the fraction of footprint points with a clear line of sight from 0.5–3 m and within 60° of the outward normal. AUC is the area under the cumulative coverage curve divided by the time budget. Q1 and Q2 use up to 420 s of exploration. Q3 uses 600 s across both stages. If any one of several objects qualifies, each visibility model uses the object with the largest AUC per stage for both metrics. Ties favor higher OFC(T), then the smaller ground-truth ID.</dd>

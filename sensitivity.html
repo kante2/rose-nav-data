@@ -8,7 +8,7 @@
 <meta name="description" content="Explore 216 paired trials of ROSE-Nav R2. Compare object weight, room weight, viewing history angle and grid resolution across two homes.">
 <link rel="icon" type="image/svg+xml" href="./logo.svg">
 <link rel="stylesheet" href="./style.css?v=4">
-<script src="./language.js?v=2"></script>
+<script src="./language.js?v=3"></script>
 <style>
 :root{--ink:#1b2135;--muted:#58647b;--mint:#067359;--wine:#bd234f}
 body{background:#f5f6fa}
@@ -209,7 +209,7 @@ h2{font-size:20px;letter-spacing:-.5px}
  <summary data-ko="실험 설계와 지표 해석">Study design and metric definitions</summary>
  <dl>
  <dt data-ko="질의 선정">Query selection</dt>
- <dd data-ko="홈과 과제마다 기존 질의와 추가 질의를 하나씩 골랐습니다. 일부 추가 질의는 R2 예비 실험을 거쳤습니다. 표본이 작은 개발 환경 실험이므로 점수 차이만으로 일반적인 최적 설정을 결정할 수 없습니다.">Each home and task contributes one original and one added query. Some candidates were screened with R2. The small sample from two development environments limits conclusions about the best settings for other tasks or homes.</dd>
+ <dd data-ko="각 환경에서 과제별로 질의 2개씩을 골랐습니다. 일부 질의는 R2 예비 실험을 거쳤습니다. 표본이 작은 개발 환경 실험이므로 점수 차이만으로 일반적인 최적 설정을 결정할 수 없습니다.">We selected two queries per task in each home. Some candidates were screened with R2. The small sample from two development environments limits conclusions about the best settings for other tasks or homes.</dd>
  <dt data-ko="고정한 조건">Controls</dt>
  <dd data-ko="후보의 최소 점수 δ는 3, 물체 외곽점 간격은 0.30 m, 후보 링 간격은 0.40 m, 가시성 반각은 60°입니다. 지도는 60 m × 60 m입니다. 해상도 변경은 프런티어 수, 방 분할과 경로 계획에도 영향을 줄 수 있습니다.">We fixed the minimum candidate score δ at 3, footprint spacing at 0.30 m, ring spacing at 0.40 m and the visibility half-angle at 60°. Changing cell size on the 60 m × 60 m map can also affect frontier counts, room segmentation and path planning.</dd>
  <dt data-ko="시행 순서와 집계">Pairing and aggregation</dt>
@@ -239,7 +239,9 @@ const colors = ['#4160ad','#107964','#bb345d'];
 const meta = new Map(data.summary.map(r=>[r.setting,r]));
 let home = pick('home',['all','home_building_1','home_building_2']);
 let task = pick('task',tasks);
-let query = url.searchParams.get('query');
+const queryId = r => RoseLanguage.publicId(r.question_id, r.scene);
+const requested = url.searchParams.get('query');
+let query = data.trials.find(r => queryId(r) === requested)?.question_id ?? requested;
 $('factor').value=pick('factor',['all','lambda','room','view','grid']);
 const fmt = (n,d=1) => n==null?'—':n.toFixed(d);
 const sign = n => (n>0?'+':n<0?'−':'')+fmt(Math.abs(n));
@@ -298,7 +300,8 @@ function detail(settings,rows){
 }
 function trials(settings){
  const rows=data.trials.filter(r=>r.task===task&&(home==='all'||r.scene===home));
- const questions=[...new Map(rows.map(r=>[r.question_id,r])).values()];
+ const questions=[...new Map(rows.map(r=>[r.question_id,r])).values()]
+   .sort((a,b)=>a.scene.localeCompare(b.scene)||a.query.localeCompare(b.query,'en'));
  if(!questions.some(q=>q.question_id===query))query=questions[0].question_id;
  const select=$('question');
  select.replaceChildren(...questions.map(q=>new Option('HB'+q.scene.slice(-1)+' · '+q.query,q.question_id)));
@@ -340,7 +343,7 @@ function render(){
  const next=new URL(location.href);
  for(const [key,value] of Object.entries({home,task,factor,query})){
   if(value==='all'||value==='Q1'||(key==='query'&&$('question').selectedIndex===0))next.searchParams.delete(key);
-  else next.searchParams.set(key,value);
+  else next.searchParams.set(key,key==='query'?queryId(data.trials.find(r=>r.question_id===query)):value);
  }
  if(/^https?:$/.test(location.protocol))history.replaceState(null,'',next);
 }
