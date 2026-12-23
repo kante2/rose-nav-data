@@ -16,11 +16,11 @@ The PDF, Excel and LaTeX files use Near SR. Switch between Near and Strict SR in
 
 ## ROSE-Nav R2 parameter sensitivity
 
-[Compare settings](https://kante2.github.io/rose-nav-data/sensitivity.html?lang=en) · [Grid resolution](https://kante2.github.io/rose-nav-data/sensitivity.html?lang=en&factor=grid) · [Summary CSV](./data/sensitivity_summary.csv) · [Trial CSV](./data/sensitivity_trials.csv)
+[Compare settings](https://kante2.github.io/rose-nav-data/sensitivity.html?lang=en) · [Object weight λ](https://kante2.github.io/rose-nav-data/sensitivity.html?lang=en&factor=lambda) · [Grid resolution](https://kante2.github.io/rose-nav-data/sensitivity.html?lang=en&factor=grid) · [Summary CSV](./data/sensitivity_summary.csv) · [Trial CSV](./data/sensitivity_trials.csv)
 
-This separate study has 216 trials, with 12 queries, seeds 3 and 4 and nine settings. We varied one parameter at a time from the R2 baseline of λ = 5, α_room = 0.7, α_view = 45° and 0.20 m cells. We collected the 0.15 m and 0.25 m conditions later and reused the same 24 baseline trials. The main benchmark excludes all sensitivity trials.
+This separate study has 240 trials across 12 queries, two seeds (3 and 4) and ten settings. We varied one parameter at a time from the R2 baseline of λ = 5, α_room = 0.7, α_view = 45° and 0.20 m cells. We compared λ = 3, 5, 7 and 10. We collected the λ = 10 and 0.15 m and 0.25 m grid trials in follow-up experiments. All comparisons use the same 24 baseline trials. The main benchmark excludes all sensitivity trials.
 
-The summary contains 81 rows covering both homes together and each home separately. Filter the `scope` column to `all` for the 27 combined rows. In both files, `setting` identifies the configuration. The trial key is `setting`, `question_id`, `seed`. Q1 uses exact count accuracy. Q2 and Q3 use final Near SR. In this study `ofc_pct` and `auc` use height-aware coverage. The `_sd` fields show sample SD across query means. The `delta_pp` field measures the change in accuracy or SR in percentage points. The `gained` and `lost` counts compare each query and seed against the baseline.
+The summary contains 90 rows covering both homes together and each home separately. Filter the `scope` column to `all` for the 30 combined rows. In both files, `setting` identifies the configuration. The trial key is `setting`, `question_id`, `seed`. Q1 uses exact count accuracy. Q2 and Q3 use final Near SR. In this study `ofc_pct` and `auc` use height-aware coverage. The `_sd` fields show sample SD across query means. The `delta_pp` field measures the change in accuracy or SR in percentage points. The `gained` and `lost` counts compare each query and seed against the baseline.
 
 Each setting has only eight trials per task across both homes. One outcome changes the rate by 12.5 percentage points. Some queries came from a pool screened with R2. Interpret differences as descriptive results on these two homes.
 
