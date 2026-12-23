@@ -22,8 +22,8 @@
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Dataset","@id":"https://kante2.github.io/rose-nav-data/#dataset","url":"https://kante2.github.io/rose-nav-data/","name":"ROSE-Nav Data · Indoor Vision-Language Navigation Dataset","alternateName":"ROSE-Nav Data · 실내 언어 탐사 평가 데이터셋","description":"Explore 60 queries and 1,500 scored trials from five navigation policies in two simulated homes. Download the data, compare results and replay routes.","dateModified":"2026-12-23","inLanguage":["en","ko"],"keywords":["ROSE-Nav","vision-language navigation","indoor navigation","object finding","numerical reasoning","instruction following"],"creator":{"@type":"Person","name":"kante2","url":"https://github.com/kante2"},"measurementTechnique":"Offline evaluation by policy, query and seed in two simulated homes","variableMeasured":["Accuracy","Success Rate","LocAcc@0.5m","OFC(T)","AUC_OFC","SPL","Height-aware OFC(T)","Height-aware AUC_OFC"],"isAccessibleForFree":true,"distribution":[{"@type":"DataDownload","name":"Queries","encodingFormat":"text/csv","contentSize":"6096 bytes","contentUrl":"https://kante2.github.io/rose-nav-data/data/questions.csv"},{"@type":"DataDownload","name":"Trial results","encodingFormat":"text/csv","contentSize":"287849 bytes","contentUrl":"https://kante2.github.io/rose-nav-data/data/trials.csv"},{"@type":"DataDownload","name":"Policy metrics","encodingFormat":"text/csv","contentSize":"302423 bytes","contentUrl":"https://kante2.github.io/rose-nav-data/data/metrics.csv"}]}</script>
 <link rel="icon" type="image/svg+xml" href="./logo.svg">
 <link rel="stylesheet" href="./style.css?v=5">
-<script src="./language.js?v=3"></script>
-<script type="module" src="./app.js?v=8"></script>
+<script src="./language.js?v=4"></script>
+<script type="module" src="./app.js?v=9"></script>
 </head>
 <body>
 <svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" class="symbols"><defs>
@@ -136,7 +136,7 @@
       </a>
       <a class="file card" href="./data/metrics.csv" download>
         <svg class="fileIcon"><use href="#bars"/></svg>
-        <span><b data-ko="정책별 지표">Policy metrics</b><small id="metricFile" data-ko="근접과 엄격 기준 · CSV">Near and strict criteria · CSV</small></span>
+        <span><b data-ko="정책별 지표">Policy metrics</b><small data-ko="평균과 표준편차 · CSV">Means and standard deviations · CSV</small></span>
         <svg><use href="#save"/></svg>
       </a>
     </div>
@@ -175,15 +175,15 @@
           <p class="meta" data-ko="공통 시드 기준 · 질의별 평균 ± 질의 간 표준편차(%) · 녹색은 최고 평균">Matched seeds · Mean across queries ± sample SD (%) · Green marks the highest mean</p>
         </div>
         <div class="toolbar">
-          <label class="select"><select id="tableMode" aria-label="Success criterion for results" data-ko-aria-label="결과표 성공 기준"><option value="near" data-ko="근접 SR">Near SR</option><option value="strict" data-ko="엄격 SR">Strict SR</option></select><svg><use href="#down"/></svg></label>
-          <a class="button primary" id="compareHomes" href="./evaluation.html?layout=homes&amp;weight=question&amp;mode=near#all" data-ko="전체 지표 비교">Compare all metrics<svg><use href="#right"/></svg></a>
+          <a class="button primary" id="compareHomes" href="./evaluation.html?layout=homes&amp;weight=question#all" data-ko="전체 지표 비교">Compare all metrics<svg><use href="#right"/></svg></a>
         </div>
       </div>
+      <p class="meta"><strong data-ko="Q2·Q3 성공 판정 기준">Q2 and Q3 success criteria</strong> · <span data-ko="2m 이내 · 제한 시간 600초 · Q3는 두 목표를 순서대로 달성">Within 2 m · 600 s limit · Q3 requires both goals in order</span></p>
       <div id="homeTables"></div>
       <div class="under">
         <div>
           <h3 data-ko="논문용 표 다운로드">Download paper tables</h3>
-          <p class="fine" data-ko="2026-12-23 16:57 KST · 근접 SR · 시드 5개 · 공통 시행 1,500회">2026-12-23 16:57 KST · Near SR · Five seeds · 1,500 matched trials</p>
+          <p class="fine" data-ko="2026-12-23 16:57 KST · 시드 5개 · 공통 시행 1,500회">2026-12-23 16:57 KST · Five seeds · 1,500 matched trials</p>
         </div>
         <div class="toolbar">
           <a class="soft" download href="./data/tables-20261223-1657/ROSE-Nav_tables.pdf"><svg><use href="#save"/></svg>PDF</a>
@@ -196,7 +196,6 @@
       <div><h2 data-ko="정책별 성능">Policy comparison</h2><p id="cohort" class="meta"></p></div>
       <div class="toolbar">
         <label class="select"><select id="scope" aria-label="Scope" data-ko-aria-label="평가 범위"></select><svg><use href="#down"/></svg></label>
-        <label class="select"><select id="criterion" aria-label="Success criterion" data-ko-aria-label="성공 기준"><option value="near" data-ko="근접 SR">Near SR</option><option value="strict" data-ko="엄격 SR">Strict SR</option></select><svg><use href="#down"/></svg></label>
         <button type="button" class="soft" id="export" title="Download all metrics for this selection as CSV" data-ko-title="현재 범위의 전체 지표 CSV 다운로드"><svg><use href="#save"/></svg>CSV</button>
       </div>
     </div>
@@ -281,7 +280,8 @@
     <dt data-ko="집계 방식">Aggregation</dt><dd data-ko="홈별 결과와 통합 결과 모두 다섯 정책이 공통으로 평가한 환경·질의·시드 조합만 사용합니다. 각 질의에 같은 가중치를 줍니다. 질의별 전체 시행 수와 공통 시행 수는 질의 CSV에서 확인할 수 있습니다.">Both per-home and combined results use only home, query and seed combinations shared by all five policies. Each query has equal weight. The queries CSV lists total and matched trial counts for each query.</dd>
     <dt data-ko="표준편차(SD)">Standard deviation (SD)</dt><dd data-ko="± 뒤의 값은 질의별 점수의 표본 표준편차입니다. 해당 지표의 유효한 값이 두 개 이상일 때 표시합니다. 비율의 표준편차는 %p, 시간은 초, MAE는 개수입니다. AT, MAE와 조건부 SR의 평균은 해당 조건을 충족한 시행을 반영하고, 질의 간 표준편차는 유효한 질의마다 한 번씩 반영합니다.">The value after ± is the sample standard deviation across queries. It requires at least two valid values. We report SD in percentage points for rates, seconds for time and objects for MAE. AT, MAE and conditional SR use eligible trials for their means. Each query with a valid value contributes once to the SD across queries.</dd>
     <dt data-ko="Q1 수량">Q1 Numerical</dt><dd data-ko="Acc는 개수가 일치한 비율이고, MAE는 유효 응답의 평균 절대 오차입니다. Time은 미응답과 무효 응답을 600초로 처리한 평균 응답 시간입니다.">Accuracy (Acc) is the fraction of exact counts. MAE is the mean absolute error of valid answers. Mean response time assigns 600 s to missing or invalid answers.</dd>
-    <dt data-ko="Q2 물체 찾기 · Q3 순차 이동">Q2 Object finding · Q3 Instruction following</dt><dd data-ko="SR은 600초 안에 성공한 비율입니다. 근접 기준은 2m 이내의 근접 성공을 포함합니다. SPT는 남은 시간 비율을 반영한 성공률, AT는 성공 시 평균 완료 시간입니다. Q2 SPL은 경로 효율을 반영한 성공률입니다.">Success rate (SR) counts successes within 600 s. Near SR includes successes within 2 m. SPT weights success by the fraction of time left. AT is mean completion time on successful trials. Q2 SPL weights success by path efficiency.</dd>
+    <dt data-ko="Q2·Q3 성공 판정 기준">Q2 and Q3 success criteria</dt><dd data-success-rule></dd>
+    <dt data-ko="Q2 물체 찾기 · Q3 순차 이동">Q2 Object finding · Q3 Instruction following</dt><dd data-ko="SR은 600초 안에 성공한 비율입니다. SPT는 남은 시간 비율을 반영한 성공률, AT는 성공 시 평균 완료 시간입니다. Q2 SPL은 경로 효율을 반영한 성공률입니다.">Success rate (SR) counts successes within 600 s. SPT weights success by the fraction of time left. AT is mean completion time on successful trials. Q2 SPL weights success by path efficiency.</dd>
     <dt data-ko="기존 OFC · OFC(T) · AUC">Original OFC · OFC(T) · AUC<sub>OFC</sub></dt><dd data-ko="기존 OFC는 전체 경로와 모든 정답 후보를 씁니다. OFC(T)는 거리 0.5~3m와 외곽 법선 기준 60° 이내에서 시선 검사를 통과한 외곽점의 비율입니다. AUC는 누적 관측 범위 곡선 아래 면적을 제한 시간으로 나눈 값입니다. Q1·Q2는 탐사 구간 최대 420초, Q3는 두 단계 합산 600초를 씁니다. 여러 후보 중 하나를 허용하면 방식별로 각 단계에서 AUC가 가장 큰 후보를 두 지표에 적용합니다. 동률이면 OFC(T)가 큰 후보, 그다음 GT ID가 작은 후보를 택합니다.">Original OFC uses the full route and all acceptable objects. OFC(T) measures the fraction of footprint points with a clear line of sight from 0.5–3 m and within 60° of the outward normal. AUC is the area under the cumulative coverage curve divided by the time budget. Q1 and Q2 use up to 420 s of exploration. Q3 uses 600 s across both stages. If any one of several objects qualifies, each visibility model uses the object with the largest AUC per stage for both metrics. Ties favor higher OFC(T), then the smaller ground-truth ID.</dd>
     <dt data-ko="높이를 반영한 관측 기회">Height-aware visibility</dt><dd data-ko="2D 방식은 높이 0.35~0.80m의 점을 평면에 투영합니다. 높이 반영 방식은 카메라 높이 0.85m부터 정답 물체의 중심 높이까지 시선을 그립니다. 중간 5cm 격자에 시선 높이와 ±5cm 이내인 점이나 구조 벽이 있으면 차단합니다. 카메라의 수직 시야각은 별도로 검사하지 않습니다. 두 지표는 저장된 경로에서 물체를 볼 기회를 추정하며 실제 영상 속 검출 여부나 보인 면적을 확인하지 않습니다.">The 2D model projects points at heights of 0.35–0.80 m onto the floor plane. The height-aware model traces a ray from the camera at 0.85 m to a footprint point at the object’s center height. An intervening 5 cm cell blocks the ray if it contains a structural wall or a point within ±5 cm of the ray height. Both models estimate viewing opportunities along the route. They do not check vertical field of view, visible image area or actual detections.</dd>
     <dt data-ko="2D 비교 기준">2D baseline</dt><dd data-ko="동일 GT는 높이 반영 방식과 같은 정답 물체를 사용합니다. HB2 소파의 빨간 베개에 GT 85, 213을 보완했습니다. 기존 R의 2D 점수에서는 ID가 빠진 이 질의를 제외합니다. 전체 경로의 기존 OFC와 성공률은 그대로 유지합니다.">Matched ground truth (GT) uses the same object IDs for both models, including IDs 85 and 213 for the red pillows on the HB2 sofa. The original 2D evaluation omitted this query because the IDs were missing. Original full-route OFC and task success are unchanged.</dd>

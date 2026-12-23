@@ -10,11 +10,16 @@ ROSE-Nav와 네 가지 비교 정책을 두 실내 시뮬레이션 환경에서 
 
 **2026-12-23 16:57 KST · 질의당 시드 5개** · 1,500회를 모두 채점했으며, 모든 질의와 시드가 다섯 정책에 공통입니다. [시드 현황 확인](https://kante2.github.io/rose-nav-data/evaluation.html?lang=ko#all)
 
-[통합 · HB1 · HB2 결과표](https://kante2.github.io/rose-nav-data/evaluation.html?lang=ko&layout=homes&weight=question&mode=near#all) · [논문용 PDF, Excel, LaTeX](https://kante2.github.io/rose-nav-data/?lang=ko#tables)
+[통합 · HB1 · HB2 결과표](https://kante2.github.io/rose-nav-data/evaluation.html?lang=ko&layout=homes&weight=question#all) · [논문용 PDF, Excel, LaTeX](https://kante2.github.io/rose-nav-data/?lang=ko#tables)
 
 API 호출 오류가 기록된 21회는 같은 환경, 질의, 정책, 시드로 다시 실행했습니다. 성공 여부와 관계없이 21회 모두 기존 시행 ID에 새 결과를 반영했습니다. [교체 전 데이터](https://github.com/kante2/rose-nav-data/tree/d249ed754640bf8f1a4d5288553473460d7cbb7b)도 확인할 수 있습니다.
 
-PDF, Excel, LaTeX는 근접 SR 기준입니다. 웹 표는 근접·엄격 기준을 선택할 수 있습니다. CSV에는 각 지표의 반올림 전 평균과 질의 간 표본 표준편차가 있습니다.
+웹 표와 주행 재생, 논문용 표는 같은 성공 판정 기준을 사용합니다. 두 과제의 제한 시간은 600초입니다.
+
+- **Q2**는 제출한 위치가 정답이거나 허용된 정답 물체 중 하나의 중심에서 수평 거리 2m 이내이면 성공입니다.
+- **Q3**는 두 단계를 순서대로 완료해야 합니다. 각 단계에서 로봇이 해당 목표 물체의 바닥 투영 영역까지 2m 이내로 접근해야 합니다.
+
+결과표의 CSV에는 각 지표의 반올림 전 평균과 질의 간 표본 표준편차가 있습니다. 원본 데이터에서 같은 결과를 확인하려면 `metrics.csv`에서 `criterion=near`를 선택하고 `trials.csv`에서는 Q2·Q3의 `s_near`를 사용합니다.
 
 ## ROSE-Nav R2 파라미터 민감도
 
@@ -22,7 +27,7 @@ PDF, Excel, LaTeX는 근접 SR 기준입니다. 웹 표는 근접·엄격 기준
 
 질의 12개, 시드 3·4, 설정 10개로 총 240회를 진행했습니다. R2 기준값은 λ = 5, α_room = 0.7, α_view = 45°, 지도 해상도 0.20 m입니다. 한 번에 한 값만 바꿨습니다. 물체 가중치는 λ = 3·5·7·10을 비교했습니다. λ = 10과 지도 해상도 0.15 m, 0.25 m는 후속 실험에서 수집했습니다. 모든 비교에서 같은 기준 시행 24회를 사용했습니다. 민감도 실험은 메인 평가와 별도로 집계했습니다.
 
-요약표 90행은 전체와 각 홈별 결과입니다. `scope`가 `all`인 30행이 통합 결과입니다. 두 CSV의 `setting`은 설정을 나타내며 시행은 `setting`, `question_id`, `seed`로 구분합니다. Q1은 수량 정답률, Q2와 Q3은 최종 근접 SR을 사용합니다. 민감도 실험의 `ofc_pct`와 `auc`는 높이를 반영합니다. `_sd`는 질의별 평균 간 표본 표준편차입니다. `delta_pp`는 기준 대비 정답률 또는 SR의 변화량(%p), `gained`와 `lost`는 같은 질의·시드에서 실패가 성공으로, 성공이 실패로 바뀐 횟수입니다.
+요약표 90행은 전체와 각 홈별 결과입니다. `scope`가 `all`인 30행이 통합 결과입니다. 두 CSV의 `setting`은 설정을 나타내며 시행은 `setting`, `question_id`, `seed`로 구분합니다. Q1은 수량 정답률, Q2와 Q3은 본 평가와 같은 기준의 최종 SR을 사용합니다. 민감도 실험의 `ofc_pct`와 `auc`는 높이를 반영합니다. `_sd`는 질의별 평균 간 표본 표준편차입니다. `delta_pp`는 기준 대비 정답률 또는 SR의 변화량(%p), `gained`와 `lost`는 같은 질의·시드에서 실패가 성공으로, 성공이 실패로 바뀐 횟수입니다.
 
 전체 환경에서 설정별로 과제당 8회이므로 시행 하나가 12.5%p에 해당합니다. 일부 질의 후보는 R2로 사전 선별했습니다. 관찰된 차이는 두 개발 환경의 표본에 한정해 해석하세요.
 

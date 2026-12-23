@@ -1,7 +1,13 @@
 // Shared by the data dashboard and the self-contained evaluation report.
 const RoseLanguage = (() => {
   const key = 'rose-nav-data.language';
-  const param = new URLSearchParams(location.search).get('lang');
+  // Historic result links carried a scoring selector. Preserve the rest of the link.
+  const url = new URL(location.href);
+  if (url.searchParams.has('mode') && /^https?:$/.test(url.protocol)) {
+    url.searchParams.delete('mode');
+    history.replaceState(history.state, '', url);
+  }
+  const param = url.searchParams.get('lang');
   let saved;
   try { saved = localStorage.getItem(key); } catch { /* Storage may be disabled. */ }
   let lang = ['en','ko'].includes(param) ? param : saved === 'ko' ? 'ko' : 'en';
@@ -17,6 +23,12 @@ const RoseLanguage = (() => {
   function init(onChange) {
     // Capture only annotated static text, leaving nested controls, SVGs and data intact.
     const updates = [];
+    for (const element of document.querySelectorAll('[data-success-rule]')) {
+      updates.push(() => { element.textContent = t(
+        'Q2 accepts a correct object location or a submitted position within 2 m of an accepted target’s center in the horizontal plane. Q3 requires completing both stages in order and passing within 2 m of each target’s footprint during its stage. Both tasks have a 600 s limit.',
+        'Q2는 제출 위치가 정답이거나 정답 물체 중심에서 수평 거리 2m 이내이면 성공입니다. Q3는 두 단계를 순서대로 완료하고 각 단계에서 해당 목표 물체의 바닥 투영 영역까지 2m 이내로 접근해야 합니다. 두 과제의 제한 시간은 600초입니다.'
+      ); });
+    }
     for (const element of document.querySelectorAll('[data-ko]')) {
       const text = [...element.childNodes].find(n => n.nodeType === Node.TEXT_NODE && n.data.trim());
       if (!text) throw new Error('Missing translatable text on ' + element.outerHTML.slice(0, 90));

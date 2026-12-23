@@ -8,11 +8,16 @@ Explore 60 indoor navigation queries across two simulated homes from the [CMU VL
 
 **2026-12-23 16:57 KST · Five seeds per query** · All 1,500 trials have scores and match across all five policies. [View seed coverage](https://kante2.github.io/rose-nav-data/evaluation.html?lang=en#all).
 
-[Combined, HB1 and HB2 results](https://kante2.github.io/rose-nav-data/evaluation.html?lang=en&layout=homes&weight=question&mode=near#all) · [Paper tables in PDF, Excel and LaTeX](https://kante2.github.io/rose-nav-data/?lang=en#tables)
+[Combined, HB1 and HB2 results](https://kante2.github.io/rose-nav-data/evaluation.html?lang=en&layout=homes&weight=question#all) · [Paper tables in PDF, Excel and LaTeX](https://kante2.github.io/rose-nav-data/?lang=en#tables)
 
 We reran 21 trials after API call errors, matching each home, query, policy and seed. All 21 reruns replaced the [previous results](https://github.com/kante2/rose-nav-data/tree/d249ed754640bf8f1a4d5288553473460d7cbb7b) under the same trial IDs regardless of outcome.
 
-The PDF, Excel and LaTeX files use Near SR. Switch between Near and Strict SR in the web tables. The results CSV includes unrounded means and sample SDs across queries.
+The web tables, replays and paper downloads use the same success criteria. Both tasks have a 600 s limit.
+
+- **Q2** accepts a correct location or a submitted position within 2 m of the center of any accepted target in the horizontal plane.
+- **Q3** requires completing both stages in order. In each stage, the robot must come within 2 m of the target’s footprint.
+
+The results CSV includes unrounded means and sample SDs across queries. To reproduce these results from the full archive, use `criterion=near` in `metrics.csv` and `s_near` for Q2 and Q3 in `trials.csv`.
 
 ## ROSE-Nav R2 parameter sensitivity
 
@@ -20,7 +25,7 @@ The PDF, Excel and LaTeX files use Near SR. Switch between Near and Strict SR in
 
 This separate study has 240 trials across 12 queries, two seeds (3 and 4) and ten settings. We varied one parameter at a time from the R2 baseline of λ = 5, α_room = 0.7, α_view = 45° and 0.20 m cells. We compared λ = 3, 5, 7 and 10. We collected the λ = 10 and 0.15 m and 0.25 m grid trials in follow-up experiments. All comparisons use the same 24 baseline trials. The main benchmark excludes all sensitivity trials.
 
-The summary contains 90 rows covering both homes together and each home separately. Filter the `scope` column to `all` for the 30 combined rows. In both files, `setting` identifies the configuration. The trial key is `setting`, `question_id`, `seed`. Q1 uses exact count accuracy. Q2 and Q3 use final Near SR. In this study `ofc_pct` and `auc` use height-aware coverage. The `_sd` fields show sample SD across query means. The `delta_pp` field measures the change in accuracy or SR in percentage points. The `gained` and `lost` counts compare each query and seed against the baseline.
+The summary contains 90 rows covering both homes together and each home separately. Filter the `scope` column to `all` for the 30 combined rows. In both files, `setting` identifies the configuration. The trial key is `setting`, `question_id`, `seed`. Q1 uses exact count accuracy. Q2 and Q3 use final SR under the same criteria as the main results. In this study `ofc_pct` and `auc` use height-aware coverage. The `_sd` fields show sample SD across query means. The `delta_pp` field measures the change in accuracy or SR in percentage points. The `gained` and `lost` counts compare each query and seed against the baseline.
 
 Each setting has only eight trials per task across both homes. One outcome changes the rate by 12.5 percentage points. Some queries came from a pool screened with R2. Interpret differences as descriptive results on these two homes.
 

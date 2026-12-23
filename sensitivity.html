@@ -8,7 +8,7 @@
 <meta name="description" content="Explore 240 paired trials of ROSE-Nav R2. Compare object weights of 3, 5, 7 and 10, room weight, viewing history angle and grid resolution across two homes.">
 <link rel="icon" type="image/svg+xml" href="./logo.svg">
 <link rel="stylesheet" href="./style.css?v=4">
-<script src="./language.js?v=3"></script>
+<script src="./language.js?v=4"></script>
 <style>
 :root{--ink:#1b2135;--muted:#58647b;--mint:#067359;--wine:#bd234f}
 body{background:#f5f6fa}
@@ -216,8 +216,10 @@ h2{font-size:20px;letter-spacing:-.5px}
  <dd data-ko="처음 7개 설정은 질의·시드마다 순서를 순환했습니다. 이후 두 해상도를 순서를 바꿔 가며 비교했습니다. 수집 시점의 영향이 남을 수 있습니다. 같은 질의와 시드를 대응시키고 질의마다 같은 가중치를 줬습니다. AT는 성공한 시행만 사용합니다.">We rotated the seven initial settings and alternated the two additional grid sizes in a later session. Collection time may affect the comparison. Each trial is paired by query and seed. Queries receive equal weight. AT uses successful trials only.</dd>
  <dt>Q1 · Acc / MAE / Time</dt>
  <dd data-ko="수량을 정확히 맞힌 비율, 유효한 응답의 평균 절대 오차, 응답 시간입니다. 무응답은 600초로 처리합니다.">Exact count accuracy, mean absolute error on valid responses and response time. Missing answers receive 600 s.</dd>
+ <dt data-ko="Q2·Q3 성공 판정 기준">Q2 and Q3 success criteria</dt>
+ <dd data-success-rule></dd>
  <dt>Q2, Q3 · SR / SPT / AT</dt>
- <dd data-ko="600초 이내 근접 성공률(2 m), 남은 시간 비율로 가중한 성공률, 성공 시 평균 시간입니다. Q3은 두 목표에 순서대로 도달해야 합니다.">Near success rate within 600 s (2 m), success weighted by the remaining fraction of time, and mean time on successful trials. Q3 requires reaching both goals in order.</dd>
+ <dd data-ko="성공률, 남은 시간 비율로 가중한 성공률, 성공한 시행의 평균 완료 시간입니다.">Success rate, success weighted by the fraction of time remaining, and mean completion time on successful trials.</dd>
  <dt>OFC / AUC</dt>
  <dd data-ko="높이를 반영한 목표 물체 외곽점의 최종 관측 비율과 시간에 따른 누적 관측 곡선의 정규화 면적입니다. 관측 예산은 Q1·Q2 420초, Q3 600초입니다.">Height-aware coverage of target footprint points and the normalized area under the cumulative coverage curve. The observation budget is 420 s for Q1 and Q2, and 600 s for Q3.</dd>
  </dl>
