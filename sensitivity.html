@@ -8,7 +8,7 @@
 <meta name="description" content="Explore 216 paired trials of ROSE-Nav R2. Compare object weight, room weight, viewing history angle and grid resolution across two homes.">
 <link rel="icon" type="image/svg+xml" href="./logo.svg">
 <link rel="stylesheet" href="./style.css?v=4">
-<script src="./language.js"></script>
+<script src="./language.js?v=2"></script>
 <style>
 :root{--ink:#1b2135;--muted:#58647b;--mint:#067359;--wine:#bd234f}
 body{background:#f5f6fa}
@@ -305,7 +305,7 @@ function trials(settings){
  select.value=query;
  const q=questions.find(q=>q.question_id===query);
  const caption=document.createElement('small');
- caption.textContent='HB'+q.scene.slice(-1)+' · '+q.question_id+' · '+task;
+ caption.textContent='HB'+q.scene.slice(-1)+' · '+task+'-'+q.question_id.split('-').at(-1);
  const prompt=document.createElement('span');
  prompt.lang='en';prompt.textContent=q.query;
  $('query').replaceChildren(caption,prompt);

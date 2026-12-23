@@ -18,12 +18,6 @@ function options(id, pairs, preferred = $(id).value) {
 
 const names = {sysnav:'SysNav', frontier:'Frontier', room:'Room', hull:'Hull', room_hull_R2:'ROSE-Nav R2'};
 const rose = 'room_hull_R2';
-function scopeLabels() {
-  const hb = t('Home Building', '홈빌딩');
-  return {all:t('All homes', '전체 환경'), hb1:hb+' 1 · v38 + v48', hb2:hb+' 2 · v39 + v49',
-    base:t('Original','기존')+' · v38 + v39', added:t('Added','신규')+' · v48 + v49',
-    v38:'v38 · '+hb+' 1', v39:'v39 · '+hb+' 2', v48:'v48 · '+hb+' 1', v49:'v49 · '+hb+' 2'};
-}
 const taskTitles = () => [t('Numerical','수량 추정'), t('Object finding','물체 찾기'), t('Instruction following','순차 이동')];
 const tasks = ['Q1', 'Q2', 'Q3'];
 const stageKeys = ['Entry','First','Conditional'];
@@ -117,7 +111,7 @@ function homeSummary() {
   $('homeTables').innerHTML = scopes.map(id => {
     const v = db.views[id].question;
     const title = id === 'all' ? t('Combined','통합') : id.toUpperCase();
-    const versions = id === 'all' ? 'HB1 + HB2' : db.sets[id].join(' + ');
+    const subtitle = id === 'all' ? '<span>HB1 + HB2</span>' : '';
     const trials = v.n.toLocaleString('en-US');
     const meta = t(`${howMany(v)} queries · ${trials} matched trials`, `질의 ${howMany(v)}개 · 공통 시행 ${trials}회`);
     const cols = tasks.map((task,i) => {
@@ -130,7 +124,7 @@ function homeSummary() {
     });
     const rows = db.policies.map((p,i) => `<tr class="${p===rose?'ours':''}"><th scope="row">${names[p]}</th>${cols.map(c => c[i]).join('')}</tr>`).join('');
     return `<article class="card" data-home="${id}">
-      <div><h3 id="home-${id}">${title} <span>${versions}</span></h3><p class="fine">${meta}</p></div>
+      <div><h3 id="home-${id}">${title}${subtitle}</h3><p class="fine">${meta}</p></div>
       <table aria-labelledby="home-${id}"><thead><tr><th scope="col">${t('Policy','정책')}</th>${headers.map(h=>`<th scope="col">${h}</th>`).join('')}</tr></thead>
       <tbody>${rows}</tbody></table></article>`;
   }).join('');
@@ -290,7 +284,7 @@ function selectRun(policy) {
     t('Stage 1 ','1단계 ') + (first == null ? '—' : first ? t('Pass','통과') : t('Fail','실패')) +
       t(' · Room entry ',' · 첫 방 진입 ') + (r.entry == null ? t('N/A','대상 외') : r.entry >= 600 ? t('No entry','미진입') : fmt(r.entry)+t('\u00a0s','초'));
   $('runDetails').textContent = names[r.policy] + ' · ' + (r.task === 'Q1' ? '' : srMode()+' · ') + info;
-  $('sceneTag').textContent = r.tag + ' · ' + r.task + t(' · Seed ',' · 시드 ') + r.seed + (r.path_length_m == null ? '' : ' · ' + fmt(r.path_length_m) + ' m');
+  $('sceneTag').textContent = RoseLanguage.setLabel(db, r.tag) + ' · ' + r.task + t(' · Seed ',' · 시드 ') + r.seed + (r.path_length_m == null ? '' : ' · ' + fmt(r.path_length_m) + ' m');
   if (r === selectedRun) return;
   selectedRun = r;
   $('sceneLabel').textContent = $('runBadge').textContent = names[r.policy];
@@ -345,7 +339,7 @@ function search(reset = false) {
     `${formatted} scored trials` + (extra ? ` (including ${extra} unmatched)` : '') + ' · Successes / trials · ',
     `전체 채점 ${formatted}회` + (extra ? ` (공통 조건 밖 ${extra}회 포함)` : '') + ' · 성공 / 시행 · ') + srMode();
   const size = 8;
-  const header = [t('Version','버전'),t('Query','질의'),...db.policies.map(p => names[p]),t('Replay','주행')];
+  const header = [t('Home · Task','환경 · 과제'),t('Query','질의'),...db.policies.map(p => names[p]),t('Replay','주행')];
   $('queryTable').innerHTML = !rows.length ? '<p class="empty">' + t('No matching queries.','조건에 맞는 질의가 없습니다.') + '</p>' :
     '<table aria-label="' + t('Success counts by query','질의별 성공 횟수') + '"><thead><tr>' + header.map(h => '<th scope="col">' + h + '</th>').join('') +
     '</tr></thead><tbody>' + rows.slice((page-1)*size, page*size).map(q => {
@@ -355,7 +349,7 @@ function search(reset = false) {
         return '<td class="' + (runs.length && ok === runs.length ? 'win' : '') + '"><span class="methodName" aria-hidden="true">' +
           names[p].replace('ROSE-Nav R2','ROSE R2') + '</span>' + (runs.length ? ok + ' / ' + runs.length : '—') + '</td>';
       }).join('');
-      return '<tr><td>' + escape(q.tag) + ' · ' + q.task + '</td><td lang="en">' + escape(q.query) + '</td>' + ratios +
+      return '<tr><td>' + escape('HB' + db.tags[q.tag].split('_').at(-1)) + ' · ' + q.task + '</td><td lang="en">' + escape(q.query) + '</td>' + ratios +
         '<td><a href="#replay" data-question="' + q.id + '">' + t('View','보기') + icon('right') + '</a></td></tr>';
     }).join('') + '</tbody></table>';
   const count = Math.ceil(rows.length / size);
@@ -441,10 +435,9 @@ function buildingSummary(tags) {
   // Use inventory counts, independent of the selected scoring mode and number of seeds.
   const scenes = [...new Set(tags.map(tag => db.tags[tag]))].sort();
   const totals = tasks.map(() => 0);
-  function row(name, versions, counts) {
+  function row(name, counts) {
     const sum = counts.reduce((a,b) => a+b, 0);
     return '<tr><th scope="row">' + escape(name) +
-      (versions.length ? '<small>' + escape(versions.join(' + ')) + '</small>' : '') +
       '</th>' + [...counts,sum].map(n => '<td>' + n + '</td>').join('') + '</tr>';
   }
   $('buildingRows').innerHTML = scenes.map(scene => {
@@ -454,9 +447,9 @@ function buildingSummary(tags) {
       totals[i] += n;
       return n;
     });
-    return row(t('Home Building ','홈빌딩 ') + scene.split('_').at(-1), versions, counts);
+    return row(t('Home Building ','홈빌딩 ') + scene.split('_').at(-1), counts);
   }).join('');
-  $('buildingTotal').innerHTML = row(t('Total','전체'), [], totals);
+  $('buildingTotal').innerHTML = row(t('Total','전체'), totals);
 }
 
 function dataSummary(tags) {
@@ -476,13 +469,13 @@ function dataSummary(tags) {
   $('questionFile').textContent = t(`${questions.length} queries · ${texts} unique prompts`, `${questions.length}개 질의 · 영어 ${texts}문장`) + ' · CSV';
   $('trialFile').textContent = t(`${n} trials by policy and seed`, `${n}회 · 정책과 시드별`) + ' · CSV';
   $('metricFile').textContent = t(`${scopes} scopes · Near and strict`, `${scopes}개 범위 · 근접과 엄격`) + ' · CSV';
-  $('dataSummary').textContent = t(`${full} matched trials out of ${n} · View by version`, `전체 ${n}회 중 공통 시행 ${full}회 · 버전별 상세 보기`);
-  const head = [t('Version','버전'),t('Home','환경'),...tasks,t('Queries','질의 합계'),t('All trials','전체 시행'),t('Matched trials','공통 시행')];
-  $('breakdown').innerHTML = '<table aria-label="' + t('Queries and trials by version','버전별 질의와 시행 수') + '"><thead><tr>' +
+  $('dataSummary').textContent = t(`${full} matched trials out of ${n} · View by query set`, `전체 ${n}회 중 공통 시행 ${full}회 · 질의 묶음별 상세 보기`);
+  const head = [t('Query set','질의 구분'),t('Home','환경'),...tasks,t('Queries','질의 합계'),t('All trials','전체 시행'),t('Matched trials','공통 시행')];
+  $('breakdown').innerHTML = '<table aria-label="' + t('Queries and trials by query set','기존·신규 질의 수와 시행 수') + '"><thead><tr>' +
     head.map(h=>'<th>'+h+'</th>').join('') + '</tr></thead><tbody>' +
     [...tags].sort((a,b) => db.tags[a].localeCompare(db.tags[b])).map(tag => {
       const v = db.views[tag];
-      return '<tr><th scope="row">' + escape(tag) + '</th><td>' + t('Home Building ','홈빌딩 ') + escape(db.tags[tag].split('_').at(-1)) + '</td>' +
+      return '<tr><th scope="row">' + escape(RoseLanguage.setName(db, tag)) + '</th><td>' + t('Home Building ','홈빌딩 ') + escape(db.tags[tag].split('_').at(-1)) + '</td>' +
         tasks.map(q => '<td>' + v.seed.counts[q][0] + '</td>').join('') +
         '<td>' + howMany(v.seed) + '</td><td>' + v.seed.n + '</td><td>' + v.question.n + '</td></tr>';
     }).join('') + '</tbody></table>';
@@ -490,10 +483,10 @@ function dataSummary(tags) {
 
 function localizeFilters(tags, scope, version) {
   all('.sensitivityLink').forEach(a => a.href = languageLink('./sensitivity.html'));
-  const scopes = scopeLabels();
+  const scopes = RoseLanguage.scopes(db);
   options('scope', Object.entries(scopes).filter(([k]) => db.views[k]), scope);
   options('version', tags.map(tag => [tag,scopes[tag]]), version);
-  options('findTag', [['all',t('All versions','전체 버전')],...tags.map(tag => [tag,tag])]);
+  options('findTag', [['all',t('All query sets','전체 질의')],...tags.map(tag => [tag,scopes[tag]])]);
   if (!db.views.all) $('totalRuns').nextElementSibling.textContent = t('Selected trials','선택 범위 시행');
   dataSummary(tags);
 }
