@@ -1,5 +1,5 @@
 import { Scene } from './scene.js?v=2';
-import { report as rReport, loadData, loadPath, loadError } from './source.js?v=2';
+import { report as rReport, loadData, loadPath, loadError } from './source.js?v=3';
 
 const {t, link: languageLink} = RoseLanguage;
 const $ = id => document.getElementById(id);

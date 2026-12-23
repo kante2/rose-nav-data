@@ -8,11 +8,13 @@ ROSE-Nav와 네 가지 비교 정책을 두 실내 시뮬레이션 환경에서 
 
 [![ROSE-Nav Data와 실내 주행 경로](preview.png)](https://kante2.github.io/rose-nav-data/?lang=ko)
 
-**2026-12-23 13:52 KST · 질의당 시드 5개** · 1,500회를 모두 채점했으며, 모든 질의와 시드가 다섯 정책에 공통입니다. [시드 현황 확인](https://kante2.github.io/rose-nav-data/evaluation.html?lang=ko#all)
+**2026-12-23 16:57 KST · 질의당 시드 5개** · 1,500회를 모두 채점했으며, 모든 질의와 시드가 다섯 정책에 공통입니다. [시드 현황 확인](https://kante2.github.io/rose-nav-data/evaluation.html?lang=ko#all)
 
 [통합 · HB1 · HB2 결과표](https://kante2.github.io/rose-nav-data/evaluation.html?lang=ko&layout=homes&weight=question&mode=near#all) · [논문용 PDF, Excel, LaTeX](https://kante2.github.io/rose-nav-data/?lang=ko#tables)
 
-웹 표와 다운로드 자료에는 Gemini 호출 오류가 기록된 21회도 재실험 없이 포함했습니다. PDF, Excel, LaTeX는 근접 SR 기준입니다. 웹 표는 근접·엄격 기준을 선택할 수 있습니다. CSV에는 각 지표의 반올림 전 평균과 질의 간 표본 표준편차가 있습니다.
+API 호출 오류가 기록된 21회는 같은 환경, 질의, 정책, 시드로 다시 실행했습니다. 성공 여부와 관계없이 21회 모두 기존 시행 ID에 새 결과를 반영했습니다. [교체 전 데이터](https://github.com/kante2/rose-nav-data/tree/d249ed754640bf8f1a4d5288553473460d7cbb7b)도 확인할 수 있습니다.
+
+PDF, Excel, LaTeX는 근접 SR 기준입니다. 웹 표는 근접·엄격 기준을 선택할 수 있습니다. CSV에는 각 지표의 반올림 전 평균과 질의 간 표본 표준편차가 있습니다.
 
 ## ROSE-Nav R2 파라미터 민감도
 

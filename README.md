@@ -6,11 +6,13 @@ Explore 60 indoor navigation queries across two simulated homes from the [CMU VL
 
 [![Recorded route and results for ROSE-Nav Data](preview.png)](https://kante2.github.io/rose-nav-data/?lang=en)
 
-**2026-12-23 13:52 KST · Five seeds per query** · All 1,500 trials have scores and match across all five policies. [View seed coverage](https://kante2.github.io/rose-nav-data/evaluation.html?lang=en#all).
+**2026-12-23 16:57 KST · Five seeds per query** · All 1,500 trials have scores and match across all five policies. [View seed coverage](https://kante2.github.io/rose-nav-data/evaluation.html?lang=en#all).
 
 [Combined, HB1 and HB2 results](https://kante2.github.io/rose-nav-data/evaluation.html?lang=en&layout=homes&weight=question&mode=near#all) · [Paper tables in PDF, Excel and LaTeX](https://kante2.github.io/rose-nav-data/?lang=en#tables)
 
-The tables and downloads include 21 trials with logged Gemini errors. These trials have not been rerun. The PDF, Excel and LaTeX files use Near SR. Switch between Near and Strict SR in the web tables. The results CSV includes unrounded means and sample SDs across queries.
+We reran 21 trials after API call errors, matching each home, query, policy and seed. All 21 reruns replaced the [previous results](https://github.com/kante2/rose-nav-data/tree/d249ed754640bf8f1a4d5288553473460d7cbb7b) under the same trial IDs regardless of outcome.
+
+The PDF, Excel and LaTeX files use Near SR. Switch between Near and Strict SR in the web tables. The results CSV includes unrounded means and sample SDs across queries.
 
 ## ROSE-Nav R2 parameter sensitivity
 

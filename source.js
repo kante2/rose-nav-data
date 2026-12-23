@@ -2,7 +2,7 @@ export const report = './evaluation.html';
 export const loadError = () => RoseLanguage.t('Could not load the dataset. Please refresh the page in a moment.', '데이터를 불러오지 못했습니다. 잠시 후 새로고침해 주세요.');
 
 async function json(url) {
-  const response = await fetch(url);
+  const response = await fetch(url + '?v=20261223-1657');
   if (!response.ok) throw new Error(url + ' ' + response.status);
   return response.json();
 }
