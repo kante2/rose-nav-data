@@ -620,7 +620,7 @@ const withHeight=Boolean(db.visibility);
 const baseline=()=>withHeight?$('baseline').value:'original';
 const pairKeys=prefix=>prefix==='original'?['OFC_T','AUC']:[prefix+'_coverage',prefix+'_auc'];
 const pairValues=(r,prefix)=>prefix==='original'?[r.coverage,r.auc]:[r[prefix+'_coverage'],r[prefix+'_auc']];
-const names=['SysNav','Frontier','Room','Hull','ROSE-Nav R2'];
+const names=['SysNav','Frontier','Room','Hull','ROSE-Nav'];
 const colors=['#536f88','#b76319','#6b54b5','#3474c5','#e13565'];
 const tasks=['Q1','Q2','Q3'];
 const english={Q1:'Numerical',Q2:'Object finding',Q3:'Instruction following',micro:'Q2 + Q3'};

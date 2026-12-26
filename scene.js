@@ -35,6 +35,15 @@ export class Scene {
     new ResizeObserver(() => this.redraw()).observe(el('viewport'));
   }
 
+  cloudFor(house) {
+    if (!this.cache.has(house)) {
+      this.cache.set(house, readCloud('./' + encodeURIComponent(house) + '.bin').catch(error => {
+        this.cache.delete(house);
+        throw error;
+      }));
+    }
+    return this.cache.get(house);
+  }
   async load(house, positions) {
     const token = ++this.request;
     this.pause();
@@ -50,12 +59,10 @@ export class Scene {
     el('playBtn').disabled = el('progress').disabled = true;
     el('mapState').hidden = false;
     this.localize();
-    if (!this.cache.has(house)) this.cache.set(house, readCloud('./' + encodeURIComponent(house) + '.bin'));
-    const [map, route] = await Promise.allSettled([this.cache.get(house), positions.then(parsePath)]);
+    const [map, route] = await Promise.allSettled([this.cloudFor(house), positions.then(parsePath)]);
     if (token !== this.request) return;
     this.busy = false;
     this.xyz = map.value;
-    if (!this.xyz) this.cache.delete(house);
     this.path = route.value || [];
     this.end = this.t = this.path.at(-1)?.t || 0;
     el('playBtn').disabled = el('progress').disabled = !this.end;

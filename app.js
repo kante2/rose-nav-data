@@ -1,5 +1,6 @@
-import { Scene } from './scene.js?v=2';
-import { report as rReport, loadData, loadPath, loadError } from './source.js?v=3';
+import { Scene } from './scene.js?v=3';
+import { createCoverageGuide } from './coverage-guide.js?v=1';
+import { report as rReport, loadData, loadPath, loadError } from './source.js?v=4';
 
 const {t, link: languageLink, homeId, resolveScope, publicId, rateNames, rateHeaders} = RoseLanguage;
 const $ = id => document.getElementById(id);
@@ -16,7 +17,7 @@ function options(id, pairs, preferred = $(id).value) {
   if (pairs.some(([v]) => String(v) === String(preferred))) sel.value = preferred;
 }
 
-const names = {sysnav:'SysNav', frontier:'Frontier', room:'Room', hull:'Hull', room_hull_R2:'ROSE-Nav R2'};
+const names = {sysnav:'SysNav', frontier:'Frontier', room:'Room', hull:'Hull', room_hull_R2:'ROSE-Nav'};
 const rose = 'room_hull_R2';
 const taskTitles = () => [t('Numerical','수량 추정'), t('Object finding','물체 찾기'), t('Instruction following','순차 이동')];
 const tasks = ['Q1', 'Q2', 'Q3'];
@@ -66,6 +67,7 @@ function observed(row) {
 }
 const passed = r => r.task === 'Q1' ? r.correct : r.s_near;
 const scene = new Scene();
+let updateCoverage;
 let db, questions, selectedRun, selectedPolicy = rose, stat = 'main', task = 'Q2', page = 1, sight = 'height';
 
 // Use the original report's aggregates and its eligible groups. The cards
@@ -133,6 +135,10 @@ function charts() {
   const v = current();
   const total = howMany(v);
   const visibility = stat === 'coverage' || stat === 'auc';
+  const guide = $('coverage-guide');
+  guide.hidden = !visibility;
+  if (visibility && !updateCoverage) updateCoverage = createCoverageGuide(guide, db, scene, rose);
+  updateCoverage?.(stat);
   const coverageKey = sight === 'original' ? 'coverage' : sight + '_coverage';
   const eligible = new Set(db.runs.filter(r => (key() === 'all' || homeId(r.scene) === key()) && r.common
     && r[coverageKey] != null).map(r => JSON.stringify([r.scene,r.task,r.query]))).size;
@@ -145,7 +151,7 @@ function charts() {
   }[sight];
   press('sight', sight);
   const n = v.n.toLocaleString('en-US');
-  $('cohort').textContent = 'ROSE-Nav R2 · ' +
+  $('cohort').textContent = names[rose] + ' · ' +
     t(total+' queries · '+n+' matched trials · Equal query weights · Mean ± ',
       '질의 '+total+'개 · 공통 시행 '+n+'회 · 질의 동일 가중 · 평균 ± ') + spreadLabel();
   const titles = stat === 'steps' ? stepTitles() : taskTitles();
@@ -343,7 +349,7 @@ function search(reset = false) {
         const runs = q.runs.filter(r => r.policy === p);
         const ok = runs.filter(passed).length;
         return '<td class="' + (runs.length && ok === runs.length ? 'win' : '') + '"><span class="methodName" aria-hidden="true">' +
-          names[p].replace('ROSE-Nav R2','ROSE R2') + '</span>' + (runs.length ? ok + ' / ' + runs.length : '—') + '</td>';
+          names[p] + '</span>' + (runs.length ? ok + ' / ' + runs.length : '—') + '</td>';
       }).join('');
       return '<tr><td>' + escape(q.home.toUpperCase()) + ' · ' + q.task + '</td><td lang="en">' + escape(q.query) + '</td>' + ratios +
         '<td><a href="#replay" data-question="' + q.id + '">' + t('View','보기') + icon('right') + '</a></td></tr>';
@@ -371,6 +377,15 @@ function navigation() {
   active();
   window.addEventListener('scroll', active, {passive:true});
   $('guideBtn').onclick = () => $('guide').showModal();
+  $('showCoverage').onclick = () => {
+    $('guide').close();
+    const target = $('coverage-guide');
+    target.querySelector('details').open = true;
+    $('statCoverage').click();
+    target.querySelector('summary').focus({preventScroll:true});
+    history.replaceState(history.state, '', '#coverage-guide');
+    $('metricTabs').scrollIntoView({behavior:'instant'});
+  };
   $('close').onclick = () => $('guide').close();
   $('guide').onclick = e => {
     const bounds = $('guide').getBoundingClientRect();
@@ -379,6 +394,7 @@ function navigation() {
 }
 
 function wire() {
+  $('showCoverage').disabled = false;
   $('scope').onchange = () => { charts(); metrics(); };
   $('export').onclick = exportResults;
   $('curveMode').onchange = () => { selectRun(selectedPolicy); curve(); };
@@ -389,6 +405,10 @@ function wire() {
   });
   all('[data-stat]').forEach(b => b.onclick = () => {
     stat = b.dataset.stat;
+    const url = new URL(location.href);
+    url.searchParams.set('stat',stat);
+    if (url.hash === '#coverage-guide' && stat !== 'coverage' && stat !== 'auc') url.hash = 'results';
+    history.replaceState(history.state, '', url);
     if (stat === 'steps') task = 'Q3';
     charts(); metrics();
   });
@@ -493,6 +513,7 @@ async function init() {
   if (!questions.length) throw new Error('No scored queries found.');
   const params = new URLSearchParams(location.search);
   if (['main','coverage','auc','time','steps'].includes(params.get('stat'))) stat = params.get('stat');
+  if (location.hash === '#coverage-guide' && stat !== 'auc') stat = 'coverage';
   if ([...tasks,'micro'].includes(params.get('task'))) task = params.get('task');
   if (stat === 'steps') task = 'Q3';
   if (['height','planar','original'].includes(params.get('sight'))) sight = params.get('sight');
@@ -520,8 +541,9 @@ async function init() {
     }
     queries();
   }
-  if (['#data','#buildings','#results','#tables','#replay','#queries'].includes(location.hash)) {
-    $(location.hash.slice(1)).scrollIntoView({behavior:'instant'});
+  if (['#data','#buildings','#results','#coverage-guide','#tables','#replay','#queries'].includes(location.hash)) {
+    const anchor = location.hash === '#coverage-guide' ? 'metricTabs' : location.hash.slice(1);
+    $(anchor).scrollIntoView({behavior:'instant'});
   }
 }
 function showLoadError() {

@@ -19,15 +19,15 @@ Q1 reports **Accuracy (Acc.)**, the percentage of trials with an exact count. Q2
 
 The results CSV includes unrounded means and sample SDs across queries. To reproduce these results from the full archive, use `criterion=near` in `metrics.csv` and `s_near` for Q2 and Q3 in `trials.csv`.
 
-## ROSE-Nav R2 parameter sensitivity
+## ROSE-Nav parameter sensitivity
 
 [Compare settings](https://kante2.github.io/rose-nav-data/sensitivity.html?lang=en) · [Object weight λ](https://kante2.github.io/rose-nav-data/sensitivity.html?lang=en&factor=lambda) · [Grid resolution](https://kante2.github.io/rose-nav-data/sensitivity.html?lang=en&factor=grid) · [Summary CSV](./data/sensitivity_summary.csv) · [Trial CSV](./data/sensitivity_trials.csv)
 
-This separate study has 240 trials across 12 queries, two seeds (3 and 4) and ten settings. We varied one parameter at a time from the R2 baseline of λ = 5, α_room = 0.7, α_view = 45° and 0.20 m cells. We compared λ = 3, 5, 7 and 10. We collected the λ = 10 and 0.15 m and 0.25 m grid trials in follow-up experiments. All comparisons use the same 24 baseline trials. The main benchmark excludes all sensitivity trials.
+This separate study has 240 trials across 12 queries, two seeds (3 and 4) and ten settings. We varied one parameter at a time from the baseline of λ = 5, α_room = 0.7, α_view = 45° and 0.20 m cells. We compared λ = 3, 5, 7 and 10. We collected the λ = 10 and 0.15 m and 0.25 m grid trials in follow-up experiments. All comparisons use the same 24 baseline trials. The main benchmark excludes all sensitivity trials.
 
 The summary contains 90 rows covering both homes together and each home separately. Filter the `scope` column to `all` for the 30 combined rows. In both files, `setting` identifies the configuration. The trial key is `setting`, `question_id`, `seed`. Q1 uses exact count accuracy. Q2 and Q3 use final SR under the same criteria as the main results. In this study `ofc_pct` and `auc` use height-aware coverage. The `_sd` fields show sample SD across query means. The `delta_pp` field measures the change in accuracy or SR in percentage points. The `gained` and `lost` counts compare each query and seed against the baseline.
 
-Each setting has only eight trials per task across both homes. One outcome changes the rate by 12.5 percentage points. Some queries came from a pool screened with R2. Interpret differences as descriptive results on these two homes.
+Each setting has only eight trials per task across both homes. One outcome changes the rate by 12.5 percentage points. Some queries came from a pool screened with ROSE-Nav. Interpret differences as descriptive results on these two homes.
 
 ## Downloads
 
@@ -61,7 +61,7 @@ For reproducible comparisons, record the [dataset commit](https://github.com/kan
 
 </details>
 
-The policies are SysNav, Frontier, Room, Hull and ROSE-Nav R2 (`room_hull_R2`). We evaluated every query on seeds 0–4. **We selected added queries in ROSE-Nav pilot runs** on seeds 0 and 1, and sometimes 2. We evaluated v48 and v49 first on seeds 3 and 4, then evaluated them on seeds 0–2. These additional trials overlap with screening seeds. We exclude pilot recordings from evaluation. Use the Original and Added filters to inspect the sets separately. Results cover two development environments. Generalization to new environments or official challenge trials requires additional evaluation.
+The policies are SysNav, Frontier, Room, Hull and ROSE-Nav (`room_hull_R2`). We evaluated every query on seeds 0–4. **We selected added queries in ROSE-Nav pilot runs** on seeds 0 and 1, and sometimes 2. We evaluated v48 and v49 first on seeds 3 and 4, then evaluated them on seeds 0–2. These additional trials overlap with screening seeds. We exclude pilot recordings from evaluation. Use the Original and Added filters to inspect the sets separately. Results cover two development environments. Generalization to new environments or official challenge trials requires additional evaluation.
 
 The last three v48 queries concern bathroom sinks, plants in a bedroom with a wall-mounted air conditioner and navigation from a sink to a bedroom plant. Find their trials using IDs `v48-q1-59`, `v48-q1-60` and `v48-q3-61` in the `question_id` column.
 

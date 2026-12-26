@@ -98,9 +98,9 @@ h1 span{color:var(--ink)}
 .runMeta a:hover,.runMeta a:focus-visible{color:#ff82a0}.runMeta svg{width:14px;height:14px}
 .timebar{gap:13px}.timebar #playBtn{background:white;color:#151623;border-radius:50%;width:30px;height:30px}.timebar #playBtn:hover{background:#ffc5d3}
 .timebar #playBtn svg{width:15px}
-input[type=range]{height:4px;appearance:none;background:linear-gradient(to right,var(--accent) 0 var(--t,100%),#45475c var(--t,100%));border-radius:9px;min-width:0;flex:1;cursor:pointer;margin:0}
-input[type=range]::-webkit-slider-thumb{appearance:none;width:12px;height:12px;border-radius:50%;background:white;box-shadow:0 0 0 3px #ff577a4d}
-input[type=range]::-moz-range-thumb{border:none;border-radius:50%;background:white;width:12px;height:12px}
+.timebar input[type=range]{height:4px;appearance:none;background:linear-gradient(to right,var(--accent) 0 var(--t,100%),#45475c var(--t,100%));border-radius:9px;min-width:0;flex:1;cursor:pointer;margin:0}
+.timebar input[type=range]::-webkit-slider-thumb{appearance:none;width:12px;height:12px;border-radius:50%;background:white;box-shadow:0 0 0 3px #ff577a4d}
+.timebar input[type=range]::-moz-range-thumb{border:none;border-radius:50%;background:white;width:12px;height:12px}
 .time,.speed{font:14px var(--mono);white-space:nowrap;color:#a4a7bd}.time b{color:#fff}
 .speed{font-family:var(--sans);font-size:12px;width:42px;border:1px solid #414355;color:#fff;padding-block:4px;border-radius:6px}
 .speed:hover{background:#383948}

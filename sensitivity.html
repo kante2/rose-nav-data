@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#faf9f7">
 <title data-ko="파라미터 민감도 · ROSE-Nav Data">Parameter sensitivity · ROSE-Nav Data</title>
-<meta name="description" content="Explore 240 paired trials of ROSE-Nav R2. Compare object weights of 3, 5, 7 and 10, room weight, viewing history angle and grid resolution across two homes.">
+<meta name="description" content="Explore 240 paired trials of ROSE-Nav. Compare object weights of 3, 5, 7 and 10, room weight, viewing history angle and grid resolution across two homes.">
 <link rel="icon" type="image/svg+xml" href="./logo.svg?v=2">
 <link rel="stylesheet" href="./style.css?v=8">
 <script src="./language.js?v=5"></script>
@@ -159,7 +159,7 @@ h2{font-size:20px;letter-spacing:-.5px}
 </div></div></div></header>
 <main class="wrap">
 <div class="title">
- <div><p class="eyebrow">ROSE-NAV R2</p><h1 data-ko="파라미터 민감도">Parameter sensitivity</h1></div>
+ <div><p class="eyebrow">ROSE-Nav</p><h1 data-ko="파라미터 민감도">Parameter sensitivity</h1></div>
  <div class="downloads">
   <a href="./data/sensitivity_summary.csv" download data-ko="요약 CSV"><svg><use href="#save"/></svg>Summary CSV</a>
   <a href="./data/sensitivity_trials.csv" download data-ko="시행별 CSV"><svg><use href="#save"/></svg>Trial CSV</a>
@@ -183,11 +183,11 @@ h2{font-size:20px;letter-spacing:-.5px}
 <section class="panel" aria-labelledby="scoresTitle">
  <div class="panel-head">
   <div><h2 id="scoresTitle" data-ko="설정별 정확도와 성공률">Accuracy and Success Rate by setting</h2><p class="note" id="size"></p></div>
-  <div class="legend"><span data-ko="R2 기준값"><i class="tick"></i>R2 baseline</span><span data-ko="기준 대비 변화 (%p)">Change vs. baseline (pp)</span></div>
+  <div class="legend"><span data-ko="기준값"><i class="tick"></i>Baseline</span><span data-ko="기준 대비 변화 (%p)">Change vs. baseline (pp)</span></div>
  </div>
  <div id="overview" aria-live="polite"></div>
  <p class="help" id="impact"></p>
- <p class="help paired" data-ko="R2 기준값은 λ = 5, α_room = 0.7, α_view = 45°, 지도 해상도 0.20 m입니다. 물체 가중치 λ는 3·5·7·10을 비교합니다. 모든 비교에서 같은 기준 시행 24회를 사용했습니다.">R2 uses λ = 5, α_room = 0.7, α_view = 45° and a grid resolution of 0.20 m. We compared object weights of 3, 5, 7 and 10. All comparisons share the same 24 baseline trials.</p>
+ <p class="help paired" data-ko="기준값은 λ = 5, α_room = 0.7, α_view = 45°, 지도 해상도 0.20 m입니다. 물체 가중치 λ는 3·5·7·10을 비교합니다. 모든 비교에서 같은 기준 시행 24회를 사용했습니다.">The baseline uses λ = 5, α_room = 0.7, α_view = 45° and a grid resolution of 0.20 m. We compared object weights of 3, 5, 7 and 10. All comparisons share the same 24 baseline trials.</p>
 </section>
 <section class="panel" id="detail" aria-labelledby="metricTitle">
  <div class="section-title">
@@ -214,7 +214,7 @@ h2{font-size:20px;letter-spacing:-.5px}
  <summary data-ko="실험 설계와 지표 해석">Study design and metric definitions</summary>
  <dl>
  <dt data-ko="질의 선정">Query selection</dt>
- <dd data-ko="각 환경에서 과제별로 질의 2개씩을 골랐습니다. 일부 질의는 R2 예비 실험을 거쳤습니다. 표본이 작은 개발 환경 실험이므로 점수 차이만으로 일반적인 최적 설정을 결정할 수 없습니다.">We selected two queries per task in each home. Some candidates were screened with R2. The small sample from two development environments limits conclusions about the best settings for other tasks or homes.</dd>
+ <dd data-ko="각 환경에서 과제별로 질의 2개씩을 골랐습니다. 일부 질의는 ROSE-Nav 예비 실험을 거쳤습니다. 표본이 작은 개발 환경 실험이므로 점수 차이만으로 일반적인 최적 설정을 결정할 수 없습니다.">We selected two queries per task in each home. Some candidates were screened with ROSE-Nav. The small sample from two development environments limits conclusions about the best settings for other tasks or homes.</dd>
  <dt data-ko="고정한 조건">Controls</dt>
  <dd data-ko="후보의 최소 점수 δ는 3, 물체 외곽점 간격은 0.30 m, 후보 링 간격은 0.40 m, 가시성 반각은 60°입니다. 지도는 60 m × 60 m입니다. 해상도 변경은 프런티어 수, 방 분할과 경로 계획에도 영향을 줄 수 있습니다.">We fixed the minimum candidate score δ at 3, footprint spacing at 0.30 m, ring spacing at 0.40 m and the visibility half-angle at 60°. Changing cell size on the 60 m × 60 m map can also affect frontier counts, room segmentation and path planning.</dd>
  <dt data-ko="시행 순서와 집계">Pairing and aggregation</dt>
@@ -256,7 +256,7 @@ const cls = n => n>0?'pos':n<0?'neg':'';
 const percent = n => n==null?'—':fmt(n)+'%';
 function label(s){
  const r=meta.get(s);
- if(s==='baseline')return $('factor').value==='lambda'?t('λ = 5 (baseline)','λ = 5 (기준)'):t('R2 baseline','R2 기준');
+ if(s==='baseline')return $('factor').value==='lambda'?t('λ = 5 (baseline)','λ = 5 (기준)'):t('Baseline','기준');
  if(s.startsWith('lambda'))return 'λ = '+r.lambda_object;
  if(s.startsWith('room'))return 'α<sub>room</sub> = '+r.alpha_room;
  if(s.startsWith('view'))return 'α<sub>view</sub> = '+r.alpha_view_deg+'°';
@@ -302,8 +302,8 @@ function detail(settings,rows){
    '<td>'+(base?'—':r.gained)+'</td><td>'+(base?'—':r.lost)+'</td></tr>';
  }).join('');
  $('metrics').innerHTML='<table aria-labelledby="metricTitle"><thead><tr>'+heading.map(k=>'<th scope="col">'+k+'</th>').join('')+'</tr></thead><tbody>'+body+'</tbody></table>';
- $('metricNote').textContent=t('Green marks the highest '+(count?'accuracy':'success rate')+'. Gained and lost count trials that switched from failure to success or vice versa relative to R2. The CSVs include every setting.',
-   '초록색은 '+(count?'정확도':'성공률')+' 최고값입니다. 마지막 두 열은 같은 질의와 시드에서 R2 기준 대비 판정이 바뀐 횟수입니다. CSV에는 모든 설정이 포함됩니다.');
+ $('metricNote').textContent=t('Green marks the highest '+(count?'accuracy':'success rate')+'. Gained and lost count trials that switched from failure to success or vice versa relative to the baseline. The CSVs include every setting.',
+   '초록색은 '+(count?'정확도':'성공률')+' 최고값입니다. 마지막 두 열은 같은 질의와 시드에서 기준 대비 판정이 바뀐 횟수입니다. CSV에는 모든 설정이 포함됩니다.');
 }
 function trials(settings){
  const rows=data.trials.filter(r=>r.task===task&&(home==='all'||r.scene===home));

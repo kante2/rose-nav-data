@@ -21,9 +21,10 @@
 <meta property="og:image:alt" content="ROSE-Nav Data with a recorded route through a simulated home">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Dataset","@id":"https://kante2.github.io/rose-nav-data/#dataset","url":"https://kante2.github.io/rose-nav-data/","name":"ROSE-Nav Data · Indoor Vision-Language Navigation Dataset","alternateName":"ROSE-Nav Data · 실내 언어 탐사 평가 데이터셋","description":"Explore 60 queries and 1,500 scored trials from five navigation policies in two simulated homes. Download the data, compare results and replay routes.","dateModified":"2026-12-23","inLanguage":["en","ko"],"keywords":["ROSE-Nav","vision-language navigation","indoor navigation","object finding","numerical reasoning","instruction following"],"creator":{"@type":"Person","name":"kante2","url":"https://github.com/kante2"},"measurementTechnique":"Offline evaluation by policy, query and seed in two simulated homes","variableMeasured":["Accuracy","Success Rate","LocAcc@0.5m","OFC(T)","AUC_OFC","SPL","Height-aware OFC(T)","Height-aware AUC_OFC"],"isAccessibleForFree":true,"distribution":[{"@type":"DataDownload","name":"Queries","encodingFormat":"text/csv","contentSize":"6096 bytes","contentUrl":"https://kante2.github.io/rose-nav-data/data/questions.csv"},{"@type":"DataDownload","name":"Trial results","encodingFormat":"text/csv","contentSize":"287849 bytes","contentUrl":"https://kante2.github.io/rose-nav-data/data/trials.csv"},{"@type":"DataDownload","name":"Policy metrics","encodingFormat":"text/csv","contentSize":"302423 bytes","contentUrl":"https://kante2.github.io/rose-nav-data/data/metrics.csv"}]}</script>
 <link rel="icon" type="image/svg+xml" href="./logo.svg?v=2">
-<link rel="stylesheet" href="./style.css?v=8">
+<link rel="stylesheet" href="./style.css?v=9">
 <script src="./language.js?v=5"></script>
-<script type="module" src="./app.js?v=10"></script>
+<link rel="stylesheet" href="./coverage-guide.css?v=1">
+<script type="module" src="./app.js?v=11"></script>
 </head>
 <body>
 <svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" class="symbols"><defs>
@@ -109,7 +110,7 @@
           </div>
         </div>
         <div class="stageBottom">
-          <div class="runMeta"><b id="sceneLabel">ROSE-Nav R2</b><span id="sceneTag"></span><a href="#replay" id="editRun" data-ko="실행 선택">Select trial<svg><use href="#chev"/></svg></a></div>
+          <div class="runMeta"><b id="sceneLabel">ROSE-Nav</b><span id="sceneTag"></span><a href="#replay" id="editRun" data-ko="실행 선택">Select trial<svg><use href="#chev"/></svg></a></div>
           <div class="timebar">
             <button class="iconBtn" id="playBtn" aria-label="Play route" data-ko-aria-label="경로 재생" title="Play route" data-ko-title="경로 재생"><svg><use href="#play"/></svg></button>
             <input type="range" id="progress" step="0.1" min="0" max="100" value="100" aria-label="Replay time" data-ko-aria-label="재생 시각">
@@ -202,15 +203,120 @@
         <button type="button" class="soft" id="export" title="Download all metrics for this selection as CSV" data-ko-title="현재 범위의 전체 지표 CSV 다운로드"><svg><use href="#save"/></svg>CSV</button>
       </div>
     </div>
-    <div class="switchLine">
+    <div class="switchLine" id="metricTabs">
       <div class="tabs" role="group" aria-label="Select a metric" data-ko-aria-label="지표 선택">
         <button data-stat="main" aria-pressed="true" data-ko="정확도와 성공률">Accuracy and Success Rate</button>
-        <button data-stat="coverage" aria-pressed="false">OFC(T)</button>
+        <button id="statCoverage" data-stat="coverage" aria-pressed="false">OFC(T)</button>
         <button data-stat="auc" aria-pressed="false">AUC<sub>OFC</sub></button>
         <button data-stat="time" aria-pressed="false" data-ko="소요 시간">Time</button>
         <button data-stat="steps" aria-pressed="false" data-ko="Q3 단계별 분석">Q3 stages</button>
       </div>
       <button class="textBtn" id="guideBtn" data-ko="지표 설명"><svg><use href="#guideIcon"/></svg>Metric guide</button>
+    </div>
+    <div id="coverage-guide" hidden>
+      <details class="rn-guide" open>
+        <summary><span data-ko="OFC(T)와 AUC는 어떻게 계산하나요?">How are OFC(T) and AUC calculated?</span><span class="rn-expand" aria-hidden="true"></span></summary>
+        <div class="rn-example">
+          <p class="rn-intro" data-ko="OFC(T)는 제한 시간 안에 한 번이라도 볼 수 있었던 물체 외곽점의 비율입니다. AUC는 누적 OFC의 시간 평균으로, 같은 범위를 더 일찍 관측할수록 높아집니다.">OFC(T) is the share of points on the object's footprint that were viewable at least once by the deadline. AUC averages this coverage over time, so reaching the same coverage earlier earns a higher score.</p>
+          <div class="rn-scenario">
+            <span data-ko="이동 중 관측 예시">Coverage during motion · Example</span>
+            <strong class="rn-live-count"></strong>
+          </div>
+          <div class="rn-transport">
+            <button type="button" class="rn-play">Play path</button>
+            <input type="range" id="rn-live-position" aria-label="Playback time" data-ko-aria-label="주행 시각" min="60" max="300" value="198" step=".1">
+            <output class="rn-clock" for="rn-live-position">198 s</output>
+          </div>
+          <div class="rn-methods">
+            <div class="rn-method rn-final">
+              <div class="rn-method-name" lang="en"><span class="rn-letter">(a)</span> Object Footprint Coverage</div>
+              <div class="rn-topview"></div>
+              <div class="rn-legend">
+                <span><span class="rn-end-symbol" aria-hidden="true"></span><span data-ko="현재">Now</span><b class="rn-now"></b></span>
+                <span><span class="rn-past" aria-hidden="true"></span><span data-ko="이전">Earlier</span><b class="rn-before"></b></span>
+                <span><span class="rn-hollow" aria-hidden="true"></span><span data-ko="미관측">Unseen</span><b class="rn-unseen"></b></span>
+              </div>
+              <div class="rn-eq" role="math" aria-label="OFC(T) = |V(T)| / |P| × 100%">
+                <span>OFC(<i>T</i>)</span><span>=</span>
+                <span class="rn-fraction"><span>|<i>V</i>(<i>T</i>)|</span><span>|<i>P</i>|</span></span>
+                <span>×</span><span>100%</span>
+              </div>
+              <div class="rn-example-result"><span data-ko="최종">Final</span> · <span class="rn-ratio"></span> <strong class="rn-final-value"></strong></div>
+            </div>
+            <div class="rn-method rn-mean">
+              <div class="rn-method-name" lang="en"><span class="rn-letter">(b)</span> Area Under the OFC Curve</div>
+              <div class="rn-plot rn-toy-plot"></div>
+              <div class="rn-legend">
+                <span><span class="rn-live-point" aria-hidden="true"></span><span data-ko="현재 시점">Current time</span></span>
+                <span><span class="rn-area-symbol" aria-hidden="true"></span><span data-ko="곡선 아래 면적">Area under the curve</span></span>
+              </div>
+              <div class="rn-eq" role="math" aria-label="AUC OFC = (1 / T) ∫₀ᵀ OFC(t) dt">
+                <span>AUC<sub>OFC</sub></span><span>=</span>
+                <span class="rn-fraction"><span>1</span><span><i>T</i></span></span>
+                <span class="rn-integral"><span>∫</span><i>T</i><span>0</span></span>
+                <span>OFC(<i>t</i>) d<i>t</i></span>
+              </div>
+              <div class="rn-example-result"><span class="rn-numerator"></span> %·s ÷ 420 s <span class="rn-approx">≈</span> <strong class="rn-score"></strong></div>
+            </div>
+          </div>
+          <div class="rn-timing">
+            <label for="rn-live-observation" data-ko="경로 도착 시각">Arrival time</label>
+            <input id="rn-live-observation" type="range" min="120" max="420" value="300" step="15">
+            <output for="rn-live-observation" class="rn-readout" aria-live="polite">300 s</output>
+          </div>
+          <div class="rn-use" data-ko="60초에 관측 시작 · 거리 0.5~3 m · 외향 법선과 60° 이내 · 도착 후 최종 OFC 유지">Observations start at 60 s · 0.5–3 m · Within 60° of the outward normal · Final OFC held after arrival</div>
+          <div class="rn-definitions">
+            <div class="rn-labels">
+              <i>P</i><span data-ko="목표 물체의 바닥 윤곽을 따라 찍은 표본점 집합">Points sampled along the target’s footprint perimeter</span>
+              <i>V(t)</i><span data-ko="t초까지 한 번이라도 볼 수 있었던 표본점 집합">Sampled points viewable at least once by time t</span>
+            </div>
+            <div class="rn-labels">
+              <i>T</i><span data-ko="OFC 평가 시간 (Q1·Q2 탐사 구간 최대 420초, Q3 두 단계 합산 600초)">OFC time budget (up to 420 s of exploration for Q1 and Q2, 600 s across both Q3 stages)</span>
+              <i>t</i><span data-ko="주행 시작 후 경과 시간">Elapsed time</span>
+            </div>
+          </div>
+        </div>
+      </details>
+      <details class="rn-trials">
+        <summary><span data-ko="시뮬레이션 주행 궤적 비교 · HB1 Q3-11">Compare simulated trajectories · HB1 Q3-11</span><span class="rn-expand" aria-hidden="true"></span></summary>
+        <div class="rn-example">
+          <p class="rn-status" role="status" hidden></p>
+          <div class="rn-trial">
+            <div class="rn-task" data-ko="침실 TV → 욕실 수건">Bedroom TV → Bathroom towel</div>
+            <div class="rn-meta">HB1 · Q3-11 · ROSE-Nav · <span data-ko="높이 반영">Height-aware</span></div>
+          </div>
+          <div class="rn-timing">
+            <label for="rn-live-second" data-ko="시뮬레이션 시간">Simulation time</label>
+            <input id="rn-live-second" disabled type="range" min="0" max="600" value="600" step="1">
+            <output for="rn-live-second" class="rn-trial-clock">600 s</output>
+          </div>
+          <div class="rn-legend rn-map-key">
+            <span data-ko="LiDAR 평면도">LiDAR map</span>
+            <span><span class="rn-hollow" aria-hidden="true"></span><span data-ko="출발점">Start</span></span>
+            <span><span class="rn-bearing" aria-hidden="true"></span><span data-ko="경로에서 추정한 진행 방향">Travel direction estimated from positions</span></span>
+          </div>
+          <div class="rn-pair">
+            <figure>
+              <figcaption><b>Seed 0</b><span class="rn-ofc">OFC(T) <strong></strong></span><span class="rn-auc">AUC <strong></strong></span></figcaption>
+              <canvas class="rn-map" role="img" width="900" height="780"></canvas>
+              <div class="rn-current"></div>
+              <div class="rn-plot"></div>
+              <div class="rn-calc"></div>
+              <div class="rn-time"></div>
+            </figure>
+            <figure>
+              <figcaption><b>Seed 2</b><span class="rn-ofc">OFC(T) <strong></strong></span><span class="rn-auc">AUC <strong></strong></span></figcaption>
+              <canvas class="rn-map" role="img" width="900" height="780"></canvas>
+              <div class="rn-current"></div>
+              <div class="rn-plot"></div>
+              <div class="rn-calc"></div>
+              <div class="rn-time"></div>
+            </figure>
+          </div>
+          <div class="rn-key" aria-live="polite"><span class="rn-mark" aria-hidden="true"></span><span class="rn-keytext"></span></div>
+          <div class="rn-use" data-ko="주행이 일찍 끝나면 마지막 OFC를 제한 시간까지 유지합니다.">If a run ends early, its last OFC value is held until the time budget expires.</div>
+        </div>
+      </details>
     </div>
     <div class="between sightBar" id="sightBar" hidden>
       <div class="chic" role="group" aria-label="Visibility model for the charts" data-ko-aria-label="그래프의 관측 기준">
@@ -233,7 +339,7 @@
   </section>
   <aside class="wrap pilotLink" aria-labelledby="pilotHeading">
     <div>
-      <h3 id="pilotHeading" data-ko="ROSE-Nav R2 파라미터 민감도">ROSE-Nav R2 parameter sensitivity</h3>
+      <h3 id="pilotHeading" data-ko="ROSE-Nav 파라미터 민감도">ROSE-Nav parameter sensitivity</h3>
       <p data-ko="별도 실험 240회에서 물체 가중치(λ = 3·5·7·10), 방 가중치, 관측 이력 각도와 지도 해상도를 하나씩 바꿔 비교했습니다.">Compare object weights (λ = 3, 5, 7 and 10), room weight, viewing history angle and grid resolution across 240 separate trials.</p>
     </div>
     <a class="sensitivityLink deep" href="./sensitivity.html" data-ko="설정별 비교와 CSV">Compare settings and download CSVs<svg><use href="#right"/></svg></a>
@@ -279,6 +385,7 @@
 <footer><div class="wrap between"><div><a class="footerBrand" href="https://kante2.github.io/ROSE_Nav/" data-ko="← ROSE-Nav 메인 홈페이지">← ROSE-Nav project home</a><a href="https://github.com/kante2/rose-nav-data" target="_blank" rel="noopener" data-ko="GitHub 저장소 ↗">Data on GitHub ↗</a></div><a href="#home" data-ko="맨 위로 ↑">Back to top ↑</a></div></footer>
 <dialog id="guide">
   <div class="between"><h2 data-ko="평가 기준">Metric guide</h2><button class="iconBtn" aria-label="Close metric guide" data-ko-aria-label="지표 설명 닫기" id="close"><svg><use href="#closeIcon"/></svg></button></div>
+  <button class="textBtn" id="showCoverage" type="button" disabled data-ko="OFC와 AUC를 주행 예시로 보기">Explore OFC and AUC with a moving rover</button>
   <dl>
     <dt data-ko="집계 방식">Aggregation</dt><dd data-ko="홈별 결과와 통합 결과 모두 다섯 정책이 공통으로 평가한 환경·질의·시드 조합만 사용합니다. 각 질의에 같은 가중치를 줍니다. 질의별 전체 시행 수와 공통 시행 수는 질의 CSV에서 확인할 수 있습니다.">Both per-home and combined results use only home, query and seed combinations shared by all five policies. Each query has equal weight. The queries CSV lists total and matched trial counts for each query.</dd>
     <dt data-ko="표준편차(SD)">Standard deviation (SD)</dt><dd data-ko="± 뒤의 값은 질의별 점수의 표본 표준편차입니다. 해당 지표의 유효한 값이 두 개 이상일 때 표시합니다. 비율의 표준편차는 %p, 시간은 초, MAE는 개수입니다. AT, MAE와 조건부 SR의 평균은 해당 조건을 충족한 시행을 반영하고, 질의 간 표준편차는 유효한 질의마다 한 번씩 반영합니다.">The value after ± is the sample standard deviation across queries. It requires at least two valid values. We report SD in percentage points for rates, seconds for time and objects for MAE. AT, MAE and conditional SR use eligible trials for their means. Each query with a valid value contributes once to the SD across queries.</dd>
