@@ -3,36 +3,36 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#10111b">
+<meta name="theme-color" content="#faf9f7">
 <title data-ko="파라미터 민감도 · ROSE-Nav Data">Parameter sensitivity · ROSE-Nav Data</title>
 <meta name="description" content="Explore 240 paired trials of ROSE-Nav R2. Compare object weights of 3, 5, 7 and 10, room weight, viewing history angle and grid resolution across two homes.">
-<link rel="icon" type="image/svg+xml" href="./logo.svg">
-<link rel="stylesheet" href="./style.css?v=4">
+<link rel="icon" type="image/svg+xml" href="./logo.svg?v=2">
+<link rel="stylesheet" href="./style.css?v=8">
 <script src="./language.js?v=5"></script>
 <style>
-:root{--ink:#1b2135;--muted:#58647b;--mint:#067359;--wine:#bd234f}
-body{background:#f5f6fa}
-header{background:#10111b}
+:root{--ink:#20252d;--muted:#64616a;--mint:#067359;--wine:#8d3055}
+body{background:#faf9f7}
+header{background:#faf9f7}
 .wrap{width:min(1220px,92%)}
 .head,.controls,.title,.panel-head,.group,.downloads,.section-title,.switch,.legend,.cell,.actions,.foot,.legend span{display:flex;align-items:center;flex-wrap:wrap;gap:10px}
 .head,.controls,.title,.panel-head,.section-title,.foot{justify-content:space-between}
 .head{height:64px;flex-wrap:nowrap}
 .actions{gap:20px}
-.back{font-size:14px;font-weight:600;color:#ebedf4}
-.back:hover,.brand:hover{color:#ff98b2}
+.back{font-size:14px;font-weight:600;color:#8d3055}
+.back:hover,.brand:hover{color:#712443}
 main.wrap{padding-block:36px 54px}
 .title{align-items:flex-end;gap:12px 24px}
 .eyebrow{color:var(--wine);font-size:12px;font-weight:750;letter-spacing:.13em}
 h1{font-size:clamp(27px,3.1vw,40px);letter-spacing:-.045em;line-height:1.16;margin:6px 0 0}
 h2{font-size:20px;letter-spacing:-.5px}
 .desc{margin:12px 0 0;color:var(--muted);font-size:15px;line-height:1.6}
-.downloads a,.switch button,.picker select{display:inline-flex;gap:9px;align-items:center;justify-content:center;border-radius:8px;background:white;font-size:14px;border:1px solid #d2d9e5;padding:8px 14px;min-height:40px;color:#303b52;font-weight:600}
+.downloads a,.switch button,.picker select{display:inline-flex;gap:9px;align-items:center;justify-content:center;border-radius:8px;background:white;font-size:14px;border:1px solid #dedce1;padding:8px 14px;min-height:40px;color:#20252d;font-weight:600}
 .downloads a:first-child{color:white;background:var(--wine);border-color:var(--wine)}
 .downloads a:hover,.switch button:hover,.picker select:hover{border-color:var(--wine);box-shadow:0 2px 6px #2124420e}
-.downloads a:first-child:hover{background:#a21b42}
+.downloads a:first-child:hover{background:#712443}
 .downloads svg{width:16px;height:16px}
 .controls{margin:25px 0 14px}
-.switch{gap:0;background:#e8ebf3;padding:4px;border-radius:10px;display:inline-flex}
+.switch{gap:0;background:#eeeaea;padding:4px;border-radius:10px;display:inline-flex}
 .switch button{background:none;color:var(--muted);border:0;font-size:13px;min-height:33px;padding:6px 14px}
 .switch button[aria-pressed="true"]{background:white;color:var(--ink);box-shadow:0 1px 4px #14192f1c}
 .picker{display:flex;align-items:center;gap:10px;color:var(--muted);font-size:13px;font-weight:600;max-width:100%}
@@ -43,18 +43,18 @@ h2{font-size:20px;letter-spacing:-.5px}
 .note{margin-top:4px}
 .legend{gap:16px}
 .legend span{gap:6px}
-.legend i{width:12px;height:12px;border:1px solid #ccd3e2;background:#f1f3fb;border-radius:3px}
-.legend i.tick{width:2px;height:14px;background:#4c5162;border:none}
+.legend i{width:12px;height:12px;border:1px solid #dedce1;background:#f7ebef;border-radius:3px}
+.legend i.tick{width:2px;height:14px;background:#64616a;border:none}
 #overview{padding:0 22px 4px}
 .matrix{display:grid;grid-template-columns:minmax(170px,.88fr) repeat(3,minmax(0,1.45fr));align-items:center;min-height:43px;column-gap:32px;padding:0 16px;border-bottom:1px solid #edf0f5;font-size:14px}
 .matrix:last-child{border:0}
-.matrix.base{background:#f0f2fa;border-radius:7px;border-bottom:1px solid #dce1ed}
+.matrix.base{background:#fbf0f4;border-radius:7px;border-bottom:1px solid #dce1ed}
 .matrix.hd{font-weight:650;font-size:13px;color:var(--muted);min-height:36px}
 .matrix.hd strong{color:var(--color);margin-right:6px}
 .matrix .label{font-weight:600}
 .matrix sub{font-size:.8em}
 .matrix .cell{display:grid;grid-template-columns:1fr 53px 46px;gap:9px;min-width:0;text-align:right}
-.track{position:relative;display:block;background:#ebeff5;border-radius:4px;height:9px}
+.track{position:relative;display:block;background:#efebec;border-radius:4px;height:9px}
 .track i{position:absolute;inset:0 auto 0 0;background:var(--color);border-radius:4px}
 .track em{position:absolute;top:-3px;height:15px;border-left:2px solid #303951a8}
 .cell b{font-size:14px}
@@ -62,25 +62,25 @@ h2{font-size:20px;letter-spacing:-.5px}
 .pos{color:var(--mint)}.neg{color:var(--wine)}
 .help{padding:14px 22px}
 .help strong{color:var(--ink)}
-.paired{background:#fafbfe;border-top:1px solid var(--line)}
+.paired{background:#faf9f7;border-top:1px solid var(--line)}
 #detail .section-title{padding-bottom:14px}
-.scroller{overflow:auto;overscroll-behavior-x:contain;scrollbar-color:#b1bdd1 #f4f6fa}
+.scroller{overflow:auto;overscroll-behavior-x:contain;scrollbar-color:#b2adb1 #f3f1f0}
 .scroller table{min-width:100%;border-collapse:separate;border-spacing:0;text-align:right;white-space:nowrap;font-size:14px}
 .scroller :is(td,th){padding:11px 16px;border:0;border-top:1px solid #e6eaf1;text-align:right;line-height:1.5}
-.scroller th{font-size:13px;background:#f5f7fb;color:#515c73;font-weight:600}
+.scroller th{font-size:13px;background:#f8f6f5;color:#64616a;font-weight:600}
 .scroller tbody th{background:white;color:var(--ink);font-size:14px}
-.scroller tbody tr>:first-child,.scroller thead tr:first-child>:first-child{position:sticky;left:0;z-index:1;text-align:left;box-shadow:1px 0 #e2e7ef;padding-left:22px}
-.scroller tr.base>*{background:#f0f2fa}
-.scroller tr:hover>*{background:#f8f9fd}
+.scroller tbody tr>:first-child,.scroller thead tr:first-child>:first-child{position:sticky;left:0;z-index:1;text-align:left;box-shadow:1px 0 #dedce1;padding-left:22px}
+.scroller tr.base>*{background:#fbf0f4}
+.scroller tr:hover>*{background:#f5eeef}
 .scroller td small{display:block;color:var(--muted);font-size:12px;font-weight:400}
 .scroller td.win{color:#08654d;font-weight:700;background:#e8f7f1}
-#query{padding:14px 22px;background:#f5f7fb;border-top:1px solid var(--line);font-weight:600}
+#query{padding:14px 22px;background:#f8f6f5;border-top:1px solid var(--line);font-weight:600}
 #query small{display:block;color:var(--muted);margin-bottom:3px;font-size:12px}
 #trialHead select{max-width:min(58vw,640px)}
-#trials thead tr:first-child th:nth-child(n+2){text-align:center;background:#edf0f8}
+#trials thead tr:first-child th:nth-child(n+2){text-align:center;background:#f3f1f0}
 #trials .split{border-left:1px solid var(--line)}
 .status{font-weight:650;border-radius:5px;padding:4px 8px;font-size:13px}
-.status.pos{background:#def4ec}.status.neg{background:#ffedf2}
+.status.pos{background:#def4ec}.status.neg{background:#f7ebef}
 .guide summary{cursor:pointer;color:var(--ink);padding:16px 22px;font-size:15px;font-weight:650}
 .guide dl{display:grid;grid-template-columns:170px 1fr;gap:13px 28px;padding:0 22px 21px}
 .guide dt{font-weight:650;color:var(--ink)}
@@ -148,7 +148,10 @@ h2{font-size:20px;letter-spacing:-.5px}
 <body>
 <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><symbol id="save" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></symbol></svg>
 <header><div class="wrap head">
-<a class="brand home" href="./"><img src="./logo.svg" alt="" width="32" height="32">ROSE-Nav Data</a>
+<div class="site-identity">
+  <a class="brand home" href="./"><img src="./logo.svg?v=2" alt="" width="32" height="32">ROSE-Nav Data</a>
+  <a class="project-home" href="https://kante2.github.io/ROSE_Nav/" data-ko="메인 홈페이지"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7"/></svg>Project home</a>
+</div>
 <div class="actions"><a class="back home" href="./" data-ko="← 데이터 홈">← Dataset overview</a>
 <div class="language" role="group" aria-label="Language" data-ko-aria-label="언어 선택">
 <button type="button" data-lang="en" lang="en" aria-pressed="true">EN</button>

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#101119">
+<meta name="theme-color" content="#faf9f7">
 <title data-ko="ROSE-Nav Data · 실내 언어 탐사 평가 데이터셋">ROSE-Nav Data · Indoor Vision-Language Navigation Dataset</title>
 <meta name="description" content="Explore indoor navigation in two simulated homes. Compare ROSE-Nav with four other policies, replay recorded routes and download queries, trial results and metrics." data-ko-content="ROSE-Nav와 네 가지 비교 정책을 두 홈빌딩에서 평가한 데이터셋입니다. 수량 추정, 물체 찾기, 순차 이동 질의와 시행별 결과를 CSV로 받고 주행 경로를 재생할 수 있습니다.">
 <link rel="canonical" href="https://kante2.github.io/rose-nav-data/">
@@ -20,8 +20,8 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="ROSE-Nav Data with a recorded route through a simulated home">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Dataset","@id":"https://kante2.github.io/rose-nav-data/#dataset","url":"https://kante2.github.io/rose-nav-data/","name":"ROSE-Nav Data · Indoor Vision-Language Navigation Dataset","alternateName":"ROSE-Nav Data · 실내 언어 탐사 평가 데이터셋","description":"Explore 60 queries and 1,500 scored trials from five navigation policies in two simulated homes. Download the data, compare results and replay routes.","dateModified":"2026-12-23","inLanguage":["en","ko"],"keywords":["ROSE-Nav","vision-language navigation","indoor navigation","object finding","numerical reasoning","instruction following"],"creator":{"@type":"Person","name":"kante2","url":"https://github.com/kante2"},"measurementTechnique":"Offline evaluation by policy, query and seed in two simulated homes","variableMeasured":["Accuracy","Success Rate","LocAcc@0.5m","OFC(T)","AUC_OFC","SPL","Height-aware OFC(T)","Height-aware AUC_OFC"],"isAccessibleForFree":true,"distribution":[{"@type":"DataDownload","name":"Queries","encodingFormat":"text/csv","contentSize":"6096 bytes","contentUrl":"https://kante2.github.io/rose-nav-data/data/questions.csv"},{"@type":"DataDownload","name":"Trial results","encodingFormat":"text/csv","contentSize":"287849 bytes","contentUrl":"https://kante2.github.io/rose-nav-data/data/trials.csv"},{"@type":"DataDownload","name":"Policy metrics","encodingFormat":"text/csv","contentSize":"302423 bytes","contentUrl":"https://kante2.github.io/rose-nav-data/data/metrics.csv"}]}</script>
-<link rel="icon" type="image/svg+xml" href="./logo.svg">
-<link rel="stylesheet" href="./style.css?v=6">
+<link rel="icon" type="image/svg+xml" href="./logo.svg?v=2">
+<link rel="stylesheet" href="./style.css?v=8">
 <script src="./language.js?v=5"></script>
 <script type="module" src="./app.js?v=10"></script>
 </head>
@@ -49,7 +49,10 @@
 </defs></svg>
 <header>
   <div class="wrap head">
-    <a class="brand" href="#home"><img src="logo.svg" alt="" width="32" height="32">ROSE-Nav Data</a>
+    <div class="site-identity">
+      <a class="brand" href="#home"><img src="logo.svg?v=2" alt="" width="32" height="32">ROSE-Nav Data</a>
+      <a class="project-home" href="https://kante2.github.io/ROSE_Nav/" data-ko="메인 홈페이지"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7"/></svg>Project home</a>
+    </div>
     <nav id="nav" aria-label="Main navigation" data-ko-aria-label="페이지 이동">
       <a href="#home" aria-current="location" data-ko="개요">Overview</a>
       <a href="#data" data-ko="데이터">Data</a>
@@ -273,7 +276,7 @@
     <div class="pages" id="pages"></div>
   </section>
 </main>
-<footer><div class="wrap between"><div><a class="footerBrand" href="https://kante2.github.io/ROSE_Nav/" data-ko="ROSE-Nav 연구 소개 ↗">ROSE-Nav project ↗</a><a href="https://github.com/kante2/rose-nav-data" target="_blank" rel="noopener" data-ko="GitHub 저장소 ↗">Data on GitHub ↗</a></div><a href="#home" data-ko="맨 위로 ↑">Back to top ↑</a></div></footer>
+<footer><div class="wrap between"><div><a class="footerBrand" href="https://kante2.github.io/ROSE_Nav/" data-ko="← ROSE-Nav 메인 홈페이지">← ROSE-Nav project home</a><a href="https://github.com/kante2/rose-nav-data" target="_blank" rel="noopener" data-ko="GitHub 저장소 ↗">Data on GitHub ↗</a></div><a href="#home" data-ko="맨 위로 ↑">Back to top ↑</a></div></footer>
 <dialog id="guide">
   <div class="between"><h2 data-ko="평가 기준">Metric guide</h2><button class="iconBtn" aria-label="Close metric guide" data-ko-aria-label="지표 설명 닫기" id="close"><svg><use href="#closeIcon"/></svg></button></div>
   <dl>
