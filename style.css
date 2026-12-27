@@ -299,6 +299,7 @@ dt{font-weight:650;margin:17px 0 4px}dd{color:#55515a;font-size:14px;line-height
 h1{font-size:clamp(42px,4.7vw,76px);white-space:nowrap;letter-spacing:-.065em}
 .lead{font-size:clamp(15px,1.25vw,19px)}
 .brand{white-space:nowrap}
+.brand b{color:var(--wine);font-weight:inherit}
 #data{padding-top:34px;padding-bottom:24px;border-bottom:1px solid var(--line)}
 #data .meta{font-size:13px}
 .files{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:19px 0 14px}

@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#faf9f7">
 <title>ROSE-Nav · Full results</title>
+<link rel="icon" type="image/svg+xml" href="./logo.svg?v=3">
 <style>
 :root {
  --ink:#20252d;--muted:#64616a;--line:#dedce1;--head:#f6f4f3;
@@ -44,7 +45,8 @@ main,.top{max-width:1540px;margin:auto;padding-inline:var(--gutter)}
 }
 header{background:#faf9f7;color:var(--ink);border-bottom:1px solid var(--line)}
 .top{padding-block:14px}.wordmark{display:flex;align-items:center;gap:10px;color:var(--ink);font-size:20px;letter-spacing:-.6px;font-weight:750}
-.wordmark span{font-size:15px;padding-left:14px;margin-left:4px;border-left:1px solid #dedce1;color:#64616a;font-weight:500;letter-spacing:-.3px}
+.wordmark b{color:var(--wine);font-weight:inherit}
+.wordmark .report-label{font-size:15px;padding-left:14px;margin-left:4px;border-left:1px solid #dedce1;color:#64616a;font-weight:500;letter-spacing:-.3px}
 #download{display:flex;align-items:center;gap:8px;border-color:#dedce1;color:var(--blue);background:transparent;font-size:13px;padding-inline:14px}
 #download:hover{background:#f7ebef}#about{font-size:13px;color:#8d3055;margin-right:10px}
 main{padding-block:24px 42px}.bar{margin-bottom:16px}
@@ -159,7 +161,7 @@ footer{margin-top:20px}footer p{margin-bottom:7px}
  .tools select,.versions-mobile select{margin:0;width:100%}.tools label,.versions-mobile{display:grid;grid-template-columns:4.4em 1fr;align-items:center;gap:4px}
  .versions-mobile{width:100%}
  .top{padding-block:6px}.wordmark{font-size:17px;gap:7px}.wordmark svg{width:24px;height:24px}
- .wordmark span{font-size:13px;margin-left:2px;padding-left:9px}
+ .wordmark .report-label{font-size:13px;margin-left:2px;padding-left:9px}
  main{padding-top:16px}.overview{gap:8px}#scope small{font-size:13px;margin-left:10px}
  #counts td,#counts th{padding:7px 3px}#counts tr>*:first-child{width:28%;padding-left:10px}
  #counts small{display:block;margin:2px 0 0;font-size:11px}#counts thead span{display:none}
@@ -180,7 +182,7 @@ footer{margin-top:20px}footer p{margin-bottom:7px}
 }
 @media(min-width:701px){.conditions button{display:none}}
 @media(max-width:380px){
- :root{--gutter:10px}.wordmark span{display:none}#scope small{font-size:12px;margin-left:8px}
+ :root{--gutter:10px}.wordmark .report-label{display:none}#scope small{font-size:12px;margin-left:8px}
  #counts tr>*:first-child{width:30%}#counts thead th:first-child{font-size:12px}
  .shortcuts button{padding-inline:6px;font-size:12px}
  .tools select{padding-inline:7px}
@@ -208,7 +210,7 @@ html:lang(en) .shortcuts{flex-wrap:wrap}
  html:lang(en) #counts thead th span{display:none}
 }
 @media(max-width:840px){
- .wordmark span{display:none}
+ .wordmark .report-label{display:none}
  #about{display:none}
 }
 @media(max-width:700px){
@@ -373,14 +375,27 @@ const RoseLanguage = (() => {
 <body>
 <header><div class="top">
 <div class="site-identity">
-  <a href="./" style="text-decoration:none" class="wordmark"><svg width="30" height="30" viewBox="0 0 40 40" fill="none" aria-hidden="true">
- <g stroke="#8d3055" stroke-width="2.4" stroke-linejoin="round">
-  <path d="M20 2 35.6 11 35.6 29 20 38 4.4 29 4.4 11Z"/>
-  <path d="M20 2v9l-7.8 4.5L4.4 11M35.6 11l-7.8 4.5v9L35.6 29M20 38v-9l-7.8-4.5L4.4 29"/>
- </g>
- <path d="M20 10.2 28.5 15v10L20 29.8 11.5 25V15Z" fill="#8d3055"/>
- <path d="M16 24.5 19.2 18l6-2.5-3.4 6.4Z" fill="#faf9f7"/>
-</svg> ROSE-Nav Data<span data-ko="확장 평가표">Full results</span></a>
+  <a href="./" style="text-decoration:none" class="wordmark"><svg width="30" height="30" aria-hidden="true" viewBox="121 78 400 400">
+  <path fill="#8d3055" d="M238.6 153.8
+    C252.4 111.6 286.7 85.6 324 85.6
+    C378.1 85.6 425.8 127.6 425.8 196.1
+    C425.8 235.3 413.6 273.3 391 302
+    C437.2 270.1 453.1 219.4 435.2 175.2
+    C484.2 180 518.3 209.8 518.3 262.6
+    C518.3 337.3 431.1 381.8 342 370.3
+    C380 393.4 441.6 391.3 476.1 353.8
+    C495.5 424.4 440.8 475 385.3 468.2
+    C333.9 461.9 274.4 404 262.8 327.4
+    C249.4 382.4 274.8 430.6 316.3 449.8
+    C237 502.4 162.7 449.9 162.7 382.7
+    C162.7 325.8 202.7 270.2 271.9 245.6
+    C216.8 246.3 167.3 287.1 160.1 335.8
+    C136.3 316.9 123.2 291.4 123.2 264.7
+    C123.2 213 163.2 163.1 221.4 163.1
+    C267.6 163.1 314 186.4 341.8 223
+    C326.8 176.3 278.4 146.1 238.6 153.8Z"/>
+  <path fill="#faf9f7" d="M260.1 283.4 390.9 232.7 332.7 356.9 320.1 296.7Z"/>
+</svg><span><b>ROSE</b>-Nav Data</span><span class="report-label" data-ko="확장 평가표">Full results</span></a>
   <a class="project-home" href="https://kante2.github.io/ROSE_Nav/" data-ko="메인 홈페이지"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7"/></svg>Project home</a>
 </div>
 <div class="line"><div class="language" role="group" aria-label="Language" data-ko-aria-label="언어 선택">
